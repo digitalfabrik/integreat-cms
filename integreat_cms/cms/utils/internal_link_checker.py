@@ -8,9 +8,9 @@ from django.conf import settings
 from django.http import Http404
 from django.utils import timezone
 from django.utils.text import slugify
-from django.utils.translation import gettext_lazy as _
 
 from ..constants import region_status
+from ..constants.linkcheck_errors import InternalLinkError
 from ..models import Contact, Region
 
 if TYPE_CHECKING:
@@ -33,14 +33,14 @@ def mark_valid(url: Url) -> None:
     url.save()
 
 
-def mark_invalid(url: Url, error_message: str = "") -> None:
+def mark_invalid(url: Url, error: InternalLinkError) -> None:
     """
     :param url: The internal URL to mark as invalid
-    :param error_message: The reason why this URL is invalid
+    :param error: The reason why this URL is invalid
     """
     url.reset_for_check()
     url.status = False
-    url.error_message = error_message
+    url.error_message = error.error_code
     url.last_checked = timezone.now()
     url.save()
 
@@ -72,7 +72,7 @@ def check_imprint(
             region,
             language,
         )
-        mark_invalid(url, _("Imprint does not exist or is not public in this language"))
+        mark_invalid(url, InternalLinkError.IMPRINT_MISSING)
     return url.status
 
 
@@ -91,35 +91,31 @@ def check_news_link(
     :param language: The language
     :returns: The validity status of the URL
     """
-    match path_components:
-        case ["news"]:
-            mark_invalid(
-                url,
-                _("News links require a subcategory (either 'local' or 'tu-news')"),
-            )
-        case ["news", "tu-news"] if region.external_news_enabled:
-            logger.debug("Link to tü-news list in %r is valid", region)
-            mark_valid(url)
-        case ["news", "tu-news", news_id] if region.external_news_enabled:
-            logger.debug("Skipping check of tü-news with id %r", news_id)
-        case ["news", "tu-news"] | ["news", "tu-news", _]:
-            logger.debug("tü-news are disabled in %r", region)
-            mark_invalid(url, _("tü-news are disabled in this region."))
-        case ["news", "local"]:
-            mark_valid(url)
-        case ["news", "local", _]:
-            logger.debug(
-                "Local news links require the format 'local-<id>', got %r",
-                path_components,
-            )
-            mark_invalid(url, _("News URL is invalid."))
-        case ["news", news_slug] if news_slug.startswith("local-"):
-            news_id = news_slug.removeprefix("local-")
-            if region.push_notifications.filter(
-                translations__id=news_id,
-                sent_date__isnull=False,
-                translations__language=language,
-            ).exists():
+    if len(path_components) == 1:
+        mark_invalid(url, InternalLinkError.NEWS_SUBCATEGORY_MISSING)
+    elif len(path_components) <= 3:
+        if path_components[1] == "tu-news":
+            if region.external_news_enabled:
+                if len(path_components) == 2:
+                    logger.debug("Link to tü-news list in %r is valid", region)
+                    mark_valid(url)
+                else:
+                    logger.debug(
+                        "Skipping check of tü-news with id %r",
+                        path_components[2],
+                    )
+            else:
+                logger.debug("tü-news are disabled in %r", region)
+                mark_invalid(url, InternalLinkError.TU_NEWS_DISABLED)
+        elif path_components[1] == "local":
+            if (
+                len(path_components) == 2
+                or region.push_notifications.filter(
+                    id=path_components[2],
+                    sent_date__isnull=False,
+                    translations__language=language,
+                ).exists()
+            ):
                 mark_valid(url)
             else:
                 logger.debug(
@@ -128,16 +124,16 @@ def check_news_link(
                     language,
                     region,
                 )
-                mark_invalid(url, _("This news entry does not exist or was not sent."))
-        case ["news", subcategory] | ["news", subcategory, _]:
-            logger.debug("News subcategory %r does not exist", subcategory)
-            mark_invalid(url, _("This news subcategory does not exist."))
-        case _:
-            logger.debug(
-                "News model is not hierarchical, got multiple path components %r",
-                path_components,
-            )
-            mark_invalid(url, _("News URL is invalid."))
+                mark_invalid(url, InternalLinkError.NEWS_ENTRY_MISSING)
+        else:
+            logger.debug("News subcategory %r does not exist", path_components[1])
+            mark_invalid(url, InternalLinkError.NEWS_SUBCATEGORY_INVALID)
+    else:
+        logger.debug(
+            "News model is not hierarchical, got multiple path components %r",
+            path_components,
+        )
+        mark_invalid(url, InternalLinkError.NEWS_URL_INVALID)
     return url.status
 
 
@@ -155,7 +151,7 @@ def check_translation_link(
     """
     if content_object.archived:
         logger.debug("%r is archived", content_object)
-        mark_invalid(url, _("The link target is archived."))
+        mark_invalid(url, InternalLinkError.LINK_TARGET_ARCHIVED)
     elif translation := content_object.get_public_translation(language.slug):
         if translation.get_absolute_url().strip("/") != unquote(url.internal_url).strip(
             "/",
@@ -166,7 +162,7 @@ def check_translation_link(
                 translation.get_absolute_url(),
                 url.internal_url,
             )
-            mark_invalid(url, _("The URL is not up-to-date."))
+            mark_invalid(url, InternalLinkError.LINK_TARGET_URL_OUTDATED)
         else:
             mark_valid(url)
     else:
@@ -175,7 +171,7 @@ def check_translation_link(
             content_object,
             language,
         )
-        mark_invalid(url, _("The link target is not public in this language."))
+        mark_invalid(url, InternalLinkError.LINK_TARGET_NOT_PUBLIC)
     return url.status
 
 
@@ -217,10 +213,7 @@ def check_object_link(
             region,
             language,
         )
-        mark_invalid(
-            url,
-            _("The link target does not exist in this region and language."),
-        )
+        mark_invalid(url, InternalLinkError.LINK_TARGET_NOT_FOUND)
     elif len(objects) == 1:
         if content_type == "Page":
             ancestors = objects[0].get_cached_ancestors()
@@ -234,7 +227,7 @@ def check_object_link(
                         ancestor,
                         objects[0],
                     )
-                    mark_invalid(url, _("One of the page ancestors is not public"))
+                    mark_invalid(url, InternalLinkError.LINK_TARGET_PARENT_NOT_PUBLIC)
                     return url.status
         check_translation_link(objects[0], url, language)
     else:
@@ -246,10 +239,7 @@ def check_object_link(
             language,
             objects,
         )
-        mark_invalid(
-            url,
-            _("The link target is not unique in this region and language."),
-        )
+        mark_invalid(url, InternalLinkError.LINK_TARGET_AMBIGUOUS)
     return url.status
 
 
@@ -273,31 +263,30 @@ def check_event_or_place(
     :param language: The language
     :returns: The validity status of the URL
     """
-    match path_components:
-        case [_]:
-            logger.debug(
-                "Link to %s list of %r in %r is valid",
-                content_type,
-                region,
-                language,
-            )
-            mark_valid(url)
-        case [_, slug]:
-            check_object_link(
-                content_type,
-                manager,
-                slug,
-                url,
-                region,
-                language,
-            )
-        case _:
-            logger.debug(
-                "%s model is not hierarchical, got multiple path components %r",
-                content_type,
-                path_components,
-            )
-            mark_invalid(url, _("This link is invalid."))
+    if len(path_components) == 1:
+        logger.debug(
+            "Link to %s list of %r in %r is valid",
+            content_type,
+            region,
+            language,
+        )
+        mark_valid(url)
+    elif len(path_components) == 2:
+        check_object_link(
+            content_type,
+            manager,
+            path_components[1],
+            url,
+            region,
+            language,
+        )
+    else:
+        logger.debug(
+            "%s model is not hierarchical, got multiple path components %r",
+            content_type,
+            path_components,
+        )
+        mark_invalid(url, InternalLinkError.EVENT_OR_LOCATION_INVALID)
     return url.status
 
 
@@ -333,7 +322,7 @@ def check_internal(url: Url) -> bool | None:
     )
     if not region:
         logger.debug("Region with slug %r does not exist or is not active", region_slug)
-        mark_invalid(url, _("This region does not exist or is not active."))
+        mark_invalid(url, InternalLinkError.REGION_OR_LANGUAGE_INVALID)
         return url.status
 
     if not language_and_path:
@@ -369,10 +358,7 @@ def check_internal(url: Url) -> bool | None:
             "Language with slug %r does not exist or is not active & visible",
             language_slug,
         )
-        mark_invalid(
-            url,
-            _("This language does not exist or is not active and visible."),
-        )
+        mark_invalid(url, InternalLinkError.REGION_OR_LANGUAGE_INVALID)
         return url.status
 
     if not path:
