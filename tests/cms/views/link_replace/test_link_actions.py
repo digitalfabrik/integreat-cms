@@ -323,20 +323,20 @@ RECHECK_TARGET_URL = "https://integreat.app"
 
 # Parameters for test
 # <network management or region>
-recheck_parameters = ["network_management", "augsburg"]
+recheck_parameters = [("network_management", 6), ("augsburg", 4)]
 
 # As there is only one single ULR object for each URL and they are global (not region bounded),
 # bulk recheck affects all the links with the selected URLs, regardless of which region they belong to.
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("region", recheck_parameters)
+@pytest.mark.parametrize("region_count_invalid_urls", recheck_parameters)
 def test_bulk_recheck_links(
     load_test_data: None,
     login_role_user: tuple[Client, str],
     settings: Settings,
     caplog: LogCaptureFixture,
-    region: str,
+    region_count_invalid_urls: tuple[str, int],
 ) -> None:
     """
     Test whether bulk action recheck is working correctly.
@@ -344,6 +344,7 @@ def test_bulk_recheck_links(
     settings.LANGUAGE_CODE = "en"
 
     client, role = login_role_user
+    region, count_invalid_urls = region_count_invalid_urls
 
     target_url_object = Url.objects.filter(url=RECHECK_TARGET_URL).first()
     assert target_url_object
@@ -352,10 +353,10 @@ def test_bulk_recheck_links(
     target_url_object.save()
 
     region_slug = region if region != "network_management" else None
-    unchecked_url, _ = filter_urls(region_slug, "unchecked")
-    assert len(unchecked_url) == 1
+    invalid_urls, _ = filter_urls(region_slug, "invalid")
+    assert len(invalid_urls) == count_invalid_urls
 
-    kwargs = {"url_filter": "unchecked"}
+    kwargs = {"url_filter": "invalid"}
     if region != "network_management":
         kwargs.update(
             {
@@ -380,7 +381,7 @@ def test_bulk_recheck_links(
         if region == "network_management"
         else [*STAFF_ROLES, MANAGEMENT, EDITOR]
     )
-    unchecked_url, _ = filter_urls(region_slug, "unchecked")
+    invalid_urls_after_recheck, _ = filter_urls(region_slug, "invalid")
 
     if role in entitled_roles:
         assert response.status_code == 302
@@ -388,7 +389,11 @@ def test_bulk_recheck_links(
             "SUCCESS  Links were successfully checked",
             caplog,
         )
-        assert len(unchecked_url) == 0
+        assert len(invalid_urls_after_recheck) == count_invalid_urls - 1
+        target_url_object = Url.objects.filter(url=RECHECK_TARGET_URL).first()
+        assert target_url_object
+        assert target_url_object.last_checked
+        assert target_url_object
 
     elif role == ANONYMOUS:
         assert response.status_code == 302
@@ -396,8 +401,8 @@ def test_bulk_recheck_links(
             response.headers.get("location")
             == f"{settings.LOGIN_URL}?next={action_url}"
         )
-        assert len(unchecked_url) == 1
+        assert len(invalid_urls_after_recheck) == count_invalid_urls
 
     else:
         assert response.status_code == 403
-        assert len(unchecked_url) == 1
+        assert len(invalid_urls_after_recheck) == count_invalid_urls

@@ -888,26 +888,6 @@ VIEWS: ViewConfig = [
     (
         [("linkcheck", [*STAFF_ROLES, MANAGEMENT, EDITOR])],
         # The kwargs for these views
-        {"region_slug": "augsburg", "url_filter": "unchecked"},
-    ),
-    (
-        [("linkcheck", STAFF_ROLES)],
-        # The kwargs for these views
-        {"region_slug": "nurnberg", "url_filter": "unchecked"},
-    ),
-    (
-        [("linkcheck", [*STAFF_ROLES, MANAGEMENT, EDITOR])],
-        # The kwargs for these views
-        {"region_slug": "augsburg", "url_filter": "ignored"},
-    ),
-    (
-        [("linkcheck", STAFF_ROLES)],
-        # The kwargs for these views
-        {"region_slug": "nurnberg", "url_filter": "ignored"},
-    ),
-    (
-        [("linkcheck", [*STAFF_ROLES, MANAGEMENT, EDITOR])],
-        # The kwargs for these views
         {"region_slug": "augsburg", "url_filter": "invalid"},
     ),
     (
