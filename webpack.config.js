@@ -112,10 +112,11 @@ module.exports = {
       WEBPACK_VERSION: JSON.stringify(version),
     }),
     new MiniCssExtractPlugin({
-      filename: function (config) {
-        if (config.chunk.name == "pdf") return "[name].css";
-        else return "[name].[contenthash].css";
-      },
+      filename: (config) =>
+        config.chunk.name == "pdf"
+          ? "[name].css"
+          : "[name].[contenthash].css"
+      ,
       chunkFilename: "[id].[contenthash].css",
     }),
     new CopyPlugin({
