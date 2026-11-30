@@ -20,6 +20,7 @@ from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
+from ....core.utils.machine_translation_celery_task import get_mt_task_ids
 from ...constants import status, text_directions
 from ...decorators import permission_required
 from ...forms import PageForm, PageTranslationForm
@@ -141,6 +142,15 @@ class PageFormView(
             )
         )
 
+        non_default_languages = [
+            lang for lang in region.active_languages if lang != region.default_language
+        ]
+        mt_task_ids = get_mt_task_ids(
+            "page",
+            [page.id] if page else [],
+            [lang.slug for lang in non_default_languages],
+        )
+
         return render(
             request,
             self.template_name,
@@ -153,6 +163,7 @@ class PageFormView(
                 "language": language,
                 # Languages for tab view
                 "languages": region.active_languages if page else [language],
+                "mt_task_ids": mt_task_ids,
                 "right_to_left": (
                     language.text_direction == text_directions.RIGHT_TO_LEFT
                 ),
@@ -280,6 +291,15 @@ class PageFormView(
             explicitly_archived=page_form.instance.explicitly_archived,
         )
 
+        non_default_languages = [
+            lang for lang in region.active_languages if lang != region.default_language
+        ]
+        mt_task_ids = get_mt_task_ids(
+            "page",
+            [page_form.instance.id] if page_form.instance.id else [],
+            [lang.slug for lang in non_default_languages],
+        )
+
         return render(
             request,
             self.template_name,
@@ -291,6 +311,7 @@ class PageFormView(
                 "siblings": siblings,
                 "language": language,
                 "languages": region.active_languages if page_instance else [language],
+                "mt_task_ids": mt_task_ids,
                 "right_to_left": (
                     language.text_direction == text_directions.RIGHT_TO_LEFT
                 ),
