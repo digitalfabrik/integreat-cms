@@ -165,17 +165,10 @@
                 <div class="min-h-3 pl-2">
                     <p class="font-bold">{% translate "Content" %}</p>
                 </div>
-                {% if perms.cms.view_directory and perms.cms.view_mediafile %}
-                    <a href="{% url 'media' region_slug=request.region.slug %}"
-                       class="{% if current_menu_item == 'media' %} active{% endif %}">
-                        <i icon-name='file'></i>
-                        {% translate "Media Library" %}
-                    </a>
-                {% endif %}
                 {% if perms.cms.view_page %}
                     <div class="{% if current_menu_item|in_list:'pages,new_page' %} active {% endif %}">
                         <a href="{% url 'pages' region_slug=request.region.slug %}">
-                            <i icon-name="layout"></i>
+                            <i icon-name="file-text"></i>
                             {% translate "Pages" %}
                         </a>
                     </div>
@@ -220,10 +213,17 @@
                         </a>
                     </div>
                 {% endif %}
+                {% if perms.cms.view_directory and perms.cms.view_mediafile %}
+                    <a href="{% url 'media' region_slug=request.region.slug %}"
+                       class="{% if current_menu_item == 'media' %} active{% endif %}">
+                        <i icon-name="image"></i>
+                        {% translate "Media Library" %}
+                    </a>
+                {% endif %}
                 {% if perms.cms.view_imprintpage %}
                     <a href="{% url 'edit_imprint' region_slug=request.region.slug %}"
                        class="{% if current_menu_item == 'imprint' %} active{% endif %}">
-                        <i icon-name="file-text"></i>
+                        <i icon-name="section"></i>
                         {% translate "Imprint" %}
                     </a>
                 {% endif %}
@@ -299,7 +299,7 @@
                 {% if perms.cms.view_directory and perms.cms.view_mediafile %}
                     <a href="{% url 'media_admin' %}"
                        class="{% if current_menu_item == 'media' %} active{% endif %}">
-                        <i icon-name='file'></i>
+                        <i icon-name="image"></i>
                         {% translate "Media Library" %}
                     </a>
                 {% endif %}

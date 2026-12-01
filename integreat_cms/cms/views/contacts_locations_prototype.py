@@ -37,7 +37,7 @@ PLACE_CATEGORIES = [
 ]
 
 # Master list of all languages with a fake status: "translations" of a place in FAKE_PLACES has one status per
-# language in this order: c = aktuell, m = maschinell, x = fehlt.
+# language in this order: c = aktuell, m = maschinell, d = Ausgangssprache dupliziert, x = fehlt.
 # Each data set picks its own target languages from this list (DATA_SETS[...]["languages"]), the place
 # statuses are looked up by language code when the data set is loaded (see _initial_data).
 LANGUAGES = ["AR", "BG", "CS", "DA", "EL", "EN", "ES", "FA", "FI", "FR", "HI", "HR", "HU", "ID", "IT", "KA", "KO", "KMR", "LT", "NL", "PL", "PT", "RO", "SO", "PS", "RU", "TR", "UK", "SQ", "TI", "OM", "AM", "SR", "CKB"]
@@ -48,20 +48,20 @@ DEFAULT_LANGUAGES = ["AR", "BG", "CS", "DA", "EL", "EN", "ES", "FA", "FI", "FR",
 # Fake places in Augsburg: invented names and house numbers, no real institution data
 # This is also the base for the other regional data sets in DATA_SETS (same ids, categories, status)
 FAKE_PLACES = [
-    {"id": 1, "title": "Ausländerbehörde", "categories": ["Behörde/Amt"], "street": "Langenmantelstraße 14", "zip": "86153", "town": "Augsburg", "published": True, "translations": "ccccccccmccccccccccccccccccccccccc"},
-    {"id": 2, "title": "Bürgerbüro Haunstetten", "categories": ["Behörde/Amt", "Dienstleistung"], "street": "Tattenbachstraße 7", "zip": "86179", "town": "Augsburg", "published": True, "translations": "cccccccccccccccccccccmmccccccccccc"},
-    {"id": 3, "title": "Agentur für Arbeit", "categories": ["Behörde/Amt", "Beratung"], "street": "Halderstraße 22", "zip": "86150", "town": "Augsburg", "published": True, "translations": "ccccccmmmmmmmccccccccccmmccccmmccc"},
-    {"id": 4, "title": "Migrationsberatung Lechhausen", "categories": ["Beratung"], "street": "Neuburger Straße 41", "zip": "86167", "town": "Augsburg", "published": True, "translations": "cccccccccccccccccccccccccccccccccc"},
-    {"id": 5, "title": "Sprachcafé im Bürgerhaus Pfersee", "categories": ["Treffpunkt", "Bildung"], "street": "Stadtberger Straße 18", "zip": "86157", "town": "Augsburg", "published": True, "translations": "ccccccccccccmmmmcccccccccmmcmccmcc"},
-    {"id": 6, "title": "Volkshochschule – Kursräume Innenstadt", "categories": ["Bildung"], "street": "Willy-Brandt-Platz 3", "zip": "86153", "town": "Augsburg", "published": True, "translations": "cccccccccccccccccccccccccccccccccc"},
-    {"id": 7, "title": "Stadtteilbibliothek Oberhausen", "categories": ["Bildung", "Multimedia"], "street": "Donauwörther Straße 63", "zip": "86154", "town": "Augsburg", "published": False, "translations": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"},
-    {"id": 8, "title": "Kinderarztpraxis Dr. Yilmaz", "categories": ["Gesundheit"], "street": "Ulmer Straße 112", "zip": "86156", "town": "Augsburg", "published": True, "translations": "cccccccccccccccccccccccccccccccccc"},
-    {"id": 9, "title": "Gesundheitsamt", "categories": ["Behörde/Amt", "Gesundheit"], "street": "Karmelitengasse 9", "zip": "86152", "town": "Augsburg", "published": True, "translations": "cccccccccccccccccccccccccccccmccmc"},
-    {"id": 10, "title": "Familientreff Herrenbach", "categories": ["Treffpunkt", "Freizeit"], "street": "Reichenberger Straße 30", "zip": "86161", "town": "Augsburg", "published": True, "translations": "cccccccmmmmccccccccccccmcccccccccm"},
-    {"id": 11, "title": "Sozialkaufhaus Fundgrube", "categories": ["Einkaufen", "Einrichtung"], "street": "Holzbachstraße 25", "zip": "86152", "town": "Augsburg", "published": True, "translations": "cccccccccccccccccccccccccccccccccc"},
-    {"id": 12, "title": "Fahrradwerkstatt zum Selbermachen", "categories": ["Mobilität", "Dienstleistung"], "street": "Gögginger Straße 59", "zip": "86159", "town": "Augsburg", "published": False, "translations": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"},
-    {"id": 13, "title": "Internationaler Mittagstisch", "categories": ["Gastronomie", "Treffpunkt"], "street": "Jakoberstraße 40", "zip": "86152", "town": "Augsburg", "published": True, "translations": "cccccccccccccccccccccccccccccccccc"},
-    {"id": 14, "title": "Kulturhaus am Kanal", "categories": ["Kultur", "Freizeit"], "street": "Mittlerer Lech 8", "zip": "86150", "town": "Augsburg", "published": True, "translations": "cccccccccccccccccccccmmcmcccccmccc"},
+    {"id": 1, "title": "Ausländerbehörde", "categories": ["Behörde/Amt"], "street": "Langenmantelstraße 14", "zip": "86153", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 2, "title": "Bürgerbüro Haunstetten", "categories": ["Behörde/Amt", "Dienstleistung"], "street": "Tattenbachstraße 7", "zip": "86179", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 3, "title": "Agentur für Arbeit", "categories": ["Behörde/Amt", "Beratung"], "street": "Halderstraße 22", "zip": "86150", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 4, "title": "Migrationsberatung Lechhausen", "categories": ["Beratung"], "street": "Neuburger Straße 41", "zip": "86167", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 5, "title": "Sprachcafé im Bürgerhaus Pfersee", "categories": ["Treffpunkt", "Bildung"], "street": "Stadtberger Straße 18", "zip": "86157", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 6, "title": "Volkshochschule – Kursräume Innenstadt", "categories": ["Bildung"], "street": "Willy-Brandt-Platz 3", "zip": "86153", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 7, "title": "Stadtteilbibliothek Oberhausen", "categories": ["Bildung", "Multimedia"], "street": "Donauwörther Straße 63", "zip": "86154", "town": "Augsburg", "published": False, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 8, "title": "Kinderarztpraxis Dr. Yilmaz", "categories": ["Gesundheit"], "street": "Ulmer Straße 112", "zip": "86156", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 9, "title": "Gesundheitsamt", "categories": ["Behörde/Amt", "Gesundheit"], "street": "Karmelitengasse 9", "zip": "86152", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 10, "title": "Familientreff Herrenbach", "categories": ["Treffpunkt", "Freizeit"], "street": "Reichenberger Straße 30", "zip": "86161", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 11, "title": "Sozialkaufhaus Fundgrube", "categories": ["Einkaufen", "Einrichtung"], "street": "Holzbachstraße 25", "zip": "86152", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 12, "title": "Fahrradwerkstatt zum Selbermachen", "categories": ["Mobilität", "Dienstleistung"], "street": "Gögginger Straße 59", "zip": "86159", "town": "Augsburg", "published": False, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 13, "title": "Internationaler Mittagstisch", "categories": ["Gastronomie", "Treffpunkt"], "street": "Jakoberstraße 40", "zip": "86152", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
+    {"id": 14, "title": "Kulturhaus am Kanal", "categories": ["Kultur", "Freizeit"], "street": "Mittlerer Lech 8", "zip": "86150", "town": "Augsburg", "published": True, "translations": "dddddddddddddddddddddddddddddddddd"},
 ]
 
 # Fake contacts: "places" are place ids, "pages" are only titles
@@ -253,7 +253,7 @@ def _initial_data(set_key):
     # Pick the statuses of the region's languages from the master string
     for place in places:
         status_by_code = dict(zip(LANGUAGES, place["translations"]))
-        place["translations"] = "".join(status_by_code.get(code, "c") for code in _languages(data_set))
+        place["translations"] = "".join(status_by_code.get(code, "d") for code in _languages(data_set))
     contacts = copy.deepcopy(FAKE_CONTACTS)
     for contact in contacts:
         contact["email"] = contact["email"].replace("augsburg.example", data_set["email_domain"])
@@ -401,7 +401,7 @@ def new_contact(request, region_slug):
 def place_edit(request, region_slug, place_id):
     data = _data(request)
     place = _find(_places(data), place_id)
-    states = {"c": "done", "m": "machine", "x": "missing"}
+    states = {"c": "done", "m": "machine", "d": "duplicate", "x": "missing"}
     return render(
         request,
         "contacts_locations/place_edit.html",
