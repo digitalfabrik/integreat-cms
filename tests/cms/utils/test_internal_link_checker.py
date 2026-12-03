@@ -1,9 +1,17 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import pytest
+from django.conf import settings
 from linkcheck.models import Url
 
 from integreat_cms.cms.utils.internal_link_checker import check_internal
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from pytest_django.fixtures import SettingsWrapper
 
 VALID_INTERNAL_LINKS: list[str] = [
     "https://integreat.app",
@@ -62,10 +70,27 @@ SKIPPED_INTERNAL_LINKS: list[str] = [
     "https://google.com",
     "#anchor",
     "relative-link",
-    "/media/file",
     "mailto:test@integreat-app.de",
     "tel:+123456789",
     "https://integreat.app/augsburg/de/news/tu-news/999",
+]
+
+
+#: Path of a media file (relative to the media root) which is created for the file link tests
+EXISTING_MEDIA_FILE: str = "regions/1/existing file.pdf"
+
+EXISTING_FILE_LINKS: list[str] = [
+    f"{settings.MEDIA_URL}regions/1/existing%20file.pdf",
+    f"{settings.MEDIA_URL}regions/1/existing file.pdf",
+    f"{settings.MEDIA_URL}regions/1/existing%20file.pdf?download=1",
+    f"{settings.BASE_URL}{settings.MEDIA_URL}regions/1/existing%20file.pdf",
+]
+
+MISSING_FILE_LINKS: list[str] = [
+    f"{settings.MEDIA_URL}file",
+    f"{settings.MEDIA_URL}regions/1/missing-file.pdf",
+    f"{settings.BASE_URL}{settings.MEDIA_URL}regions/1/missing-file.pdf",
+    f"{settings.MEDIA_URL}../outside.pdf",
 ]
 
 
@@ -655,3 +680,56 @@ def test_ignore_not_inherited_from_past_event(load_test_data: None) -> None:
     assert new_link.ignore is False, (
         "ignore=True must not be inherited from an event that has passed"
     )
+
+
+@pytest.fixture
+def media_root(tmp_path: Path, settings: SettingsWrapper) -> Path:
+    """
+    Use a temporary media root which contains :data:`EXISTING_MEDIA_FILE`
+
+    :param tmp_path: The temporary directory of the test
+    :param settings: The fixture providing the django settings
+    :returns: The temporary media root
+    """
+    media_root = tmp_path / "media"
+    file_path = media_root / EXISTING_MEDIA_FILE
+    file_path.parent.mkdir(parents=True)
+    file_path.write_bytes(b"%PDF-1.4")
+    # A file outside the media root which must not be reachable via path traversal
+    (tmp_path / "outside.pdf").write_bytes(b"%PDF-1.4")
+    settings.MEDIA_ROOT = str(media_root)
+    return media_root
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("link", EXISTING_FILE_LINKS)
+def test_check_file_existing(media_root: Path, link: str) -> None:
+    """
+    Check whether links to existing media files are marked as valid and get a check timestamp
+
+    :param media_root: The fixture providing a temporary media root
+    :param link: The URL to check
+    """
+    url, _ = Url.objects.get_or_create(url=link)
+    assert url.type == "file"
+    assert check_internal(url) is True, f"URL '{link}' is not identified as valid"
+    url.refresh_from_db()
+    assert url.status is True
+    assert url.last_checked is not None
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("link", MISSING_FILE_LINKS)
+def test_check_file_missing(media_root: Path, link: str) -> None:
+    """
+    Check whether links to missing media files are marked as invalid and get a check timestamp
+
+    :param media_root: The fixture providing a temporary media root
+    :param link: The URL to check
+    """
+    url, _ = Url.objects.get_or_create(url=link)
+    assert url.type == "file"
+    assert check_internal(url) is False, f"URL '{link}' is not identified as invalid"
+    url.refresh_from_db()
+    assert url.status is False
+    assert url.last_checked is not None
