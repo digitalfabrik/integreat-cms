@@ -11,7 +11,7 @@ from integreat_cms.cms.utils.internal_link_checker import check_internal
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from pytest_django.fixtures import SettingsWrapper
+    from pytest_django.fixtures import Settings
 
 VALID_INTERNAL_LINKS: list[str] = [
     "https://integreat.app",
@@ -683,7 +683,7 @@ def test_ignore_not_inherited_from_past_event(load_test_data: None) -> None:
 
 
 @pytest.fixture
-def media_root(tmp_path: Path, settings: SettingsWrapper) -> Path:
+def media_root(tmp_path: Path, settings: Settings) -> Path:
     """
     Use a temporary media root which contains :data:`EXISTING_MEDIA_FILE`
 
