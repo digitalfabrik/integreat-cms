@@ -97,7 +97,8 @@
                     <label>{{ content_label }}</label>
                     {{ translation.content|safe }}
                 </div>
-                <div class="revision-diff w-full p-4 mb-4 rounded border border-solid border-gray-200 shadow bg-white"></div>
+                <div class="revision-diff w-full p-4 mb-4 rounded border border-solid border-gray-200 shadow bg-white">
+                </div>
             </div>
         {% endfor %}
         <div id="revision-0" class="hidden">
@@ -115,7 +116,8 @@
                             {% if translations.first.event.external_calendar %} disabled title="{% translate "The status of imported events can't be changed" %}" {% endif %}
                             class="btn btn-red hidden"
                             data-status="{{ AUTO_SAVE }}"
-                            data-max> {% translate "Discard auto save" %}
+                            data-max>
+                        {% translate "Discard auto save" %}
                     </button>
                     <button type="submit"
                             name="status"
