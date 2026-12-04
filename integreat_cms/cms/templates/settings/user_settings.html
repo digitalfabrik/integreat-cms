@@ -49,7 +49,9 @@
                         {% render_field user_name_form.first_name|add_error_class:"border-red-500" %}
                         <label for="{{ user_name_form.last_name.id_for_label }}">{{ user_name_form.last_name.label }}</label>
                         {% render_field user_name_form.last_name|add_error_class:"border-red-500" %}
-                        <button type="submit" name="submit_form" value="name_form" class="btn mt-4">{% translate "Change name" %}</button>
+                        <button type="submit" name="submit_form" value="name_form" class="btn mt-4">
+                            {% translate "Change name" %}
+                        </button>
                     </form>
                 </div>
             </div>
@@ -96,7 +98,9 @@
                                 <li class="py-1">{{ item }}</li>
                             {% endfor %}
                         </ul>
-                        <button type="submit" name="submit_form" value="password_form" class="btn">{% translate "Change password" %}</button>
+                        <button type="submit" name="submit_form" value="password_form" class="btn">
+                            {% translate "Change password" %}
+                        </button>
                     </form>
                 </div>
             </div>

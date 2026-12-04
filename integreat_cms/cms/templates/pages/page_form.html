@@ -114,10 +114,10 @@
                                 <label class="inline-block mb-2 font-bold">{% translate "Warning" %}:</label>
                                 {% translate "Translation in progress" %}
                                 (<a href="#"
-   data-cancel-translation-process
-   data-url="{% url 'cancel_translation_process_ajax' region_slug=request.region.slug language_slug=page_translation_form.instance.language.slug page_id=page.id %}"
-   id="cancel-translation"
-   class="text-blue-500 hover:underline">{% translate "Cancel translation process" %}</a>)
+                                    data-cancel-translation-process
+                                    data-url="{% url 'cancel_translation_process_ajax' region_slug=request.region.slug language_slug=page_translation_form.instance.language.slug page_id=page.id %}"
+                                    id="cancel-translation"
+                                    class="text-blue-500 hover:underline">{% translate "Cancel translation process" %}</a>)
                             </div>
                         {% endif %}
                         <div class="flex justify-between mr-2">
@@ -132,7 +132,7 @@
                                     <div>
                                         {{ page_translation_form.instance.version }}
                                         (<a href="{% url 'page_versions' page_id=page.id region_slug=request.region.slug language_slug=language.slug %}"
-   class="text-blue-500 hover:underline">{% translate "Show" %}</a>)
+                                            class="text-blue-500 hover:underline">{% translate "Show" %}</a>)
                                     </div>
                                     <div class="font-bold pr-2">{% translate "Publication status" %}:</div>
                                     <div>

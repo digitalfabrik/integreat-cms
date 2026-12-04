@@ -115,8 +115,12 @@
                             <tbody>
                                 {% for member in form.instance.members.all %}
                                     <tr class="border-b border-solid border-gray-200">
-                                        <td class="text-sm text-left py-3 pl-4 pr-2 text-ellipsis text-gray-800">{{ member.username }}</td>
-                                        <td class="text-sm text-left py-3 pl-4 pr-2 text-ellipsis text-gray-800">{{ member.role }}</td>
+                                        <td class="text-sm text-left py-3 pl-4 pr-2 text-ellipsis text-gray-800">
+                                            {{ member.username }}
+                                        </td>
+                                        <td class="text-sm text-left py-3 pl-4 pr-2 text-ellipsis text-gray-800">
+                                            {{ member.role }}
+                                        </td>
                                     </tr>
                                 {% empty %}
                                     <tr>

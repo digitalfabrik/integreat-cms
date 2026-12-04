@@ -259,7 +259,9 @@
                             <!-- Options related to foreign language machine translation -->
                             <label>{% trans "Foreign language machine translation" %}</label>
                             <div>
-                                <label for="{{ form.mt_budget_booked.id_for_label }}" class="secondary">{{ form.mt_budget_booked.label }}</label>
+                                <label for="{{ form.mt_budget_booked.id_for_label }}" class="secondary">
+                                    {{ form.mt_budget_booked.label }}
+                                </label>
                                 {% render_field form.mt_budget_booked %}
                             </div>
                             {% if form.instance.id %}
@@ -278,7 +280,9 @@
                                     </div>
                                 </div>
                             {% endif %}
-                            <label for="{{ form.mt_renewal_month.id_for_label }}" class="secondary">{{ form.mt_renewal_month.label }}</label>
+                            <label for="{{ form.mt_renewal_month.id_for_label }}" class="secondary">
+                                {{ form.mt_renewal_month.label }}
+                            </label>
                             {% render_field form.mt_renewal_month %}
                             <div class="help-text">{{ form.mt_renewal_month.help_text }}</div>
                             <label for="{{ form.mt_budget_adjustment.id_for_label }}" class="secondary">
@@ -324,7 +328,9 @@
                             <!-- Options related to Tracking -->
                             <label>{% translate "Statistics" %}</label>
                             {% render_field form.statistics_enabled %}
-                            <label for="{{ form.statistics_enabled.id_for_label }}" class="secondary">{{ form.statistics_enabled.label }}</label>
+                            <label for="{{ form.statistics_enabled.id_for_label }}" class="secondary">
+                                {{ form.statistics_enabled.label }}
+                            </label>
                             <div id="statistics-toggle-div"
                                  {% if not form.instance.statistics_enabled %}class="hidden"{% endif %}>
                                 <label for="{{ form.matomo_token.id_for_label }}"

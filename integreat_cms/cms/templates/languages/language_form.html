@@ -52,10 +52,10 @@
                         {% render_field form.slug|add_error_class:"border-red-500" %}
                         <div class="mb-2 text-s text-gray-600">
                             {{ form.slug.help_text }} {% translate "This is in many cases a single (macro-)language tag, according to the" %} <a href="https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry"
-    target="_blank"
-    class="underline">IANA Subtag Registry</a> {% translate "or" %} <a href="https://iso639-3.sil.org/code_tables/639/data"
-    class="underline"
-    target="_blank">ISO 639</a>.
+                                                                                                                                                 target="_blank"
+                                                                                                                                                 class="underline">IANA Subtag Registry</a> {% translate "or" %} <a href="https://iso639-3.sil.org/code_tables/639/data"
+                                                                                                                                                                                                                    class="underline"
+                                                                                                                                                                                                                    target="_blank">ISO 639</a>.
                         </div>
                         <label for="{{ form.bcp47_tag.id_for_label }}"
                                class="block mb-2">{{ form.bcp47_tag.label }}</label>
@@ -140,7 +140,9 @@
                             </h2>
                         </div>
                         <div class="w-full p-4">
-                            <label for="{{ form.text_direction.id_for_label }}" class="block mb-2">{{ form.text_direction.label }}</label>
+                            <label for="{{ form.text_direction.id_for_label }}" class="block mb-2">
+                                {{ form.text_direction.label }}
+                            </label>
                             {% render_field form.text_direction|add_error_class:"border-red-500" %}
                             <label for="{{ form.primary_country_code.label }}"
                                    class="font-bold block mb-1 cursor-pointer">
@@ -166,7 +168,9 @@
                                 </div>
                             </div>
                             <div class="mb-2 text-s text-gray-600">{{ form.secondary_country_code.help_text }}</div>
-                            <label for="{{ form.language_color.id_for_label }}" class="block mb-2">{{ form.language_color.label }}</label>
+                            <label for="{{ form.language_color.id_for_label }}" class="block mb-2">
+                                {{ form.language_color.label }}
+                            </label>
                             <div class="flex my-2">
                                 {# djlint:off H021 #}
                                 <span class="language-color fp fp-{{ form.instance.language_color }} w-16 rounded-l {% if not form.instance.language_color %}hidden{% endif %}"
