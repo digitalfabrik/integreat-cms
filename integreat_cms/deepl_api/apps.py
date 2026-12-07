@@ -9,7 +9,7 @@ import os
 import sys
 from typing import TYPE_CHECKING
 
-from deepl import GlossaryInfo, Translator
+from deepl import DeepLClient, GlossaryInfo
 from deepl.exceptions import DeepLException
 from django.apps import AppConfig
 from django.conf import settings
@@ -50,7 +50,7 @@ class DeepLApiClientConfig(AppConfig):
 
         :param source_language: The source language
         :param target_language: The target language
-        :return: A :class:`~deepl.glossaries.GlossaryInfo` object or None
+        :return: A :class:`~deepl.GlossaryInfo` object or None
         """
 
         def normalize(language: str) -> str:
@@ -91,7 +91,7 @@ class DeepLApiClientConfig(AppConfig):
         """
         if settings.DEEPL_ENABLED:
             try:
-                deepl_translator = Translator(
+                deepl_translator = DeepLClient(
                     auth_key=settings.DEEPL_AUTH_KEY,
                     server_url=settings.DEEPL_API_URL,
                 )
@@ -109,7 +109,7 @@ class DeepLApiClientConfig(AppConfig):
         else:
             logger.info("DeepL API is disabled.")
 
-    def init_supported_source_languages(self, translator: Translator) -> None:
+    def init_supported_source_languages(self, translator: DeepLClient) -> None:
         """
         Requests the supported sources languages from the translator and sets them
 
@@ -126,7 +126,7 @@ class DeepLApiClientConfig(AppConfig):
         if not self.supported_source_languages:
             raise ValueError
 
-    def init_supported_target_languages(self, translator: Translator) -> None:
+    def init_supported_target_languages(self, translator: DeepLClient) -> None:
         """
         Requests the supported target languages from the translator and sets them
 
@@ -143,7 +143,7 @@ class DeepLApiClientConfig(AppConfig):
         if not self.supported_target_languages:
             raise ValueError
 
-    def init_supported_glossaries(self, translator: Translator) -> None:
+    def init_supported_glossaries(self, translator: DeepLClient) -> None:
         """
         Requests the supported glossaries from the translator and sets them
 
@@ -165,18 +165,17 @@ class DeepLApiClientConfig(AppConfig):
         )
 
     @staticmethod
-    def assert_usage_limit_not_reached(translator: Translator) -> None:
+    def assert_usage_limit_not_reached(translator: DeepLClient) -> None:
         """
         Requests the usage from the translator and asserts that no limit was reached
 
         :param translator: The deepl translator
         """
         usage = translator.get_usage()
-        if usage.any_limit_reached:
+        if usage.any_character_limit_reached:
             logger.warning("DeepL API translation limit reached")
         logger.info(
-            "DeepL API is available at: %r (character usage: %s of %s)",
-            translator._server_url,
-            usage.character.count,
-            usage.character.limit,
+            "DeepL API is available at: %r (character usage: %s)",
+            translator.server_url,
+            usage.character or "unknown",
         )
