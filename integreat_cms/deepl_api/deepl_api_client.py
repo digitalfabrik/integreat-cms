@@ -50,7 +50,7 @@ class DeepLApiClient(MachineTranslationApiClient):
             )
         if not settings.DEEPL_ENABLED:
             raise RuntimeError("DeepL is disabled globally.")
-        self.translator = deepl.Translator(
+        self.translator = deepl.DeepLClient(
             auth_key=settings.DEEPL_AUTH_KEY,
             server_url=settings.DEEPL_API_URL,
         )
@@ -117,7 +117,7 @@ class DeepLApiClient(MachineTranslationApiClient):
                         tag_handling="html",
                         glossary=glossary,
                     )
-                except DeepLException as e:
+                except (DeepLException, ValueError) as e:
                     self.mark_unsuccessful(ctx, e)
                     logger.exception(
                         "Could not translate %r from %r to %r",
