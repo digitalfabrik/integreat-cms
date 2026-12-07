@@ -119,6 +119,7 @@ class PlaceFormView(
                 **self.get_context_data(
                     **kwargs,
                     language_slug=language_slug,
+                    place_id=place_id,
                     can_change_place=not disabled,
                 ),
                 "disabled": disabled,
@@ -284,7 +285,9 @@ class PlaceFormView(
             request,
             self.template_name,
             {
-                **self.get_context_data(**kwargs, language_slug=language_slug),
+                **self.get_context_data(
+                    **kwargs, language_slug=language_slug, place_id=place_id
+                ),
                 "place_form": place_form,
                 "disabled": disabled,
                 "place_translation_form": place_translation_form,
