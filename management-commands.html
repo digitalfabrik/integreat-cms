@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-11-26T20:39:16+00:00" />
+    <meta property="article:modified_time" content="2026-12-08T10:02:56+00:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Management Commands &mdash; integreat-cms 2026.11.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
@@ -479,6 +479,7 @@
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-disable-hix-post-save-signal">Test Disable Hix Post Save Signal</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-external-calendar-utils">Test External Calendar Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-internal-link-checker">Test Internal Link Checker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-link-utils">Test Link Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-linkcheck-utils">Test Linkcheck Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-pdf-utils">Test PDF Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-repair-tree">Test Repair Tree</a></li>
@@ -1646,6 +1647,7 @@
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_disable_hix_post_save_signal">Test Disable Hix Post Save Signal</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_external_calendar_utils">Test External Calendar Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_internal_link_checker">Test Internal Link Checker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_link_utils">Test Link Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_linkcheck_utils">Test Linkcheck Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_pdf_utils">Test PDF Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_repair_tree">Test Repair Tree</a></li>
@@ -2126,6 +2128,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#replace-links"><code class="docutils literal notranslate"><span class="pre">replace_links</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#send-push-notifications"><code class="docutils literal notranslate"><span class="pre">send_push_notifications</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#fix-internal-links"><code class="docutils literal notranslate"><span class="pre">fix_internal_links</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sanitize-content"><code class="docutils literal notranslate"><span class="pre">sanitize_content</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#reset-mt-budget"><code class="docutils literal notranslate"><span class="pre">reset_mt_budget</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#cleanup-machine-translation-flags-and-reports"><code class="docutils literal notranslate"><span class="pre">cleanup_machine_translation_flags_and_reports</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#update-link-text"><code class="docutils literal notranslate"><span class="pre">update_link_text</span></code></a></li>
@@ -2567,6 +2570,20 @@ when you use this command in production to make sure links in archived pages are
 <li><p><code class="docutils literal notranslate"><span class="pre">--commit</span></code>: Whether changes should be written to the database</p></li>
 </ul>
 </section>
+<section id="sanitize-content">
+<h4><code class="docutils literal notranslate"><span class="pre">sanitize_content</span></code><a class="headerlink" href="#sanitize-content" title="Link to this heading"></a></h4>
+<p>Strip scripts and other active content from all versions of pages, imprints, events and places:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>integreat-cms-cli<span class="w"> </span>sanitize_content<span class="w"> </span><span class="o">[</span>--commit<span class="o">]</span>
+</pre></div>
+</div>
+<p>This applies the sanitization which is used when saving content to all existing versions in place, without creating new
+versions or changing their modification date. Since this also removes e.g. comments and embedded media (<code class="docutils literal notranslate"><span class="pre">&lt;iframe&gt;</span></code>), run it
+without <code class="docutils literal notranslate"><span class="pre">--commit</span></code> first and check the diff which is logged for every affected version.</p>
+<p><strong>Options:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--commit</span></code>: Whether changes should be written to the database</p></li>
+</ul>
+</section>
 <section id="reset-mt-budget">
 <h4><code class="docutils literal notranslate"><span class="pre">reset_mt_budget</span></code><a class="headerlink" href="#reset-mt-budget" title="Link to this heading"></a></h4>
 <p>Reset MT budget of regions whose renewal month is the current month:</p>
@@ -2724,7 +2741,7 @@ once and should not be needed afterwards in the future:</p>
         | <a href="https://integreat-app.de/" target="_blank">Website</a>
         | <a href="https://integreat.app/" target="_blank">Web-App</a>
         | <a href="https://github.com/digitalfabrik/" target="_blank">GitHub</a>
-      <span class="lastupdated">Last updated on Nov 26, 2026.
+      <span class="lastupdated">Last updated on Dec 08, 2026.
       </span></p>
   </div>
 

@@ -479,6 +479,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../ref/tests.cms.utils.html#test-disable-hix-post-save-signal">Test Disable Hix Post Save Signal</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref/tests.cms.utils.html#test-external-calendar-utils">Test External Calendar Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref/tests.cms.utils.html#test-internal-link-checker">Test Internal Link Checker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref/tests.cms.utils.html#test-link-utils">Test Link Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref/tests.cms.utils.html#test-linkcheck-utils">Test Linkcheck Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref/tests.cms.utils.html#test-pdf-utils">Test PDF Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref/tests.cms.utils.html#test-repair-tree">Test Repair Tree</a></li>
@@ -1646,6 +1647,7 @@
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_disable_hix_post_save_signal">Test Disable Hix Post Save Signal</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_external_calendar_utils">Test External Calendar Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_internal_link_checker">Test Internal Link Checker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_link_utils">Test Link Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_linkcheck_utils">Test Linkcheck Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_pdf_utils">Test PDF Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_repair_tree">Test Repair Tree</a></li>
@@ -2126,6 +2128,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../management-commands.html#replace-links"><code class="docutils literal notranslate"><span class="pre">replace_links</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../management-commands.html#send-push-notifications"><code class="docutils literal notranslate"><span class="pre">send_push_notifications</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../management-commands.html#fix-internal-links"><code class="docutils literal notranslate"><span class="pre">fix_internal_links</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../management-commands.html#sanitize-content"><code class="docutils literal notranslate"><span class="pre">sanitize_content</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../management-commands.html#reset-mt-budget"><code class="docutils literal notranslate"><span class="pre">reset_mt_budget</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../management-commands.html#cleanup-machine-translation-flags-and-reports"><code class="docutils literal notranslate"><span class="pre">cleanup_machine_translation_flags_and_reports</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../management-commands.html#update-link-text"><code class="docutils literal notranslate"><span class="pre">update_link_text</span></code></a></li>
@@ -2542,6 +2545,8 @@
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_content_utils">Test Content Utils</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content"><code class="docutils literal notranslate"><span class="pre">test_clean_content()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_contact_card_without_parent"><code class="docutils literal notranslate"><span class="pre">test_clean_content_contact_card_without_parent()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_does_not_decode_markup_in_domains"><code class="docutils literal notranslate"><span class="pre">test_clean_content_does_not_decode_markup_in_domains()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_keeps_non_ascii_domains"><code class="docutils literal notranslate"><span class="pre">test_clean_content_keeps_non_ascii_domains()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_strips_event_handler"><code class="docutils literal notranslate"><span class="pre">test_clean_content_strips_event_handler()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_strips_script_tag"><code class="docutils literal notranslate"><span class="pre">test_clean_content_strips_script_tag()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_content_utils.test_render_contact_card_cross_region"><code class="docutils literal notranslate"><span class="pre">test_render_contact_card_cross_region()</span></code></a></li>
@@ -2572,6 +2577,11 @@
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_internal_link_checker.test_preserve_ignored_links_across_form_save_cycle"><code class="docutils literal notranslate"><span class="pre">test_preserve_ignored_links_across_form_save_cycle()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_internal_link_checker.test_preserve_ignored_links_across_internal_url_rewrite"><code class="docutils literal notranslate"><span class="pre">test_preserve_ignored_links_across_internal_url_rewrite()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_internal_link_checker.test_preserve_ignored_links_across_update_links_to"><code class="docutils literal notranslate"><span class="pre">test_preserve_ignored_links_across_update_links_to()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_link_utils">Test Link Utils</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_link_utils.test_fix_content_link_encoding_decodes_non_ascii_domains"><code class="docutils literal notranslate"><span class="pre">test_fix_content_link_encoding_decodes_non_ascii_domains()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.utils.html#tests.cms.utils.test_link_utils.test_fix_content_link_encoding_keeps_ascii_characters_encoded"><code class="docutils literal notranslate"><span class="pre">test_fix_content_link_encoding_keeps_ascii_characters_encoded()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.utils.html#module-tests.cms.utils.test_linkcheck_utils">Test Linkcheck Utils</a><ul>
@@ -2738,6 +2748,7 @@
 <li class="toctree-l4"><a class="reference internal" href="tests.core.management.commands.html#module-tests.core.management.commands.test_repair_tree">Test Repair Tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.core.management.commands.html#module-tests.core.management.commands.test_replace_links">Test Replace Links</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.core.management.commands.html#module-tests.core.management.commands.test_reset_deepl_budget">Test Reset Deepl Budget</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.core.management.commands.html#module-tests.core.management.commands.test_sanitize_content">Test Sanitize Content</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.core.management.commands.html#module-tests.core.management.commands.test_send_push_notifications">Test Send Push Notifications</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.core.management.commands.html#module-tests.core.management.commands.test_update_link_text">Test Update Link Text</a></li>
 </ul>

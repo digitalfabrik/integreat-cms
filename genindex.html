@@ -475,6 +475,7 @@
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-disable-hix-post-save-signal">Test Disable Hix Post Save Signal</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-external-calendar-utils">Test External Calendar Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-internal-link-checker">Test Internal Link Checker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-link-utils">Test Link Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-linkcheck-utils">Test Linkcheck Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-pdf-utils">Test PDF Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref/tests.cms.utils.html#test-repair-tree">Test Repair Tree</a></li>
@@ -1642,6 +1643,7 @@
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_disable_hix_post_save_signal">Test Disable Hix Post Save Signal</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_external_calendar_utils">Test External Calendar Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_internal_link_checker">Test Internal Link Checker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_link_utils">Test Link Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_linkcheck_utils">Test Linkcheck Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_pdf_utils">Test PDF Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_repair_tree">Test Repair Tree</a></li>
@@ -2122,6 +2124,7 @@
 <li class="toctree-l4"><a class="reference internal" href="management-commands.html#replace-links"><code class="docutils literal notranslate"><span class="pre">replace_links</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="management-commands.html#send-push-notifications"><code class="docutils literal notranslate"><span class="pre">send_push_notifications</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="management-commands.html#fix-internal-links"><code class="docutils literal notranslate"><span class="pre">fix_internal_links</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="management-commands.html#sanitize-content"><code class="docutils literal notranslate"><span class="pre">sanitize_content</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="management-commands.html#reset-mt-budget"><code class="docutils literal notranslate"><span class="pre">reset_mt_budget</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="management-commands.html#cleanup-machine-translation-flags-and-reports"><code class="docutils literal notranslate"><span class="pre">cleanup_machine_translation_flags_and_reports</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="management-commands.html#update-link-text"><code class="docutils literal notranslate"><span class="pre">update_link_text</span></code></a></li>
@@ -3222,6 +3225,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.__init__">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.__init__">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.__init__">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.update_link_text.Command.__init__">(integreat_cms.core.management.commands.update_link_text.Command method)</a>
@@ -3734,6 +3739,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.add_arguments">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.add_arguments">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.add_arguments">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.update_link_text.Command.add_arguments">(integreat_cms.core.management.commands.update_link_text.Command method)</a>
@@ -3785,6 +3792,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.add_base_argument">(integreat_cms.core.management.commands.replace_links.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.add_base_argument">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.add_base_argument">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.add_base_argument">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
@@ -6814,6 +6823,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.base_stealth_options">(integreat_cms.core.management.commands.reset_mt_budget.Command attribute)</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.base_stealth_options">(integreat_cms.core.management.commands.sanitize_content.Command attribute)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.base_stealth_options">(integreat_cms.core.management.commands.send_push_notifications.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.update_link_text.Command.base_stealth_options">(integreat_cms.core.management.commands.update_link_text.Command attribute)</a>
@@ -7594,6 +7605,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.check">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.check">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.check">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.update_link_text.Command.check">(integreat_cms.core.management.commands.update_link_text.Command method)</a>
@@ -7671,6 +7684,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.check_migrations">(integreat_cms.core.management.commands.replace_links.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.check_migrations">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.check_migrations">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.check_migrations">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
@@ -8323,6 +8338,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command">(class in integreat_cms.core.management.commands.replace_links)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command">(class in integreat_cms.core.management.commands.reset_mt_budget)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command">(class in integreat_cms.core.management.commands.sanitize_content)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command">(class in integreat_cms.core.management.commands.send_push_notifications)</a>
 </li>
@@ -9028,6 +9045,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.create_parser">(integreat_cms.core.management.commands.replace_links.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.create_parser">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.create_parser">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.create_parser">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
@@ -10608,6 +10627,8 @@
         <li><a href="ref-ext/integreat_cms.cms.views.pages.html#integreat_cms.cms.views.pages.page_permission_actions.MessageLevel.encode">(integreat_cms.cms.views.pages.page_permission_actions.MessageLevel method)</a>
 </li>
       </ul></li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.link_utils.ENCODED_NON_ASCII_BYTES">ENCODED_NON_ASCII_BYTES (in module integreat_cms.cms.utils.link_utils)</a>
+</li>
       <li><a href="ref-ext/integreat_cms.cms.models.events.html#integreat_cms.cms.models.events.event.Event.end">end (integreat_cms.cms.models.events.event.Event attribute)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.external_calendar_utils.IcalEventData.end_date">end_date (integreat_cms.cms.utils.external_calendar_utils.IcalEventData attribute)</a>
@@ -11006,6 +11027,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.execute">(integreat_cms.core.management.commands.replace_links.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.execute">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.execute">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.execute">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
@@ -13250,6 +13273,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.get_check_kwargs">(integreat_cms.core.management.commands.replace_links.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.get_check_kwargs">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.get_check_kwargs">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.get_check_kwargs">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
@@ -17411,6 +17436,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.get_version">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.get_version">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.get_version">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.update_link_text.Command.get_version">(integreat_cms.core.management.commands.update_link_text.Command method)</a>
@@ -17602,6 +17629,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.handle">(integreat_cms.core.management.commands.replace_links.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.handle">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.handle">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.handle">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
@@ -18268,6 +18297,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.help">(integreat_cms.core.management.commands.replace_links.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.help">(integreat_cms.core.management.commands.reset_mt_budget.Command attribute)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.help">(integreat_cms.core.management.commands.sanitize_content.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.help">(integreat_cms.core.management.commands.send_push_notifications.Command attribute)</a>
 </li>
@@ -22851,6 +22882,13 @@
 </li>
       </ul></li>
       <li>
+    integreat_cms.core.management.commands.sanitize_content
+
+      <ul>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#module-integreat_cms.core.management.commands.sanitize_content">module</a>
+</li>
+      </ul></li>
+      <li>
     integreat_cms.core.management.commands.send_push_notifications
 
       <ul>
@@ -25422,7 +25460,11 @@
       <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.list_views.ModelListView">ModelListView (class in integreat_cms.cms.views.list_views)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.find_missing_versions.MODELS">MODELS (in module integreat_cms.core.management.commands.find_missing_versions)</a>
+
+      <ul>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.MODELS">(in module integreat_cms.core.management.commands.sanitize_content)</a>
 </li>
+      </ul></li>
       <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.mixins.ModelTemplateResponseMixin">ModelTemplateResponseMixin (class in integreat_cms.cms.views.mixins)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.models.html#integreat_cms.cms.models.decorators.modify_fields">modify_fields() (in module integreat_cms.cms.models.decorators)</a>
@@ -26393,6 +26435,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#module-integreat_cms.core.management.commands.reset_mt_budget">integreat_cms.core.management.commands.reset_mt_budget</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#module-integreat_cms.core.management.commands.sanitize_content">integreat_cms.core.management.commands.sanitize_content</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#module-integreat_cms.core.management.commands.send_push_notifications">integreat_cms.core.management.commands.send_push_notifications</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#module-integreat_cms.core.management.commands.update_link_text">integreat_cms.core.management.commands.update_link_text</a>
@@ -26607,6 +26651,8 @@
 </li>
         <li><a href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_internal_link_checker">tests.cms.utils.test_internal_link_checker</a>
 </li>
+        <li><a href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_link_utils">tests.cms.utils.test_link_utils</a>
+</li>
         <li><a href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_linkcheck_utils">tests.cms.utils.test_linkcheck_utils</a>
 </li>
         <li><a href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_pdf_utils">tests.cms.utils.test_pdf_utils</a>
@@ -26706,6 +26752,8 @@
         <li><a href="ref-ext/tests.core.management.commands.html#module-tests.core.management.commands.test_replace_links">tests.core.management.commands.test_replace_links</a>
 </li>
         <li><a href="ref-ext/tests.core.management.commands.html#module-tests.core.management.commands.test_reset_deepl_budget">tests.core.management.commands.test_reset_deepl_budget</a>
+</li>
+        <li><a href="ref-ext/tests.core.management.commands.html#module-tests.core.management.commands.test_sanitize_content">tests.core.management.commands.test_sanitize_content</a>
 </li>
         <li><a href="ref-ext/tests.core.management.commands.html#module-tests.core.management.commands.test_send_push_notifications">tests.core.management.commands.test_send_push_notifications</a>
 </li>
@@ -28190,6 +28238,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.output_transaction">(integreat_cms.core.management.commands.replace_links.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.output_transaction">(integreat_cms.core.management.commands.reset_mt_budget.Command attribute)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.output_transaction">(integreat_cms.core.management.commands.sanitize_content.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.output_transaction">(integreat_cms.core.management.commands.send_push_notifications.Command attribute)</a>
 </li>
@@ -30485,6 +30535,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.print_help">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.print_help">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.print_help">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.update_link_text.Command.print_help">(integreat_cms.core.management.commands.update_link_text.Command method)</a>
@@ -32437,6 +32489,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.requires_migrations_checks">(integreat_cms.core.management.commands.reset_mt_budget.Command attribute)</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.requires_migrations_checks">(integreat_cms.core.management.commands.sanitize_content.Command attribute)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.requires_migrations_checks">(integreat_cms.core.management.commands.send_push_notifications.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.update_link_text.Command.requires_migrations_checks">(integreat_cms.core.management.commands.update_link_text.Command attribute)</a>
@@ -32488,6 +32542,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.requires_system_checks">(integreat_cms.core.management.commands.replace_links.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.requires_system_checks">(integreat_cms.core.management.commands.reset_mt_budget.Command attribute)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.requires_system_checks">(integreat_cms.core.management.commands.sanitize_content.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.requires_system_checks">(integreat_cms.core.management.commands.send_push_notifications.Command attribute)</a>
 </li>
@@ -32929,6 +32985,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.run_from_argv">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.run_from_argv">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.run_from_argv">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.update_link_text.Command.run_from_argv">(integreat_cms.core.management.commands.update_link_text.Command method)</a>
@@ -32957,6 +33015,8 @@
       <li><a href="ref-ext/integreat_cms.cms.html#integreat_cms.cms.auth.WPBCryptPasswordHasher.salt">salt() (integreat_cms.cms.auth.WPBCryptPasswordHasher method)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.html#integreat_cms.cms.auth.WPBCryptPasswordHasher.salt_entropy">salt_entropy (integreat_cms.cms.auth.WPBCryptPasswordHasher attribute)</a>
+</li>
+      <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.sanitize_content">sanitize_content() (in module integreat_cms.core.management.commands.sanitize_content)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.content_utils.sanitize_html">sanitize_html() (in module integreat_cms.cms.utils.content_utils)</a>
 </li>
@@ -33674,9 +33734,11 @@
       </ul></li>
       <li><a href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.SERIALIZATION_MODULES">SERIALIZATION_MODULES (in module integreat_cms.core.settings)</a>
 </li>
-      <li><a href="ref-ext/integreat_cms.cms.models.media.html#integreat_cms.cms.models.media.directory.Directory.serialize">serialize() (integreat_cms.cms.models.media.directory.Directory method)</a>
+      <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.serialize">serialize() (in module integreat_cms.core.management.commands.sanitize_content)</a>
 
       <ul>
+        <li><a href="ref-ext/integreat_cms.cms.models.media.html#integreat_cms.cms.models.media.directory.Directory.serialize">(integreat_cms.cms.models.media.directory.Directory method)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.cms.models.media.html#integreat_cms.cms.models.media.media_file.MediaFile.serialize">(integreat_cms.cms.models.media.media_file.MediaFile method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.xliff.html#integreat_cms.xliff.base_serializer.Serializer.serialize">(integreat_cms.xliff.base_serializer.Serializer method)</a>
@@ -33748,6 +33810,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.set_logging_stream">(integreat_cms.core.management.commands.replace_links.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.set_logging_stream">(integreat_cms.core.management.commands.reset_mt_budget.Command method)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.set_logging_stream">(integreat_cms.core.management.commands.sanitize_content.Command method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.set_logging_stream">(integreat_cms.core.management.commands.send_push_notifications.Command method)</a>
 </li>
@@ -34529,6 +34593,8 @@
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.stealth_options">(integreat_cms.core.management.commands.reset_mt_budget.Command attribute)</a>
 </li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.stealth_options">(integreat_cms.core.management.commands.sanitize_content.Command attribute)</a>
+</li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.stealth_options">(integreat_cms.core.management.commands.send_push_notifications.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.update_link_text.Command.stealth_options">(integreat_cms.core.management.commands.update_link_text.Command attribute)</a>
@@ -34836,6 +34902,8 @@
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.replace_links.Command.suppressed_base_arguments">(integreat_cms.core.management.commands.replace_links.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.reset_mt_budget.Command.suppressed_base_arguments">(integreat_cms.core.management.commands.reset_mt_budget.Command attribute)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.sanitize_content.Command.suppressed_base_arguments">(integreat_cms.core.management.commands.sanitize_content.Command attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.core.management.commands.html#integreat_cms.core.management.commands.send_push_notifications.Command.suppressed_base_arguments">(integreat_cms.core.management.commands.send_push_notifications.Command attribute)</a>
 </li>
@@ -36012,6 +36080,10 @@
 </li>
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_contact_card_without_parent">test_clean_content_contact_card_without_parent() (in module tests.cms.utils.test_content_utils)</a>
 </li>
+      <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_does_not_decode_markup_in_domains">test_clean_content_does_not_decode_markup_in_domains() (in module tests.cms.utils.test_content_utils)</a>
+</li>
+      <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_keeps_non_ascii_domains">test_clean_content_keeps_non_ascii_domains() (in module tests.cms.utils.test_content_utils)</a>
+</li>
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_strips_event_handler">test_clean_content_strips_event_handler() (in module tests.cms.utils.test_content_utils)</a>
 </li>
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_content_utils.test_clean_content_strips_script_tag">test_clean_content_strips_script_tag() (in module tests.cms.utils.test_content_utils)</a>
@@ -36080,14 +36152,14 @@
 </li>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_cleanup_machine_translation_flags_and_reports.test_deletes_only_expired_reports">test_deletes_only_expired_reports() (in module tests.core.management.commands.test_cleanup_machine_translation_flags_and_reports)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref-ext/tests.cms.html#tests.cms.test_media_library.test_directory_path">test_directory_path() (in module tests.cms.test_media_library)</a>
 </li>
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_disable_hix_post_save_signal.test_disable_hix_post_save_signal">test_disable_hix_post_save_signal() (in module tests.cms.utils.test_disable_hix_post_save_signal)</a>
 </li>
       <li><a href="ref-ext/tests.mt_api.html#tests.mt_api.mt_api_test.test_do_not_translate_title">test_do_not_translate_title() (in module tests.mt_api.mt_api_test)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_duplicate_pages.test_duplicate_pages">test_duplicate_pages() (in module tests.core.management.commands.test_duplicate_pages)</a>
 </li>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_duplicate_pages.test_duplicate_pages_missing_region_slug">test_duplicate_pages_missing_region_slug() (in module tests.core.management.commands.test_duplicate_pages)</a>
@@ -36149,6 +36221,10 @@
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_repair_tree.test_fix_broken_tree_fields">test_fix_broken_tree_fields() (in module tests.core.management.commands.test_repair_tree)</a>
 </li>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_repair_tree.test_fix_clean_tree_fields">test_fix_clean_tree_fields() (in module tests.core.management.commands.test_repair_tree)</a>
+</li>
+      <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_link_utils.test_fix_content_link_encoding_decodes_non_ascii_domains">test_fix_content_link_encoding_decodes_non_ascii_domains() (in module tests.cms.utils.test_link_utils)</a>
+</li>
+      <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_link_utils.test_fix_content_link_encoding_keeps_ascii_characters_encoded">test_fix_content_link_encoding_keeps_ascii_characters_encoded() (in module tests.cms.utils.test_link_utils)</a>
 </li>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_fix_internal_links.test_fix_internal_links_commit">test_fix_internal_links_commit() (in module tests.core.management.commands.test_fix_internal_links)</a>
 </li>
@@ -36413,6 +36489,10 @@
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_rounded_hix_value.test_rounded_hix_value">test_rounded_hix_value() (in module tests.cms.utils.test_rounded_hix_value)</a>
 </li>
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_disable_hix_post_save_signal.test_rule_out_false_positive">test_rule_out_false_positive() (in module tests.cms.utils.test_disable_hix_post_save_signal)</a>
+</li>
+      <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_sanitize_content.test_sanitize_content_commit">test_sanitize_content_commit() (in module tests.core.management.commands.test_sanitize_content)</a>
+</li>
+      <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_sanitize_content.test_sanitize_content_dry_run">test_sanitize_content_dry_run() (in module tests.core.management.commands.test_sanitize_content)</a>
 </li>
       <li><a href="ref-ext/tests.api.html#tests.api.test_news_endpoint.test_single_news_endpoint">test_single_news_endpoint() (in module tests.api.test_news_endpoint)</a>
 </li>
@@ -36698,6 +36778,13 @@
 
       <ul>
         <li><a href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_internal_link_checker">module</a>
+</li>
+      </ul></li>
+      <li>
+    tests.cms.utils.test_link_utils
+
+      <ul>
+        <li><a href="ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_link_utils">module</a>
 </li>
       </ul></li>
       <li>
@@ -37048,6 +37135,13 @@
 
       <ul>
         <li><a href="ref-ext/tests.core.management.commands.html#module-tests.core.management.commands.test_reset_deepl_budget">module</a>
+</li>
+      </ul></li>
+      <li>
+    tests.core.management.commands.test_sanitize_content
+
+      <ul>
+        <li><a href="ref-ext/tests.core.management.commands.html#module-tests.core.management.commands.test_sanitize_content">module</a>
 </li>
       </ul></li>
       <li>
@@ -37815,11 +37909,15 @@
 </li>
       <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.content_edit_lock.unlock_content">unlock_content() (in module integreat_cms.cms.utils.content_edit_lock)</a>
 </li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.link_utils.unquote_non_ascii">unquote_non_ascii() (in module integreat_cms.cms.utils.link_utils)</a>
+</li>
       <li><a href="ref-ext/integreat_cms.cms.constants.html#integreat_cms.cms.constants.feedback_read_status.UNREAD">UNREAD (in module integreat_cms.cms.constants.feedback_read_status)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.unread_chat_messages">unread_chat_messages (integreat_cms.cms.models.users.user.User property)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.core.signals.html#integreat_cms.core.signals.hix_signals.unregister_listeners">unregister_listeners() (in module integreat_cms.core.signals.hix_signals)</a>
+</li>
+      <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_sanitize_content.UNSANITIZED_CONTENT">UNSANITIZED_CONTENT (in module tests.core.management.commands.test_sanitize_content)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.external_calendar_utils.RecurrenceRuleData.until">until (integreat_cms.cms.utils.external_calendar_utils.RecurrenceRuleData attribute)</a>
 </li>
