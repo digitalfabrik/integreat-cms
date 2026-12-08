@@ -197,6 +197,22 @@ Search & fix broken internal links in the content::
 * ``--commit``: Whether changes should be written to the database
 
 
+``sanitize_content``
+~~~~~~~~~~~~~~~~~~~~
+
+Strip scripts and other active content from all versions of pages, imprints, events and places::
+
+    integreat-cms-cli sanitize_content [--commit]
+
+This applies the sanitization which is used when saving content to all existing versions in place, without creating new
+versions or changing their modification date. Since this also removes e.g. comments and embedded media (``<iframe>``), run it
+without ``--commit`` first and check the diff which is logged for every affected version.
+
+**Options:**
+
+* ``--commit``: Whether changes should be written to the database
+
+
 ``reset_mt_budget``
 ~~~~~~~~~~~~~~~~~~~~~~
 

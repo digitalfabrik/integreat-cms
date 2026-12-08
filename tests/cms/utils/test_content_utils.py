@@ -52,6 +52,34 @@ def test_clean_content_strips_event_handler() -> None:
     assert "onclick" not in result
 
 
+@pytest.mark.parametrize(
+    "content",
+    [
+        '<p><a href="https://%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E/">x</a></p>',
+        '<p>"https://%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E"</p>',
+        '<p><a href="https://%2522%253E%253Cimg%2520src%253Dx%2520onerror%253Dalert(1)%253E/">x</a></p>',
+    ],
+)
+def test_clean_content_does_not_decode_markup_in_domains(content: str) -> None:
+    """
+    Ensure that encoded markup in domains is not decoded after the content was sanitized,
+    even if the content is cleaned twice (e.g. during the import of external calendars)
+
+    :param content: The content with encoded markup
+    """
+    cleaned_content = clean_content(content, "de")
+    assert "<img" not in cleaned_content
+    assert "<img" not in clean_content(cleaned_content, "de")
+
+
+def test_clean_content_keeps_non_ascii_domains() -> None:
+    """
+    Ensure that domains with non-ASCII characters are not percent-encoded
+    """
+    result = clean_content('<p><a href="https://münchen.de/">x</a></p>', "de")
+    assert 'href="https://münchen.de/"' in result
+
+
 @pytest.mark.django_db
 def test_clean_content_contact_card_without_parent(load_test_data: None) -> None:
     raw_content = '<div data-contact-id="3" data-contact-url="/augsburg/contact/3/?details=name"></div>'

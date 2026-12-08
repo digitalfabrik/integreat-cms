@@ -99,9 +99,13 @@
                 {% endif %}
             </div>
         </div>
-        <div class="3xl:grid grid-cols-2 3xl:grid-cols-[minmax(0px,_1fr)_400px] {% if page %}4xl:grid-cols-[minmax(0px,_1fr)_816px]{% endif %} gap-4">
+        <div class="3xl:grid grid-cols-2 3xl:grid-cols-[minmax(0px,_1fr)_400px] {% if page or language.slug in TEXTLAB_API_LANGUAGES and request.region.hix_enabled and TEXTLAB_API_ENABLED %}4xl:grid-cols-[minmax(0px,_1fr)_816px]{% endif %} gap-4">
             <div class="col-span-2 3xl:col-span-1 flex flex-wrap flex-col flex-auto">
-                {% include "_form_language_tabs.html" with target="edit_page" instance=page_form.instance content_field="page_id" %}
+                {# Root for the mt-progress-poll feature, so that the spinners of languages #}
+                {# currently being machine translated get polled once the form is opened #}
+                <div data-js-mt-progress-poll>
+                    {% include "_form_language_tabs.html" with target="edit_page" instance=page_form.instance content_field="page_id" %}
+                </div>
                 <div class="w-full rounded border border-blue-500 bg-white shadow-2xl flex flex-col">
                     <div class="flex flex-col flex-auto p-4">
                         {% if page_translation_form.instance.translation_state == translation_status.IN_TRANSLATION %}
@@ -110,10 +114,10 @@
                                 <label class="inline-block mb-2 font-bold">{% translate "Warning" %}:</label>
                                 {% translate "Translation in progress" %}
                                 (<a href="#"
-   data-cancel-translation-process
-   data-url="{% url 'cancel_translation_process_ajax' region_slug=request.region.slug language_slug=page_translation_form.instance.language.slug page_id=page.id %}"
-   id="cancel-translation"
-   class="text-blue-500 hover:underline">{% translate "Cancel translation process" %}</a>)
+                                    data-cancel-translation-process
+                                    data-url="{% url 'cancel_translation_process_ajax' region_slug=request.region.slug language_slug=page_translation_form.instance.language.slug page_id=page.id %}"
+                                    id="cancel-translation"
+                                    class="text-blue-500 hover:underline">{% translate "Cancel translation process" %}</a>)
                             </div>
                         {% endif %}
                         <div class="flex justify-between mr-2">
@@ -128,7 +132,7 @@
                                     <div>
                                         {{ page_translation_form.instance.version }}
                                         (<a href="{% url 'page_versions' page_id=page.id region_slug=request.region.slug language_slug=language.slug %}"
-   class="text-blue-500 hover:underline">{% translate "Show" %}</a>)
+                                            class="text-blue-500 hover:underline">{% translate "Show" %}</a>)
                                     </div>
                                     <div class="font-bold pr-2">{% translate "Publication status" %}:</div>
                                     <div>
@@ -200,18 +204,27 @@
                     </div>
                 </div>
             </div>
-            <div class="md:flex mt-4 3xl:mt-0 block 3xl:block 4xl:flex">
-                <div id="left-sidebar-column"
-                     class="md:mr-4 md:w-full 3xl:mr-0 md:mt-0 sm:block md:flex sm:mt-4 flex-wrap flex-col 4xl:mr-4">
-                    {% if page %}
+            <div class="md:flex mt-4 3xl:mt-0 block 3xl:block {% if page or language.slug in TEXTLAB_API_LANGUAGES and request.region.hix_enabled and TEXTLAB_API_ENABLED %}4xl:flex{% endif %}">
+                {% if not page %}
+                    <div id="left-sidebar-column"
+                         class="md:mr-4 md:w-full 3xl:mr-0 md:mt-0 sm:block md:flex sm:mt-4 flex-wrap flex-col 4xl:mr-4">
+                        {% include "./page_form_sidebar/settings_box.html" with box_id="page-setting" %}
+                    </div>
+                    <div id="right-sidebar-column"
+                         class="md:w-full 3xl:col-end-3 4xl:col-end-auto flex flex-wrap flex-col">
+                        {% if language.slug in TEXTLAB_API_LANGUAGES and request.region.hix_enabled and TEXTLAB_API_ENABLED %}
+                            {% include "../hix_widget.html" with box_id="hix-widget" %}
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div id="left-sidebar-column"
+                         class="md:mr-4 md:w-full 3xl:mr-0 md:mt-0 sm:block md:flex sm:mt-4 flex-wrap flex-col 4xl:mr-4">
                         {% include "./page_form_sidebar/minor_edit_box.html" with box_id="page-minor-edit" %}
-                    {% endif %}
-                    {% if language.slug in TEXTLAB_API_LANGUAGES and request.region.hix_enabled and TEXTLAB_API_ENABLED %}
-                        {% include "../hix_widget.html" with box_id="hix-widget" %}
-                    {% endif %}
-                    {% include "./page_form_sidebar/settings_box.html" with box_id="page-setting" %}
-                </div>
-                {% if page %}
+                        {% if language.slug in TEXTLAB_API_LANGUAGES and request.region.hix_enabled and TEXTLAB_API_ENABLED %}
+                            {% include "../hix_widget.html" with box_id="hix-widget" %}
+                        {% endif %}
+                        {% include "./page_form_sidebar/settings_box.html" with box_id="page-setting" %}
+                    </div>
                     <div id="right-sidebar-column"
                          class="md:w-full 3xl:col-end-3 4xl:col-end-auto flex flex-wrap flex-col">
                         {% if show_actions_box %}

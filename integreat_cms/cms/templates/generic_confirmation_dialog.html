@@ -21,7 +21,9 @@
             <form method="post" action="#">
                 {% csrf_token %}
                 <div class="flex justify-end gap-2">
-                    <button type="button" id="close-confirmation-popup" class="btn btn-ghost">{% translate "Cancel" %}</button>
+                    <button type="button" id="close-confirmation-popup" class="btn btn-ghost">
+                        {% translate "Cancel" %}
+                    </button>
                     <button type="submit" class="btn">{% translate "Confirm" %}</button>
                 </div>
             </form>

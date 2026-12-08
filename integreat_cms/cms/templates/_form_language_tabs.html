@@ -14,7 +14,56 @@
                             <a class="block py-[calc(0.75rem+2px)] px-4 bg-water-500 border-l border-t border-r border-blue-500 rounded-t text-black hover:bg-white hover:text-blue-500"
                                href="{% build_url target=target region_slug=request.region.slug language_slug=other_language.slug content_field=content_field content_id=instance.id %}">
                         {% endif %}
-                            {% if other_status == translation_status.MACHINE_TRANSLATED %}
+                            {% if other_status == translation_status.MACHINE_TRANSLATION_IN_PROGRESS %}
+                                {% get_machine_translation_task_id page other_language.slug mt_task_ids as mt_task_id %}
+                                <span data-mt-spinner
+                                      data-mt-task-id="{{ mt_task_id }}"
+                                      data-mt-page-id="{{ page.id }}"
+                                      data-mt-language-slug="{{ other_language.slug }}"
+                                      data-mt-task-progress-url="{% url 'machine_translation_task_progress' region_slug=request.region.slug model_type='page' task_id=mt_task_id %}"
+                                      title="{% translate "Currently being machine translated" %}">
+                                    <i icon-name="loader"
+                                       class="{% if other_language.slug == language.slug %}text-violet-500{% else %}text-gray-800{% endif %}"></i>
+                                </span>
+                                <span data-mt-finished
+                                      class="hidden"
+                                      title="{% translate "Machine translation finished - click to refresh" %}">
+                                    <i icon-name="refresh-cw"
+                                       class="{% if other_language.slug == language.slug %}text-violet-500{% else %}text-gray-800{% endif %}"></i>
+                                </span>
+                                {# The following are revealed instead of the fallback above once the #}
+                                {# task finishes, matching whichever outcome it actually resolved to. #}
+                                <span data-mt-outcome-icon="MACHINE_TRANSLATED"
+                                      class="hidden"
+                                      title="{% translate "Machine translated" %}">
+                                    <i icon-name="bot"
+                                       class="{% if other_language.slug == language.slug %}text-violet-500{% else %}text-gray-800{% endif %}"></i>
+                                </span>
+                                <span data-mt-outcome-icon="IN_TRANSLATION"
+                                      class="hidden"
+                                      title="{% translate "Currently in translation" %}">
+                                    <i icon-name="clock"
+                                       class="{% if other_language.slug == language.slug %}text-blue-500{% else %}text-gray-800{% endif %}"></i>
+                                </span>
+                                <span data-mt-outcome-icon="OUTDATED"
+                                      class="hidden"
+                                      title="{% translate "Translation outdated" %}">
+                                    <i icon-name="alert-triangle"
+                                       class="{% if other_language.slug == language.slug %}text-yellow-500{% else %}text-gray-800{% endif %}"></i>
+                                </span>
+                                <span data-mt-outcome-icon="UP_TO_DATE"
+                                      class="hidden"
+                                      title="{% translate "Translation up-to-date" %}">
+                                    <i icon-name="check"
+                                       class="{% if other_language.slug == language.slug %}text-green-500{% else %}text-gray-800{% endif %}"></i>
+                                </span>
+                                <span data-mt-outcome-icon="MISSING"
+                                      class="hidden no-trans"
+                                      title="{% translate "Translation missing" %}">
+                                    <i icon-name="x"
+                                       class="{% if other_language.slug == language.slug %}text-red-500{% else %}text-gray-800{% endif %}"></i>
+                                </span>
+                            {% elif other_status == translation_status.MACHINE_TRANSLATED %}
                                 <span class="translation-status"
                                       title="{% translate "Machine translated" %}">
                                     <i icon-name="bot"></i>
