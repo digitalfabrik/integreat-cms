@@ -37,15 +37,15 @@
     {% endif %}
     <div class="flex flex-wrap items-center justify-between gap-4 py-4">
         <p>
-            {% if view.kwargs.url_filter == 'invalid' %}
+            {% if view.kwargs.url_filter == "invalid" %}
                 {% translate "The following links are reported by the system as potentially faulty." %}
                 <br />
                 {% translate "Click the links to check them and adjust them if necessary." %}
-            {% elif view.kwargs.url_filter == 'valid' %}
+            {% elif view.kwargs.url_filter == "valid" %}
                 {% translate "The following links exist within the app and have been verified as valid—both by the system and through manual review." %}
-            {% elif LINKCHECK_EMAIL_ENABLED and view.kwargs.url_filter == 'email' %}
+            {% elif LINKCHECK_EMAIL_ENABLED and view.kwargs.url_filter == "email" %}
                 {% translate "The following email addresses are used and linked in the system." %}
-            {% elif LINKCHECK_PHONE_ENABLED and view.kwargs.url_filter == 'phone' %}
+            {% elif LINKCHECK_PHONE_ENABLED and view.kwargs.url_filter == "phone" %}
                 {% translate "The following telephone numbers are used and linked in the system." %}
             {% endif %}
         </p>
@@ -76,26 +76,26 @@
                         <input type="checkbox" id="bulk-select-all" />
                     </th>
                     <th class="text-sm text-left uppercase py-3 pr-2">
-                        {% if view.kwargs.url_filter == 'invalid' %}
+                        {% if view.kwargs.url_filter == "invalid" %}
                             {% translate "Link to be checked" %}
-                        {% elif LINKCHECK_EMAIL_ENABLED and view.kwargs.url_filter == 'email' %}
+                        {% elif LINKCHECK_EMAIL_ENABLED and view.kwargs.url_filter == "email" %}
                             {% translate "Email linking" %}
-                        {% elif LINKCHECK_PHONE_ENABLED and view.kwargs.url_filter == 'phone' %}
+                        {% elif LINKCHECK_PHONE_ENABLED and view.kwargs.url_filter == "phone" %}
                             {% translate "Phone linking" %}
                         {% else %}
                             {% translate "Link" %}
                         {% endif %}
                     </th>
-                    {% if view.kwargs.url_filter == 'valid' or view.kwargs.url_filter == 'invalid' %}
+                    {% if view.kwargs.url_filter == "valid" or view.kwargs.url_filter == "invalid" %}
                         <th class="text-sm text-left uppercase py-3 pr-2">
-                            {% if view.kwargs.url_filter == 'invalid' %}
+                            {% if view.kwargs.url_filter == "invalid" %}
                                 {% translate "Error message" %}
-                            {% elif view.kwargs.url_filter == 'valid' %}
+                            {% elif view.kwargs.url_filter == "valid" %}
                                 {% translate "Status" %}
                             {% endif %}
                         </th>
                     {% endif %}
-                    {% if view.kwargs.url_filter == 'invalid' %}
+                    {% if view.kwargs.url_filter == "invalid" %}
                         <th class="text-sm text-left uppercase py-3 pr-2">
                             <span class="inline-flex items-center gap-2 rounded-full bg-green-100 px-3 py-1.5 font-semibold">
                                 <i icon-name="lightbulb" class="shrink-0"></i>
@@ -144,7 +144,7 @@
         <div class="flex flex-wrap relative w-1/2 mt-5 items-stretch gap-2">
             <select id="bulk-action" name="action" class="w-auto max-w-full">
                 <option>{% translate "Select bulk action" %}</option>
-                {% if view.kwargs.url_filter == 'valid' %}
+                {% if view.kwargs.url_filter == "valid" %}
                     <option value="unignore"
                             data-bulk-action="{% url_for_current_region 'linkcheck' request url_filter=view.kwargs.url_filter %}{{ pagination_params }}">
                         {% translate "Revoke verification" %}
