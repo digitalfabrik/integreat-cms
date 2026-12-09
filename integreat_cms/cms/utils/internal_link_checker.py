@@ -91,31 +91,32 @@ def check_news_link(
     :param language: The language
     :returns: The validity status of the URL
     """
-    if len(path_components) == 1:
-        mark_invalid(url, InternalLinkError.NEWS_SUBCATEGORY_MISSING)
-    elif len(path_components) <= 3:
-        if path_components[1] == "tu-news":
-            if region.external_news_enabled:
-                if len(path_components) == 2:
-                    logger.debug("Link to tü-news list in %r is valid", region)
-                    mark_valid(url)
-                else:
-                    logger.debug(
-                        "Skipping check of tü-news with id %r",
-                        path_components[2],
-                    )
-            else:
-                logger.debug("tü-news are disabled in %r", region)
-                mark_invalid(url, InternalLinkError.TU_NEWS_DISABLED)
-        elif path_components[1] == "local":
-            if (
-                len(path_components) == 2
-                or region.push_notifications.filter(
-                    id=path_components[2],
-                    sent_date__isnull=False,
-                    translations__language=language,
-                ).exists()
-            ):
+    match path_components:
+        case ["news"]:
+            mark_invalid(url, InternalLinkError.NEWS_SUBCATEGORY_MISSING)
+        case ["news", "tu-news"] if region.external_news_enabled:
+            logger.debug("Link to tü-news list in %r is valid", region)
+            mark_valid(url)
+        case ["news", "tu-news", news_id] if region.external_news_enabled:
+            logger.debug("Skipping check of tü-news with id %r", news_id)
+        case ["news", "tu-news"] | ["news", "tu-news", _]:
+            logger.debug("tü-news are disabled in %r", region)
+            mark_invalid(url, InternalLinkError.TU_NEWS_DISABLED)
+        case ["news", "local"]:
+            mark_valid(url)
+        case ["news", "local", _]:
+            logger.debug(
+                "Local news links require the format 'local-<id>', got %r",
+                path_components,
+            )
+            mark_invalid(url, InternalLinkError.NEWS_URL_INVALID)
+        case ["news", news_slug] if news_slug.startswith("local-"):
+            news_id = news_slug.removeprefix("local-")
+            if region.push_notifications.filter(
+                translations__id=news_id,
+                sent_date__isnull=False,
+                translations__language=language,
+            ).exists():
                 mark_valid(url)
             else:
                 logger.debug(
@@ -125,15 +126,15 @@ def check_news_link(
                     region,
                 )
                 mark_invalid(url, InternalLinkError.NEWS_ENTRY_MISSING)
-        else:
-            logger.debug("News subcategory %r does not exist", path_components[1])
+        case ["news", subcategory] | ["news", subcategory, _]:
+            logger.debug("News subcategory %r does not exist", subcategory)
             mark_invalid(url, InternalLinkError.NEWS_SUBCATEGORY_INVALID)
-    else:
-        logger.debug(
-            "News model is not hierarchical, got multiple path components %r",
-            path_components,
-        )
-        mark_invalid(url, InternalLinkError.NEWS_URL_INVALID)
+        case _:
+            logger.debug(
+                "News model is not hierarchical, got multiple path components %r",
+                path_components,
+            )
+            mark_invalid(url, InternalLinkError.NEWS_URL_INVALID)
     return url.status
 
 

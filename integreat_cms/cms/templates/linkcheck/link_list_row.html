@@ -40,15 +40,15 @@
             </span>
         </div>
     </td>
-    {% if view.kwargs.url_filter == 'invalid' %}
+    {% if view.kwargs.url_filter == "invalid" %}
         {% link_error_info url as error_info %}
     {% endif %}
-    {% if view.kwargs.url_filter == 'valid' %}
+    {% if view.kwargs.url_filter == "valid" %}
         <td class="py-3 pr-2 align-top border-t border-solid border-gray-200 break-words max-w-[75px] sm:max-w-[100px] md:max-w-[100px] lg:max-w-[100px] xl:max-w-[150px] 2xl:max-w-[200px] 3xl:max-w-[260px] 4xl:max-w-[400px]">
             {% link_verification_info url as valid_info %}
             {{ valid_info }}
         </td>
-    {% elif view.kwargs.url_filter == 'invalid' %}
+    {% elif view.kwargs.url_filter == "invalid" %}
         <td class="py-3 pr-2 align-top border-t border-solid border-gray-200 break-words max-w-[75px] sm:max-w-[100px] md:max-w-[100px] lg:max-w-[100px] xl:max-w-[150px] 2xl:max-w-[200px] 3xl:max-w-[260px] 4xl:max-w-[400px]">
             {{ error_info.status|safe }}
         </td>
@@ -89,16 +89,16 @@
     <td class="py-3 pr-4 align-top border-t border-solid border-gray-200">
         <a href="{% url_for_current_region 'edit_url' request url_id=url.id url_filter=view.kwargs.url_filter %}{{ pagination_params }}#replace-url"
            class="flex items-center justify-end gap-1 text-blue-500 hover:underline whitespace-nowrap">
-            {% if view.kwargs.url_filter == 'invalid' or view.kwargs.url_filter == 'valid' %}
+            {% if view.kwargs.url_filter == "invalid" or view.kwargs.url_filter == "valid" %}
                 {% translate "Change links on all pages" %}
-            {% elif LINKCHECK_EMAIL_ENABLED and view.kwargs.url_filter == 'email' %}
+            {% elif LINKCHECK_EMAIL_ENABLED and view.kwargs.url_filter == "email" %}
                 {% translate "Adjust email on all pages" %}
-            {% elif LINKCHECK_PHONE_ENABLED and view.kwargs.url_filter == 'phone' %}
+            {% elif LINKCHECK_PHONE_ENABLED and view.kwargs.url_filter == "phone" %}
                 {% translate "Adjust phone number on all pages" %}
             {% endif %}
             <i icon-name="pen-square" class="shrink-0"></i>
         </a>
-        {% if view.kwargs.url_filter == 'invalid' %}
+        {% if view.kwargs.url_filter == "invalid" %}
             <button type="submit"
                     form="bulk-action-form"
                     formmethod="post"
