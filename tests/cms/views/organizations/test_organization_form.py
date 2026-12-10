@@ -7,6 +7,7 @@ if TYPE_CHECKING:
     from django.test.client import Client
     from pytest_django.fixtures import Settings
 
+
 import pytest
 from django.urls import reverse
 
@@ -21,6 +22,8 @@ from tests.utils import assert_message_in_log
 
 # Choose a region
 REGION_SLUG = "augsburg"
+# Choose another region
+REGION2_SLUG = "nurnberg"
 # An organization which has a page and a place assigned and belongs to the above chosen region
 REFERENCED_ORGANIZATION_ID = 1
 # An organization which does not have a page and a place assigned and belongs to the above chosen region
@@ -308,6 +311,73 @@ def test_edit_organization(
             == "I got a new name"
         )
 
+    elif role == ANONYMOUS:
+        assert response.status_code == 302
+        assert (
+            response.headers.get("location")
+            == f"{settings.LOGIN_URL}?next={edit_organization}"
+        )
+    else:
+        assert response.status_code == 403
+
+
+@pytest.mark.django_db
+def test_cross_region_organization_edit_blocked(
+    load_test_data: None,
+    login_role_user: tuple[Client, str],
+    settings: Settings,
+    caplog: LogCaptureFixture,
+) -> None:
+    """
+    Test cross-region editing is blocked
+    """
+    client, role = login_role_user
+
+    organization = Organization.objects.filter(
+        region__slug=REGION_SLUG, archived=False
+    ).first()
+    assert organization
+    organization_id = organization.id
+    organization_name = organization.name
+
+    number_of_organizations = Organization.objects.all().count()
+
+    edit_organization = reverse(
+        "edit_organization",
+        kwargs={
+            "organization_id": organization_id,
+            "region_slug": REGION2_SLUG,
+        },
+    )
+    # Test that the form won't even open
+    response = client.get(
+        edit_organization,
+    )
+    if role in STAFF_ROLES:
+        assert response.status_code == 404
+    elif role == ANONYMOUS:
+        assert response.status_code == 302
+        assert (
+            response.headers.get("location")
+            == f"{settings.LOGIN_URL}?next={edit_organization}"
+        )
+    else:
+        assert response.status_code == 403
+
+    # Test that post is blocked
+    response = client.post(
+        edit_organization,
+        data={
+            "name": NEW_ORGANIZATION_NAME,
+            "slug": "new-organization",
+            "icon": 1,
+            "website": "https://integreat-app.de/",
+        },
+    )
+    if role in HIGH_PRIV_STAFF_ROLES:
+        assert response.status_code == 404
+        assert number_of_organizations == Organization.objects.all().count()
+        assert organization_name == Organization.objects.get(id=organization_id).name
     elif role == ANONYMOUS:
         assert response.status_code == 302
         assert (
