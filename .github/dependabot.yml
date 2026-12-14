@@ -41,6 +41,14 @@ updates:
           - "*"
     schedule:
       interval: monthly
+    # Major versions which cannot be adopted yet. Minor and patch updates of
+    # these packages are still proposed as usual.
+    ignore:
+      # celery 5.7.0 pins python-dateutil==2.9.0.post0, so a dateutil major update
+      # downgrades celery. The pin is already relaxed on celery main
+      # (celery/celery#11031); remove this once a newer celery release lands.
+      - dependency-name: "python-dateutil"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: devcontainers
     directory: "/"
