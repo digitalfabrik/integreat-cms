@@ -76,15 +76,6 @@ urlpatterns += [
             ),
         ),
     ),
-    path(
-        "",
-        include(
-            (
-                static(settings.XLIFF_URL, document_root=settings.XLIFF_DOWNLOAD_DIR),
-                "xliff_files",
-            ),
-        ),
-    ),
 ]
 
 handler400: str = "integreat_cms.cms.views.error_handler.handler400"

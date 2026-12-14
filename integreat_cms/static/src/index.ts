@@ -43,6 +43,7 @@ import "./js/forms/add-missing-url-scheme";
 import "./js/forms/slug-error";
 import "./js/forms/update-permalink";
 import "./js/forms/distribute-sidebar-boxes";
+import "./js/forms/select-all-languages";
 
 import "./js/languages/country-flag-fields";
 import "./js/languages/language-color-fields";
@@ -67,9 +68,6 @@ import "./js/pages/page-mirroring";
 import "./js/pages/page-order";
 import "./js/pages/page-permissions";
 import "./js/pages/unset-translation-state";
-import "./js/pages/xliff-file-upload";
-import "./js/pages/xliff-import";
-import "./js/pages/xliff-export-overlay";
 import "./js/pages/page-preview";
 
 import "./js/mfa/add-key";

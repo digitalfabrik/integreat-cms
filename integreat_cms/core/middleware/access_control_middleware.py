@@ -32,7 +32,6 @@ class AccessControlMiddleware:
         "i18n",
         "media_files",
         "pdf_files",
-        "xliff_files",
         "djdt",
     ]
 

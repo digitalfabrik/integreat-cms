@@ -211,37 +211,7 @@
                                 {% translate "Export published pages as PDF" %}
                             </option>
                         {% endif %}
-                        {% with language_translated_name=language.translated_name %}
-                            {% blocktranslate trimmed asvar xliff_export_public %}
-                                Export published pages for {{ language_translated_name }} translation
-                            {% endblocktranslate %}
-                            {% blocktranslate trimmed asvar xliff_export_all %}
-                                Export unpublished (⚠️) and published pages for {{ language_translated_name }} translation
-                            {% endblocktranslate %}
-                            {% if language == request.region.default_language %}
-                                {% blocktranslate trimmed asvar xliff_export_disabled %}
-                                    You cannot export XLIFF files for the default language
-                                {% endblocktranslate %}
-                                <option disabled title="{{ xliff_export_disabled }}">
-                                    {{ xliff_export_public }} ({{ XLIFF_EXPORT_VERSION|upper }})
-                                </option>
-                                <option disabled
-                                        title="{{ xliff_export_disabled }}">{{ xliff_export_all }} ({{ XLIFF_EXPORT_VERSION|upper }})</option>
-                            {% else %}
-                                <option data-bulk-action="{% url 'download_xliff_only_public' region_slug=request.region.slug language_slug=language.slug %}">
-                                    {{ xliff_export_public }} ({{ XLIFF_EXPORT_VERSION|upper }})
-                                </option>
-                                <option data-bulk-action="{% url 'download_xliff' region_slug=request.region.slug language_slug=language.slug %}">
-                                    {{ xliff_export_all }} ({{ XLIFF_EXPORT_VERSION|upper }})
-                                </option>
-                            {% endif %}
-                        {% endwith %}
                         {% if request.user.is_superuser or request.user.is_staff %}
-                            <option id="xliff-multiple-languages-option"
-                                    data-show-xliff-export-overlay
-                                    data-bulk-action="{% url 'download_xliff_multiple_languages' region_slug=request.region.slug language_slug=language.slug %}">
-                                {% translate "Export selected pages for multilingual translation" %} ({{ XLIFF_EXPORT_VERSION|upper }})
-                            </option>
                             {% translate "pages" as content_type %}
                             <option data-bulk-action="{% url 'publish_multiple_pages' region_slug=request.region.slug language_slug=language.slug %}">
                                 {% blocktranslate trimmed %}
@@ -282,44 +252,10 @@
             </div>
         </form>
         {% if not is_archive %}
-            {% if can_edit_pages %}
-                <div class="flex-wrap relative w-auto mt-12">
-                    <h2 class="font-bold text-xl">{% translate "Import XLIFF files" %}</h2>
-                    <div class="my-2 text-s text-gray-600">{% translate "Supported file extensions" %}: .zip, .xlf, .xliff</div>
-                    <div id="xliff-error-message"
-                         class="bg-red-100 border-l-4 border-red-500 text-red-700 px-4 py-3 hidden">
-                        {% translate "You can upload only up to 100 files at once." %}
-                    </div>
-                    <form class="flex flex-wrap h-full mt-2 gap-2"
-                          method="post"
-                          enctype="multipart/form-data"
-                          action="{% url 'upload_xliff' region_slug=request.region.slug language_slug=language.slug %}">
-                        <label id="xliff_file_label"
-                               for="xliff_file"
-                               class="inline-block cursor-pointer bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 m-0 rounded">
-                            <i icon-name="upload" class="inline-block pr-1"></i>
-                            {% translate "Select files" %}
-                        </label>
-                        <span id="xliff_file_label_multiple" class="hidden">{% translate "and {} other files" %}</span>
-                        <input id="xliff_file"
-                               type="file"
-                               name="xliff_file"
-                               class="hidden"
-                               accept=".zip, .xlf, .xliff"
-                               multiple />
-                        {% csrf_token %}
-                        <button type="submit"
-                                id="xliff_file_submit"
-                                class="btn"
-                                disabled>{% translate "Import" %}</button>
-                    </form>
-                </div>
-            {% endif %}
             {% include "../tutorials/page_tree.html" with tutorial_id="page-tree" hidden=tutorial_seen %}
         {% endif %}
         {% include "../generic_confirmation_dialog.html" %}
         {% include "pages/_page_preview_overlay.html" %}
-        {% include "pages/_page_xliff_export_overlay.html" %}
         {% include "_machine_translation_overlay.html" %}
     </div>
 {% endblock content %}
