@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
 
 import pytest
@@ -127,3 +128,27 @@ def test_password_change_requires_each_field(password_user: User, field: str) ->
 
     assert not form.is_valid()
     assert form.has_error(field, "required")
+
+
+@pytest.mark.django_db
+def test_password_change_does_not_log_passwords(
+    password_user: User,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Keep old and new passwords out of the debug log (#4708)."""
+    new_password = "Unrelated!Cedar9Moon"
+    data = {
+        "old_password": "Original!River7Cloud",
+        "new_password": new_password,
+        "new_password_confirm": new_password,
+    }
+    with caplog.at_level(logging.DEBUG, logger="integreat_cms"):
+        form = UserPasswordForm(instance=password_user, data=data)
+        assert form.is_valid(), form.errors
+
+    assert "UserPasswordForm initialized" in caplog.text
+    assert "UserPasswordForm validated" in caplog.text
+    assert "Original!River7Cloud" not in caplog.text
+    assert new_password not in caplog.text
+    # The submitted data itself must stay untouched
+    assert form.data["new_password"] == new_password

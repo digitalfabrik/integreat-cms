@@ -66,7 +66,14 @@ class CustomModelForm(forms.ModelForm):
             "%s initialized"
             + (" with " + ": %r, ".join(attributes) + ": %r" if attributes else ""),
             type(self).__name__,
-            *[getattr(self, attribute) for attribute in attributes],
+            *[
+                (
+                    self.mask_sensitive_data(getattr(self, attribute))
+                    if attribute in ("data", "initial")
+                    else getattr(self, attribute)
+                )
+                for attribute in attributes
+            ],
         )
 
         for field_name, field in self.fields.items():
@@ -97,6 +104,28 @@ class CustomModelForm(forms.ModelForm):
                     {"placeholder": capfirst(_("Enter {} here").format(model_field))},
                 )
 
+    def mask_sensitive_data(self, data: Any) -> Any:
+        """
+        Return a copy of the given form data in which the values of all password fields are replaced by a placeholder.
+        Use this before writing submitted or cleaned data to the logs.
+
+        :param data: The submitted, initial or cleaned form data
+        :return: The data with masked password values (the original object is not modified)
+        """
+        sensitive_keys = {
+            key
+            for name, field in self.fields.items()
+            if isinstance(field.widget, forms.PasswordInput)
+            for key in (name, self.add_prefix(name))
+        }
+        keys_to_mask = sensitive_keys.intersection(data)
+        if not keys_to_mask:
+            return data
+        masked_data = data.copy()
+        for key in keys_to_mask:
+            masked_data[key] = "********"
+        return masked_data
+
     def clean(self) -> dict[str, Any]:
         """
         This method extends the default ``clean()``-method of the base :class:`~django.forms.ModelForm` to provide debug
@@ -109,7 +138,7 @@ class CustomModelForm(forms.ModelForm):
         self.logger.debug(
             "%s validated with cleaned data %r",
             type(self).__name__,
-            cleaned_data,
+            self.mask_sensitive_data(cleaned_data),
         )
         return cleaned_data
 

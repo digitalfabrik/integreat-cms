@@ -312,5 +312,8 @@ class UserForm(CustomModelForm):
                 validate_password(password, user)
             except forms.ValidationError as error:
                 self.add_error("password", error)
-        logger.debug("UserForm validated [2] with cleaned data %r", cleaned_data)
+        logger.debug(
+            "UserForm validated [2] with cleaned data %r",
+            self.mask_sensitive_data(cleaned_data),
+        )
         return cleaned_data
