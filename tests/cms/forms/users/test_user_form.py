@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
 
 import pytest
@@ -96,3 +97,21 @@ def test_user_form_empty_password_preserves_existing_password(
     form.save()
     password_user.refresh_from_db()
     assert password_user.password == original_hash
+
+
+@pytest.mark.django_db
+def test_user_form_does_not_log_password(
+    submitted_profile: dict[str, str],
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Keep the submitted password out of the debug log (#4708)."""
+    password = "Unrelated!Cedar9Moon"
+    with caplog.at_level(logging.DEBUG, logger="integreat_cms"):
+        form = UserForm(data={**submitted_profile, "password": password})
+        assert form.is_valid(), form.errors
+
+    assert "UserForm initialized" in caplog.text
+    assert "UserForm validated" in caplog.text
+    assert password not in caplog.text
+    # The submitted data itself must stay untouched
+    assert form.data["password"] == password
