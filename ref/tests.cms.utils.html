@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-15T12:13:09+00:00" />
+    <meta property="article:modified_time" content="2026-12-15T16:31:20+00:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Utils &mdash; integreat-cms 2026.12.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -481,6 +481,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#test-internal-link-checker">Test Internal Link Checker</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#test-link-utils">Test Link Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#test-linkcheck-utils">Test Linkcheck Utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#test-media-utils">Test Media Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#test-pdf-utils">Test PDF Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#test-repair-tree">Test Repair Tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#test-rounded-hix-value">Test Rounded Hix Value</a></li>
@@ -1646,6 +1647,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_internal_link_checker">Test Internal Link Checker</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_link_utils">Test Link Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_linkcheck_utils">Test Linkcheck Utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_media_utils">Test Media Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_pdf_utils">Test PDF Utils</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_repair_tree">Test Repair Tree</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.utils.html#module-tests.cms.utils.test_rounded_hix_value">Test Rounded Hix Value</a></li>
@@ -2936,6 +2938,63 @@ without changing their modification date, so outdated content is still marked as
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="test-media-utils">
+<h2>Test Media Utils<a class="headerlink" href="#test-media-utils" title="Link to this heading"></a></h2>
+<dl class="py data">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">tests.cms.utils.test_media_utils.</span></span><span class="sig-name descname"><span class="pre">HARMFUL_CONTENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(b'&lt;script',</span> <span class="pre">b'alert',</span> <span class="pre">b'onload',</span> <span class="pre">b'javascript:',</span> <span class="pre">b'evil.example',</span> <span class="pre">b'tracker.example',</span> <span class="pre">b'data:text/html',</span> <span class="pre">b'foreignObject',</span> <span class="pre">b'iframe')</span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/tests/cms/utils/test_media_utils.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Content of <code class="xref py py-data docutils literal notranslate"><span class="pre">MALICIOUS_SVG</span></code> which must be removed</p>
+<div class="highlight-JavaScript notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'&lt;script'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'alert'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'onload'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'javascript:'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'evil.example'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'tracker.example'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'data:text/html'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'foreignObject'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'iframe'</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">tests.cms.utils.test_media_utils.</span></span><span class="sig-name descname"><span class="pre">HARMLESS_CONTENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(b'&lt;rect</span> <span class="pre">fill=&quot;red&quot;</span> <span class="pre">height=&quot;10&quot;</span> <span class="pre">width=&quot;10&quot;/&gt;',</span> <span class="pre">b'data:image/png;base64,iVBORw0KGgo=')</span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/tests/cms/utils/test_media_utils.py"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Content of <code class="xref py py-data docutils literal notranslate"><span class="pre">MALICIOUS_SVG</span></code> which must be kept, including embedded raster images</p>
+<div class="highlight-JavaScript notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'&lt;rect fill="red" height="10" width="10"/&gt;'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">b</span><span class="s1">'data:image/png;base64,iVBORw0KGgo='</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">tests.cms.utils.test_media_utils.</span></span><span class="sig-name descname"><span class="pre">test_sanitize_svg_rejects_invalid_svg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.13/builtins/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a></span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/tests/cms/utils/test_media_utils.py#L60"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Test whether <a class="reference internal" href="../ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.media_utils.sanitize_svg" title="integreat_cms.cms.utils.media_utils.sanitize_svg"><code class="xref py py-func docutils literal notranslate"><span class="pre">sanitize_svg()</span></code></a> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> for invalid SVG files</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">tests.cms.utils.test_media_utils.</span></span><span class="sig-name descname"><span class="pre">test_sanitize_svg_removes_harmful_content</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.13/builtins/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a></span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/tests/cms/utils/test_media_utils.py#L39"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Test whether <a class="reference internal" href="../ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.media_utils.sanitize_svg" title="integreat_cms.cms.utils.media_utils.sanitize_svg"><code class="xref py py-func docutils literal notranslate"><span class="pre">sanitize_svg()</span></code></a> removes scripts,
+event handlers and references to other domains, but keeps the harmless content</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
 </dd>
 </dl>
 </dd></dl>
