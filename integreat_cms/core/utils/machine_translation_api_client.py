@@ -218,7 +218,7 @@ class MachineTranslationApiClient(ABC):
         filtered_context = []
 
         for ctx in context:
-            if bool(ctx.translatable_attributes):
+            if bool(ctx.translatable_attributes) or self.only_copies_title(ctx):
                 filtered_context.append(ctx)
                 continue
 
@@ -240,6 +240,32 @@ class MachineTranslationApiClient(ABC):
                 )
 
         return filtered_context
+
+    @staticmethod
+    def only_copies_title(ctx: TranslationContext) -> bool:
+        """
+        Whether a content object without translatable attributes still needs a
+        target translation that takes over the untranslated title.
+
+        This is the case if the title is not to be translated, there is no
+        target translation yet and the source translation has a title. This
+        happens when the title is the only attribute with a value (e.g. a place
+        without a description). The title is then copied from the source
+        translation by the provider-specific API clients, so the object must not
+        be reported as "no changes to the source translation".
+
+        It is meant to be used for objects whose list of translatable attributes
+        is empty, see :meth:`filter_unchanged_translations`.
+
+        :param ctx: The translation context to check
+        :return: Whether only the title has to be copied to a new target translation
+        """
+        return bool(
+            ctx.existing_target_translation is None
+            and getattr(ctx.instance, "do_not_translate_title", False)
+            and ctx.source_translation
+            and ctx.source_translation.title
+        )
 
     def filter_no_source_translation(
         self, context: list[TranslationContext]
