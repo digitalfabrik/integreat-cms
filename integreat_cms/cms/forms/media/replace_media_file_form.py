@@ -13,7 +13,7 @@ from django.utils.translation import gettext_lazy as _
 from ...constants import allowed_media
 from ...models import MediaFile, User
 from ...utils.linkcheck_utils import replace_links
-from ...utils.media_utils import generate_thumbnail
+from ...utils.media_utils import generate_thumbnail, sanitize_svg
 from ..custom_model_form import CustomModelForm
 
 if TYPE_CHECKING:
@@ -112,11 +112,17 @@ class ReplaceMediaFileForm(CustomModelForm):
 
         # If everything looks good until now, generate a thumbnail and an optimized image
         if not self.errors and self.instance.type.startswith("image"):
-            if optimized_image := generate_thumbnail(
-                file,
-                settings.MEDIA_OPTIMIZED_SIZE,
-                False,
-            ):
+            if self.instance.type == "image/svg+xml":
+                # Remove scripts and external references, since SVG files are stored and served as they are
+                file = sanitize_svg(file)
+                optimized_image = file
+            else:
+                optimized_image = generate_thumbnail(
+                    file,
+                    settings.MEDIA_OPTIMIZED_SIZE,
+                    False,
+                )
+            if file and optimized_image:
                 cleaned_data["file"] = optimized_image
                 cleaned_data["thumbnail"] = generate_thumbnail(file)
             else:

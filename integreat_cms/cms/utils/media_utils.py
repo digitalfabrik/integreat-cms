@@ -14,6 +14,10 @@ import cairosvg
 from django.conf import settings
 from django.core.files.uploadedfile import InMemoryUploadedFile
 from PIL import Image, ImageOps
+from py_svg_hush import filter_svg
+
+if TYPE_CHECKING:
+    from django.core.files.uploadedfile import UploadedFile
 
 logger = logging.getLogger(__name__)
 
@@ -81,6 +85,42 @@ def generate_thumbnail(
         return None
     else:
         return thumbnail
+
+
+#: Mime types of data URLs which are kept when sanitizing SVG files (mapping of type to subtypes)
+SVG_ALLOWED_DATA_URL_MIME_TYPES: dict[str, list[str]] = {
+    "image": ["png", "jpeg", "gif", "webp"],
+}
+
+
+def sanitize_svg(svg_file: UploadedFile) -> InMemoryUploadedFile | None:
+    """
+    Remove potentially harmful content from an SVG file, see :func:`py_svg_hush.filter_svg`:
+    scripts and event handlers, hyperlinks to other domains and references to cross-origin resources.
+    Data URLs are only kept for the raster image types in :data:`SVG_ALLOWED_DATA_URL_MIME_TYPES`.
+
+    :param svg_file: The uploaded SVG file
+    :return: The sanitized SVG file in memory, or ``None`` if the file is not valid SVG
+    """
+    svg_file.seek(0)
+    try:
+        sanitized_svg = filter_svg(
+            svg_file.read(),
+            keep_data_url_mime_types=SVG_ALLOWED_DATA_URL_MIME_TYPES,
+        )
+    except ValueError:
+        logger.exception("Sanitizing SVG file %r failed", svg_file)
+        return None
+    sanitized_file = InMemoryUploadedFile(
+        file=BytesIO(sanitized_svg),
+        field_name="file",
+        name=svg_file.name,
+        content_type="image/svg+xml",
+        size=len(sanitized_svg),
+        charset=None,
+    )
+    logger.debug("Successfully sanitized SVG file %r", sanitized_file)
+    return sanitized_file
 
 
 def get_region_media_directory(region_id: int) -> Path:

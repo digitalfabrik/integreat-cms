@@ -13,7 +13,7 @@ from django.utils.translation import gettext_lazy as _
 
 from ...constants import allowed_media
 from ...models import MediaFile
-from ...utils.media_utils import generate_thumbnail
+from ...utils.media_utils import generate_thumbnail, sanitize_svg
 from ..custom_model_form import CustomModelForm
 
 if TYPE_CHECKING:
@@ -145,8 +145,10 @@ class UploadMediaFileForm(CustomModelForm):
             and img_type.startswith("image")
         ):
             file = cleaned_data.get("file")
-            img_type = cleaned_data.get("type")
-            if thumbnail := generate_thumbnail(file):
+            if img_type == "image/svg+xml":
+                # Remove scripts and external references, since SVG files are stored and served as they are
+                file = cleaned_data["file"] = sanitize_svg(file)
+            if file and (thumbnail := generate_thumbnail(file)):
                 cleaned_data["thumbnail"] = thumbnail
                 if img_type != "image/svg+xml":
                     # Generate an optimized image just large enough
