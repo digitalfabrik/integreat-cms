@@ -2,13 +2,16 @@ from __future__ import annotations
 
 import logging
 from typing import TYPE_CHECKING
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 from django.conf import settings
+from django.core.exceptions import SuspiciousFileOperation
+from django.core.files.storage import default_storage
 from django.http import Http404
 from django.utils import timezone
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
+from linkcheck.linkcheck_settings import MEDIA_PREFIX
 
 from ..constants import region_status
 from ..models import Contact, Region
@@ -43,6 +46,27 @@ def mark_invalid(url: Url, error_message: str = "") -> None:
     url.error_message = error_message
     url.last_checked = timezone.now()
     url.save()
+
+
+def check_file(url: Url) -> bool:
+    """
+    Check whether the file referenced by the given media URL exists in the media storage
+
+    :param url: The file URL to check
+    :returns: The validity status of the URL
+    """
+    path = unquote(urlsplit(url.internal_url).path).removeprefix(MEDIA_PREFIX)
+    try:
+        exists = bool(path) and default_storage.exists(path)
+    except SuspiciousFileOperation:
+        logger.debug("File path %r is outside of the media storage", path)
+        exists = False
+    if exists:
+        mark_valid(url)
+    else:
+        logger.debug("File %r does not exist", path)
+        mark_invalid(url, _("The file does not exist."))
+    return url.status
 
 
 def check_imprint(
@@ -318,8 +342,12 @@ def check_internal(url: Url) -> bool | None:
         mark_valid(url)
         return url.status
 
-    if url.type != "internal":
+    if url.type == "file":
+        check_file(url)
+    elif url.type != "internal":
         logger.debug("Skipping type %r", url.type)
+
+    if url.type != "internal":
         return url.status
 
     prepared_url = unquote(url.internal_url).strip("/")

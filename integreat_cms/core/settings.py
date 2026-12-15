@@ -1219,7 +1219,11 @@ PER_PAGE: Final[int] = 16
 
 #: Used by `django-linkcheck <https://github.com/DjangoAdminHackers/django-linkcheck#site_domain-and-linkcheck_site_domains>`_
 #: to determine whether a link is internal.
-LINKCHECK_SITE_DOMAINS: Final[list[str]] = [WEBAPP_URL, SHORT_LINKS_URL]
+LINKCHECK_SITE_DOMAINS: Final[list[str]] = [
+    WEBAPP_URL,
+    SHORT_LINKS_URL,
+    BASE_URL,
+]
 
 #: Disable linkcheck listeners e.g. when the fixtures are loaded
 LINKCHECK_DISABLE_LISTENERS: bool = bool(

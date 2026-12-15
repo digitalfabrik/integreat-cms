@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from linkcheck.models import Link, Url
 
@@ -151,3 +152,14 @@ def test_replace_links_keeps_last_updated(load_test_data: None) -> None:
         assert latest_version.version == translation.version + 1
         assert REPLACE_LINKS_SEARCH_URL not in latest_version.content
         assert latest_version.last_updated == translation.last_updated
+
+
+def test_media_library_urls_are_files() -> None:
+    """
+    Media Library URLs should be identified as files.
+    """
+    media_url = f"{settings.BASE_URL}{settings.MEDIA_URL}regions/1/test-image.png"
+
+    url = Url(url=media_url)
+
+    assert url.type == "file"
