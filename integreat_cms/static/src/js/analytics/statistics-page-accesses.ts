@@ -1,3 +1,5 @@
+import { fetchWithRetry } from "../utils/fetch-with-retry";
+
 /* Category as returned by get_page_accesses_ajax in statistics_actions.py is either a language slug or "total_accesses" */
 type AccessesPerLanguageAndInTotal = {
     [category: string]: number;
@@ -148,7 +150,7 @@ const getData = async (visibleDatasetSlugs: string[], requestID: number): Promis
         body: formData,
     };
 
-    const response = await fetch(pageAccessesURL, parameters);
+    const response = await fetchWithRetry(pageAccessesURL, parameters);
     if (!response.ok) {
         console.error(`Fetch failed with status ${response.status}`);
         accessesServerError.classList.remove("hidden");
