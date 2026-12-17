@@ -17,6 +17,7 @@ import {
 import { downloadFile, updatePageAccesses } from "./statistics-page-accesses";
 import { domTokenListToggle as domTokenListSet } from "../utils/html";
 import { filter, some } from "../utils/iterators";
+import { fetchWithRetry } from "../utils/fetch-with-retry";
 
 type AjaxResponse = {
     exportLabels: Array<string>;
@@ -159,7 +160,7 @@ const updateChart = async (): Promise<void> => {
     const url = chart.canvas.getAttribute("data-statistics-url");
 
     try {
-        const response = await fetch(
+        const response = await fetchWithRetry(
             url,
             statisticsForm
                 ? {
