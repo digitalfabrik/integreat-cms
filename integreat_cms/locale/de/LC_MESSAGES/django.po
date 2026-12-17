@@ -4714,6 +4714,22 @@ msgid "Will be used to generate TOTP codes"
 msgstr "Wird verwendet, um TOTP-Codes zu erzeugen"
 
 #: cms/models/users/user.py
+msgid "last used TOTP time step"
+msgstr "zuletzt verwendeter TOTP-Zeitschritt"
+
+#: cms/models/users/user.py
+msgid "Prevents TOTP codes from being used more than once"
+msgstr "Verhindert, dass TOTP-Codes mehrfach verwendet werden"
+
+#: cms/models/users/user.py
+msgid "failed multi-factor authentication attempts"
+msgstr "fehlgeschlagene Multi-Faktor-Authentifizierungsversuche"
+
+#: cms/models/users/user.py
+msgid "multi-factor authentication locked until"
+msgstr "Multi-Faktor-Authentifizierung gesperrt bis"
+
+#: cms/models/users/user.py
 msgid "Enable passwordless authentication"
 msgstr "Passwortlose Authentifizierung aktivieren"
 
@@ -5556,6 +5572,7 @@ msgstr "Ein Netzwerkfehler ist aufgetreten."
 #: cms/templates/chat/_chat_widget.html cms/templates/hix_widget.html
 #: cms/templates/statistics/_statistics_widget.html
 #: cms/templates/statistics/statistics_chart.html
+#: cms/views/authentication/totp_login_view.py
 #: cms/views/media/media_context_mixin.py
 msgid "Please try again later."
 msgstr "Bitte versuchen Sie es später erneut."
@@ -9802,6 +9819,10 @@ msgstr ""
 #: cms/views/authentication/password_reset_view.py
 msgid "password reset email"
 msgstr "E-Mail zum Zurücksetzen des Passworts"
+
+#: cms/views/authentication/totp_login_view.py
+msgid "Too many failed login attempts."
+msgstr "Zu viele fehlgeschlagene Anmeldeversuche."
 
 #: cms/views/authentication/totp_login_view.py
 msgid "Login failed."

@@ -9,6 +9,7 @@ from django.shortcuts import redirect
 from ...forms.users.passwordless_authentication_form import (
     PasswordlessAuthenticationForm,
 )
+from ...utils.mfa_utils import start_mfa_login
 
 if TYPE_CHECKING:
     from django.http import HttpResponseRedirect
@@ -46,7 +47,7 @@ class PasswordlessLoginView(auth_views.LoginView):
             assert form.user
 
         if form.user.fido_keys.exists():
-            self.request.session["mfa_user_id"] = form.user.id
+            start_mfa_login(self.request, form.user, passwordless=True)
             return redirect("public:login_webauthn")
 
         return redirect("public:login")

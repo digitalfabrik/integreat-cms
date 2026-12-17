@@ -662,6 +662,12 @@ LOGIN_REDIRECT_URL: Final[str] = "/"
 #: The URL where requests are redirected after logout (see :setting:`django:LOGOUT_REDIRECT_URL`)
 LOGOUT_REDIRECT_URL: Final[str] = "/login/"
 
+#: The number of failed attempts to enter a TOTP code before the second factor of the account is locked temporarily
+MFA_MAX_FAILED_ATTEMPTS: Final[int] = 5
+
+#: The number of minutes the second factor of an account is locked after too many failed attempts
+MFA_LOCKOUT_MINUTES: Final[int] = 15
+
 
 ###########
 # LOGGING #

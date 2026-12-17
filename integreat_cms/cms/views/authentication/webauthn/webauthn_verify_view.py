@@ -17,7 +17,7 @@ from webauthn.helpers.exceptions import InvalidAuthenticationResponse
 if TYPE_CHECKING:
     from django.http import HttpRequest
 
-from ....utils.mfa_utils import get_mfa_user
+from ....utils.mfa_utils import get_mfa_user, reset_failed_mfa_attempts
 
 logger = logging.getLogger(__name__)
 
@@ -40,11 +40,24 @@ class WebAuthnVerifyView(View):
                 status=403,
             )
 
-        challenge = request.session["challenge"]
+        # Each challenge may only be used once
+        if not (challenge := request.session.pop("challenge", None)):
+            return JsonResponse(
+                {"success": False, "error": "Authentication rejected"},
+                status=403,
+            )
         assertion_response = json.loads(request.body)
         credential_id = assertion_response["id"]
 
-        key = user.fido_keys.get(key_id=base64url_to_bytes(credential_id))
+        if not (
+            key := user.fido_keys.filter(
+                key_id=base64url_to_bytes(credential_id),
+            ).first()
+        ):
+            return JsonResponse(
+                {"success": False, "error": "Authentication rejected"},
+                status=403,
+            )
 
         try:
             authentication_verification = verify_authentication_response(
@@ -69,6 +82,7 @@ class WebAuthnVerifyView(View):
         key.last_usage = dt.datetime.now()
         key.save()
 
+        reset_failed_mfa_attempts(user)
         auth_login(request, user, backend="django.contrib.auth.backends.ModelBackend")
 
         return JsonResponse({"success": True})
