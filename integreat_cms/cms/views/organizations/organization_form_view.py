@@ -4,14 +4,13 @@ import logging
 from typing import TYPE_CHECKING
 
 from django.contrib import messages
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
 from ...decorators import permission_required
 from ...forms import OrganizationForm
-from ...models import Organization
 from ..media.media_context_mixin import MediaContextMixin
 from .organization_content_mixin import OrganizationContextMixin
 
@@ -45,9 +44,12 @@ class OrganizationFormView(TemplateView, OrganizationContextMixin, MediaContextM
         region = request.region
 
         # get organization objects if it exists, otherwise objects are None
-        organization_instance = region.organizations.filter(
-            id=kwargs.get("organization_id"),
-        ).first()
+        organization_id = kwargs.get("organization_id")
+        organization_instance = (
+            get_object_or_404(region.organizations, id=organization_id)
+            if organization_id
+            else None
+        )
 
         if organization_instance and organization_instance.archived:
             disabled = True
@@ -89,9 +91,12 @@ class OrganizationFormView(TemplateView, OrganizationContextMixin, MediaContextM
         """
         region = request.region
 
-        organization_instance = Organization.objects.filter(
-            id=kwargs.get("organization_id"),
-        ).first()
+        organization_id = kwargs.get("organization_id")
+        organization_instance = (
+            get_object_or_404(region.organizations, id=organization_id)
+            if organization_id
+            else None
+        )
 
         if organization_instance and organization_instance.archived:
             return redirect(

@@ -98,6 +98,6 @@ class UserPasswordForm(CustomModelForm):
 
         logger.debug(
             "UserPasswordForm validated [2] with cleaned data %r",
-            cleaned_data,
+            self.mask_sensitive_data(cleaned_data),
         )
         return cleaned_data

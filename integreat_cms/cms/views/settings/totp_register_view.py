@@ -11,7 +11,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
 from ...decorators import modify_mfa_authenticated
-from ...utils.totp_utils import check_totp_code, generate_totp_qrcode
+from ...utils.totp_utils import generate_totp_qrcode, get_totp_timestep
 
 if TYPE_CHECKING:
     from typing import Any
@@ -67,9 +67,11 @@ class TOTPRegisterView(TemplateView):
         totp_code = request.POST.get("totp")
         key = request.session["new_totp_key"]
 
-        if check_totp_code(totp_code, key):
+        if (timestep := get_totp_timestep(totp_code, key)) is not None:
             user = request.user
             user.totp_key = key
+            # Prevent the confirmation code from being used again for login
+            user.totp_last_used_timestep = timestep
             user.save()
             logger.info(
                 "Account %r added TOTP as a authentication method.",

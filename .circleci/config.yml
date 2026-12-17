@@ -289,9 +289,14 @@ jobs:
           # pytest-xdist with one worker per vCPU (resource_class large = 4),
           # mirroring the local test setup; testmon is disabled for the same
           # reason as in tools/test.sh.
+          # The split files are sorted so that files of the same directory are
+          # passed to pytest next to each other: otherwise pytest collects the
+          # directory twice and its conftest.py fixtures are only visible to
+          # the first of the two collector nodes ("fixture ... not found").
           command: |
             circleci tests glob "tests/**/test_*.py" "tests/**/*_test.py" \
               | circleci tests split --split-by=timings --timings-type=filename \
+              | LC_ALL=C sort \
               | xargs pytest --numprocesses=auto -p no:testmon --disable-warnings --cov=integreat_cms --cov-report=xml:coverage.xml --cov-fail-under=0 --junitxml=test-results/junit.xml -o junit_family=xunit1 --ds=integreat_cms.core.circleci_settings
       - store_test_results:
           path: test-results

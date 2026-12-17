@@ -3,13 +3,21 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from django.contrib import messages
-from django.contrib.auth import get_user_model
 from django.contrib.auth import login as auth_login
+from django.db import transaction
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
-from ...utils.totp_utils import check_totp_code
+from ...utils.mfa_utils import (
+    get_mfa_user,
+    is_mfa_locked,
+    is_passwordless_mfa_login,
+    lock_mfa_user,
+    register_failed_mfa_attempt,
+    reset_failed_mfa_attempts,
+)
+from ...utils.totp_utils import use_totp_code
 from ...utils.translation_utils import gettext_many_lazy as __
 
 if TYPE_CHECKING:
@@ -57,12 +65,14 @@ class TOTPLoginView(TemplateView):
         if request.user.is_authenticated:
             return redirect("public:region_selection")
 
-        if "mfa_user_id" not in request.session:
-            return redirect("public:login")
+        self.user = get_mfa_user(request)
 
-        self.user = get_user_model().objects.get(id=request.session["mfa_user_id"])
-
-        if not self.user.totp_key:
+        # TOTP may only be used as second factor after the password was verified
+        if (
+            not self.user
+            or not self.user.totp_key
+            or is_passwordless_mfa_login(request)
+        ):
             return redirect("public:login")
 
         # Now process dispatch as it otherwise normally would
@@ -79,9 +89,28 @@ class TOTPLoginView(TemplateView):
         """
         if TYPE_CHECKING:
             assert self.user
-        user_totp = request.POST.get("totp_code")
 
-        if check_totp_code(user_totp, self.user.totp_key):
+        # Lock the user row so concurrent requests cannot race the lockout
+        with transaction.atomic():
+            user = lock_mfa_user(self.user)
+            locked = is_mfa_locked(user)
+            success = not locked and use_totp_code(request.POST.get("totp_code"), user)
+            if success:
+                reset_failed_mfa_attempts(user)
+            elif not locked:
+                register_failed_mfa_attempt(user)
+
+        if locked:
+            messages.error(
+                request,
+                __(
+                    _("Too many failed login attempts."),
+                    _("Please try again later."),
+                ),
+            )
+            return render(request, self.template_name, self.get_context_data(**kwargs))
+
+        if success:
             auth_login(
                 request,
                 self.user,

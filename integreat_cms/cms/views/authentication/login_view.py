@@ -7,6 +7,8 @@ from django.contrib.auth import login as auth_login
 from django.contrib.auth import views as auth_views
 from django.shortcuts import redirect
 
+from ...utils.mfa_utils import start_mfa_login
+
 if TYPE_CHECKING:
     from django.contrib.auth.forms import AuthenticationForm
     from django.http.response import HttpResponseRedirect
@@ -30,9 +32,11 @@ class LoginView(auth_views.LoginView):
         """
         This function overwrites :meth:`~django.views.generic.edit.FormMixin.form_valid` which is called if the login
         form is valid. In case the user has mfa-keys configured, the login is delegated to
-        :class:`~integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView`. Else, the default method
-        :func:`~django.contrib.auth.login` is used to log the user in. After that, the user is redirected to
-        :attr:`~integreat_cms.core.settings.LOGIN_REDIRECT_URL`.
+        :class:`~integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView` or
+        :class:`~integreat_cms.cms.views.authentication.totp_login_view.TOTPLoginView`. This also applies to users with
+        passwordless authentication enabled, since the password alone must never be sufficient for accounts with a
+        second factor. Else, the default method :func:`~django.contrib.auth.login` is used to log the user in. After
+        that, the user is redirected to :attr:`~integreat_cms.core.settings.LOGIN_REDIRECT_URL`.
 
         :param form: User login form
         :return: Redirect user to mfa login view or to :attr:`~integreat_cms.core.settings.LOGIN_REDIRECT_URL`
@@ -40,14 +44,13 @@ class LoginView(auth_views.LoginView):
 
         user = form.get_user()
 
-        if not user.passwordless_authentication_enabled:
-            if user.fido_keys.exists():
-                self.request.session["mfa_user_id"] = user.id
-                return redirect("public:login_webauthn")
+        if user.fido_keys.exists():
+            start_mfa_login(self.request, user, passwordless=False)
+            return redirect("public:login_webauthn")
 
-            if user.totp_key:
-                self.request.session["mfa_user_id"] = user.id
-                return redirect("public:login_totp")
+        if user.totp_key:
+            start_mfa_login(self.request, user, passwordless=False)
+            return redirect("public:login_totp")
 
-        auth_login(self.request, form.get_user())
+        auth_login(self.request, user)
         return redirect(self.get_success_url())
