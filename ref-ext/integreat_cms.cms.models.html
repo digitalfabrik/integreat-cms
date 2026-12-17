@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-15T12:13:09+00:00" />
+    <meta property="article:modified_time" content="2026-12-17T17:18:37+00:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Models &mdash; integreat-cms 2026.12.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -504,6 +504,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../ref/tests.cms.html#test-language">Test Language</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ref/tests.cms.html#test-login">Test Login</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ref/tests.cms.html#test-media-library">Test Media Library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ref/tests.cms.html#test-mfa-login">Test MFA Login</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ref/tests.cms.html#test-page-filters">Test Page Filters</a></li>
 </ul>
 </li>
@@ -1201,6 +1202,8 @@
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.core.html#integreat_cms.core.settings.MEDIA_URL"><code class="docutils literal notranslate"><span class="pre">MEDIA_URL</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.core.html#integreat_cms.core.settings.MESSAGE_LOGGING_ENABLED"><code class="docutils literal notranslate"><span class="pre">MESSAGE_LOGGING_ENABLED</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.core.html#integreat_cms.core.settings.MESSAGE_STORAGE"><code class="docutils literal notranslate"><span class="pre">MESSAGE_STORAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="integreat_cms.core.html#integreat_cms.core.settings.MFA_LOCKOUT_MINUTES"><code class="docutils literal notranslate"><span class="pre">MFA_LOCKOUT_MINUTES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="integreat_cms.core.html#integreat_cms.core.settings.MFA_MAX_FAILED_ATTEMPTS"><code class="docutils literal notranslate"><span class="pre">MFA_MAX_FAILED_ATTEMPTS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.core.html#integreat_cms.core.settings.MIDDLEWARE"><code class="docutils literal notranslate"><span class="pre">MIDDLEWARE</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.core.html#integreat_cms.core.settings.MT_SOFT_MARGIN_FRACTION"><code class="docutils literal notranslate"><span class="pre">MT_SOFT_MARGIN_FRACTION</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.core.html#integreat_cms.core.settings.NOMINATIM_API_ENABLED"><code class="docutils literal notranslate"><span class="pre">NOMINATIM_API_ENABLED</span></code></a></li>
@@ -1696,6 +1699,18 @@
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_media_library.test_move_file"><code class="docutils literal notranslate"><span class="pre">test_move_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_media_library.test_replace_file"><code class="docutils literal notranslate"><span class="pre">test_replace_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_media_library.test_upload_file"><code class="docutils literal notranslate"><span class="pre">test_upload_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="tests.cms.html#module-tests.cms.test_mfa_login">Test MFA Login</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_mfa_login.password_login"><code class="docutils literal notranslate"><span class="pre">password_login()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_mfa_login.setup_mfa"><code class="docutils literal notranslate"><span class="pre">setup_mfa()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_mfa_login.test_password_login_requires_second_factor"><code class="docutils literal notranslate"><span class="pre">test_password_login_requires_second_factor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_mfa_login.test_totp_code_cannot_be_reused"><code class="docutils literal notranslate"><span class="pre">test_totp_code_cannot_be_reused()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_mfa_login.test_totp_lockout"><code class="docutils literal notranslate"><span class="pre">test_totp_lockout()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_mfa_login.test_totp_login_success"><code class="docutils literal notranslate"><span class="pre">test_totp_login_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_mfa_login.test_totp_not_available_after_passwordless_login"><code class="docutils literal notranslate"><span class="pre">test_totp_not_available_after_passwordless_login()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_rejects_password_post"><code class="docutils literal notranslate"><span class="pre">test_webauthn_login_view_rejects_password_post()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_requires_first_step"><code class="docutils literal notranslate"><span class="pre">test_webauthn_login_view_requires_first_step()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.html#module-tests.cms.test_page_filters">Test Page Filters</a><ul>
@@ -6478,6 +6493,7 @@ Please refer to <a class="reference external" href="https://docs.djangoproject.c
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.email_user"><code class="docutils literal notranslate"><span class="pre">User.email_user()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.event_translations"><code class="docutils literal notranslate"><span class="pre">User.event_translations</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.externalcalendar_set"><code class="docutils literal notranslate"><span class="pre">User.externalcalendar_set</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.failed_mfa_attempts"><code class="docutils literal notranslate"><span class="pre">User.failed_mfa_attempts</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.feedback"><code class="docutils literal notranslate"><span class="pre">User.feedback</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.fido_keys"><code class="docutils literal notranslate"><span class="pre">User.fido_keys</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.first_name"><code class="docutils literal notranslate"><span class="pre">User.first_name</span></code></a></li>
@@ -6518,6 +6534,7 @@ Please refer to <a class="reference external" href="https://docs.djangoproject.c
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.last_login"><code class="docutils literal notranslate"><span class="pre">User.last_login</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.last_name"><code class="docutils literal notranslate"><span class="pre">User.last_name</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.machine_translation_reports"><code class="docutils literal notranslate"><span class="pre">User.machine_translation_reports</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.mfa_locked_until"><code class="docutils literal notranslate"><span class="pre">User.mfa_locked_until</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.natural_key"><code class="docutils literal notranslate"><span class="pre">User.natural_key()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.normalize_username"><code class="docutils literal notranslate"><span class="pre">User.normalize_username()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.objects"><code class="docutils literal notranslate"><span class="pre">User.objects</span></code></a></li>
@@ -6541,6 +6558,7 @@ Please refer to <a class="reference external" href="https://docs.djangoproject.c
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.set_unusable_password"><code class="docutils literal notranslate"><span class="pre">User.set_unusable_password()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.suggest"><code class="docutils literal notranslate"><span class="pre">User.suggest()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.totp_key"><code class="docutils literal notranslate"><span class="pre">User.totp_key</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.totp_last_used_timestep"><code class="docutils literal notranslate"><span class="pre">User.totp_last_used_timestep</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.unique_error_message"><code class="docutils literal notranslate"><span class="pre">User.unique_error_message()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.unread_chat_messages"><code class="docutils literal notranslate"><span class="pre">User.unread_chat_messages</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.update_chat_last_visited"><code class="docutils literal notranslate"><span class="pre">User.update_chat_last_visited()</span></code></a></li>
@@ -11223,7 +11241,7 @@ specifying whether an object was created.</p>
         | <a href="https://integreat-app.de/" target="_blank">Website</a>
         | <a href="https://integreat.app/" target="_blank">Web-App</a>
         | <a href="https://github.com/digitalfabrik/" target="_blank">GitHub</a>
-      <span class="lastupdated">Last updated on Dec 15, 2026.
+      <span class="lastupdated">Last updated on Dec 17, 2026.
       </span></p>
   </div>
 

@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-11T07:21:52+00:00" />
+    <meta property="article:modified_time" content="2026-12-17T17:18:37+00:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Utils &mdash; integreat-cms 2026.12.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -504,6 +504,7 @@
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-language">Test Language</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-login">Test Login</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-media-library">Test Media Library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-mfa-login">Test MFA Login</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-page-filters">Test Page Filters</a></li>
 </ul>
 </li>
@@ -1201,6 +1202,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MEDIA_URL"><code class="docutils literal notranslate"><span class="pre">MEDIA_URL</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MESSAGE_LOGGING_ENABLED"><code class="docutils literal notranslate"><span class="pre">MESSAGE_LOGGING_ENABLED</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MESSAGE_STORAGE"><code class="docutils literal notranslate"><span class="pre">MESSAGE_STORAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MFA_LOCKOUT_MINUTES"><code class="docutils literal notranslate"><span class="pre">MFA_LOCKOUT_MINUTES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MFA_MAX_FAILED_ATTEMPTS"><code class="docutils literal notranslate"><span class="pre">MFA_MAX_FAILED_ATTEMPTS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MIDDLEWARE"><code class="docutils literal notranslate"><span class="pre">MIDDLEWARE</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MT_SOFT_MARGIN_FRACTION"><code class="docutils literal notranslate"><span class="pre">MT_SOFT_MARGIN_FRACTION</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.NOMINATIM_API_ENABLED"><code class="docutils literal notranslate"><span class="pre">NOMINATIM_API_ENABLED</span></code></a></li>
@@ -1696,6 +1699,18 @@
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_media_library.test_move_file"><code class="docutils literal notranslate"><span class="pre">test_move_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_media_library.test_replace_file"><code class="docutils literal notranslate"><span class="pre">test_replace_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_media_library.test_upload_file"><code class="docutils literal notranslate"><span class="pre">test_upload_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../ref-ext/tests.cms.html#module-tests.cms.test_mfa_login">Test MFA Login</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.password_login"><code class="docutils literal notranslate"><span class="pre">password_login()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.setup_mfa"><code class="docutils literal notranslate"><span class="pre">setup_mfa()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_password_login_requires_second_factor"><code class="docutils literal notranslate"><span class="pre">test_password_login_requires_second_factor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_code_cannot_be_reused"><code class="docutils literal notranslate"><span class="pre">test_totp_code_cannot_be_reused()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_lockout"><code class="docutils literal notranslate"><span class="pre">test_totp_lockout()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_login_success"><code class="docutils literal notranslate"><span class="pre">test_totp_login_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_not_available_after_passwordless_login"><code class="docutils literal notranslate"><span class="pre">test_totp_not_available_after_passwordless_login()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_rejects_password_post"><code class="docutils literal notranslate"><span class="pre">test_webauthn_login_view_rejects_password_post()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_requires_first_step"><code class="docutils literal notranslate"><span class="pre">test_webauthn_login_view_requires_first_step()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../ref-ext/tests.cms.html#module-tests.cms.test_page_filters">Test Page Filters</a><ul>
@@ -3084,7 +3099,7 @@ are ‘n’, ‘no’, ‘f’, ‘false’, ‘off’, and ‘0’.  Raises Val
         | <a href="https://integreat-app.de/" target="_blank">Website</a>
         | <a href="https://integreat.app/" target="_blank">Web-App</a>
         | <a href="https://github.com/digitalfabrik/" target="_blank">GitHub</a>
-      <span class="lastupdated">Last updated on Dec 11, 2026.
+      <span class="lastupdated">Last updated on Dec 17, 2026.
       </span></p>
   </div>
 

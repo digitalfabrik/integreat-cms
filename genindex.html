@@ -500,6 +500,7 @@
 <li class="toctree-l3"><a class="reference internal" href="ref/tests.cms.html#test-language">Test Language</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ref/tests.cms.html#test-login">Test Login</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ref/tests.cms.html#test-media-library">Test Media Library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ref/tests.cms.html#test-mfa-login">Test MFA Login</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ref/tests.cms.html#test-page-filters">Test Page Filters</a></li>
 </ul>
 </li>
@@ -1197,6 +1198,8 @@
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MEDIA_URL"><code class="docutils literal notranslate"><span class="pre">MEDIA_URL</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MESSAGE_LOGGING_ENABLED"><code class="docutils literal notranslate"><span class="pre">MESSAGE_LOGGING_ENABLED</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MESSAGE_STORAGE"><code class="docutils literal notranslate"><span class="pre">MESSAGE_STORAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MFA_LOCKOUT_MINUTES"><code class="docutils literal notranslate"><span class="pre">MFA_LOCKOUT_MINUTES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MFA_MAX_FAILED_ATTEMPTS"><code class="docutils literal notranslate"><span class="pre">MFA_MAX_FAILED_ATTEMPTS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MIDDLEWARE"><code class="docutils literal notranslate"><span class="pre">MIDDLEWARE</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MT_SOFT_MARGIN_FRACTION"><code class="docutils literal notranslate"><span class="pre">MT_SOFT_MARGIN_FRACTION</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.NOMINATIM_API_ENABLED"><code class="docutils literal notranslate"><span class="pre">NOMINATIM_API_ENABLED</span></code></a></li>
@@ -1692,6 +1695,18 @@
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_media_library.test_move_file"><code class="docutils literal notranslate"><span class="pre">test_move_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_media_library.test_replace_file"><code class="docutils literal notranslate"><span class="pre">test_replace_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_media_library.test_upload_file"><code class="docutils literal notranslate"><span class="pre">test_upload_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ref-ext/tests.cms.html#module-tests.cms.test_mfa_login">Test MFA Login</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.password_login"><code class="docutils literal notranslate"><span class="pre">password_login()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.setup_mfa"><code class="docutils literal notranslate"><span class="pre">setup_mfa()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_password_login_requires_second_factor"><code class="docutils literal notranslate"><span class="pre">test_password_login_requires_second_factor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_code_cannot_be_reused"><code class="docutils literal notranslate"><span class="pre">test_totp_code_cannot_be_reused()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_lockout"><code class="docutils literal notranslate"><span class="pre">test_totp_lockout()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_login_success"><code class="docutils literal notranslate"><span class="pre">test_totp_login_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_not_available_after_passwordless_login"><code class="docutils literal notranslate"><span class="pre">test_totp_not_available_after_passwordless_login()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_rejects_password_post"><code class="docutils literal notranslate"><span class="pre">test_webauthn_login_view_rejects_password_post()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_requires_first_step"><code class="docutils literal notranslate"><span class="pre">test_webauthn_login_view_requires_first_step()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="ref-ext/tests.cms.html#module-tests.cms.test_page_filters">Test Page Filters</a><ul>
@@ -6582,8 +6597,6 @@
 
       <ul>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.authentication_form">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView attribute)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.authentication_form">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
 </li>
       </ul></li>
       <li><a href="ref-ext/integreat_cms.cms.forms.users.html#integreat_cms.cms.forms.users.authentication_form.AuthenticationForm">AuthenticationForm (class in integreat_cms.cms.forms.users.authentication_form)</a>
@@ -11531,6 +11544,8 @@
         <li><a href="ref-ext/integreat_cms.google_translate_api.html#integreat_cms.google_translate_api.google_translate_api_client.GoogleTranslateApiClient.failed_because_too_long_text">(integreat_cms.google_translate_api.google_translate_api_client.GoogleTranslateApiClient attribute)</a>
 </li>
       </ul></li>
+      <li><a href="ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.failed_mfa_attempts">failed_mfa_attempts (integreat_cms.cms.models.users.user.User attribute)</a>
+</li>
       <li><a href="ref-ext/integreat_cms.core.utils.html#integreat_cms.core.utils.machine_translation_api_client.MachineTranslationApiClient.failed_translations">failed_translations (integreat_cms.core.utils.machine_translation_api_client.MachineTranslationApiClient attribute)</a>
 
       <ul>
@@ -12121,14 +12136,14 @@
 </li>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_delete_orphaned_region_media.fixture_media_directories">fixture_media_directories() (in module tests.core.management.commands.test_delete_orphaned_region_media)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref-ext/integreat_cms.cms.views.feedback.html#integreat_cms.cms.views.feedback.feedback_resource.FeedbackResource.for_delete">for_delete() (integreat_cms.cms.views.feedback.feedback_resource.FeedbackResource method)</a>
 
       <ul>
         <li><a href="ref-ext/integreat_cms.cms.views.region_condition.html#integreat_cms.cms.views.region_condition.region_condition_actions.RegionConditionResource.for_delete">(integreat_cms.cms.views.region_condition.region_condition_actions.RegionConditionResource method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref-ext/integreat_cms.cms.models.html#integreat_cms.cms.models.abstract_content_translation.AbstractContentTranslation.foreign_field">foreign_field() (integreat_cms.cms.models.abstract_content_translation.AbstractContentTranslation static method)</a>
 
       <ul>
@@ -12182,8 +12197,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.form_class">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView attribute)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.form_class">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.form_class">(integreat_cms.cms.views.delete_views.CustomDeleteView attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.form_views.CustomCreateView.form_class">(integreat_cms.cms.views.form_views.CustomCreateView attribute)</a>
@@ -12228,8 +12241,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.form_invalid">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.form_invalid">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.form_invalid">(integreat_cms.cms.views.delete_views.CustomDeleteView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.form_views.CustomCreateView.form_invalid">(integreat_cms.cms.views.form_views.CustomCreateView method)</a>
@@ -12267,8 +12278,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView.form_valid">(integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.form_valid">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.form_valid">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.form_valid">(integreat_cms.cms.views.delete_views.CustomDeleteView method)</a>
 </li>
@@ -13928,8 +13937,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.get_default_redirect_url">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.get_default_redirect_url">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
-</li>
       </ul></li>
       <li><a href="ref-ext/integreat_cms.cms.models.html#integreat_cms.cms.models.abstract_base_model.AbstractBaseModel.get_deferred_fields">get_deferred_fields() (integreat_cms.cms.models.abstract_base_model.AbstractBaseModel method)</a>
 
@@ -14436,8 +14443,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.get_form">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.get_form">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.get_form">(integreat_cms.cms.views.delete_views.CustomDeleteView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.form_views.CustomCreateView.get_form">(integreat_cms.cms.views.form_views.CustomCreateView method)</a>
@@ -14475,8 +14480,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView.get_form_class">(integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.get_form_class">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.get_form_class">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.get_form_class">(integreat_cms.cms.views.delete_views.CustomDeleteView method)</a>
 </li>
@@ -14519,8 +14522,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView.get_form_kwargs">(integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.get_form_kwargs">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.get_form_kwargs">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.get_form_kwargs">(integreat_cms.cms.views.delete_views.CustomDeleteView method)</a>
 </li>
@@ -14609,8 +14610,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView.get_initial">(integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.get_initial">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.get_initial">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.get_initial">(integreat_cms.cms.views.delete_views.CustomDeleteView method)</a>
 </li>
@@ -16030,8 +16029,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.get_prefix">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.get_prefix">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.get_prefix">(integreat_cms.cms.views.delete_views.CustomDeleteView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.form_views.CustomCreateView.get_prefix">(integreat_cms.cms.views.form_views.CustomCreateView method)</a>
@@ -16598,8 +16595,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.get_redirect_url">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.get_redirect_url">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.bulk_action_views.BulkActionView.get_redirect_url">(integreat_cms.cms.views.bulk_action_views.BulkActionView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.bulk_action_views.BulkArchiveView.get_redirect_url">(integreat_cms.cms.views.bulk_action_views.BulkArchiveView method)</a>
@@ -16964,8 +16959,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.get_success_url">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.get_success_url">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.get_success_url">(integreat_cms.cms.views.delete_views.CustomDeleteView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomModelDeleteMixin.get_success_url">(integreat_cms.cms.views.delete_views.CustomModelDeleteMixin method)</a>
@@ -17001,8 +16994,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.logout_view.LogoutView.get_success_url_allowed_hosts">(integreat_cms.cms.views.authentication.logout_view.LogoutView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.get_success_url_allowed_hosts">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.get_success_url_allowed_hosts">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
 </li>
       </ul></li>
       <li><a href="ref-ext/integreat_cms.core.utils.html#integreat_cms.core.utils.machine_translation_api_client.MachineTranslationApiClient.get_successful_translation_message">get_successful_translation_message() (integreat_cms.core.utils.machine_translation_api_client.MachineTranslationApiClient method)</a>
@@ -17206,6 +17197,8 @@
       <li><a href="ref-ext/integreat_cms.cms.views.statistics.html#integreat_cms.cms.views.statistics.statistics_actions.get_total_visits_ajax">get_total_visits_ajax() (in module integreat_cms.cms.views.statistics.statistics_actions)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.matomo_api.html#integreat_cms.matomo_api.matomo_api_client.MatomoApiClient.get_total_visits_async">get_total_visits_async() (integreat_cms.matomo_api.matomo_api_client.MatomoApiClient method)</a>
+</li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.totp_utils.get_totp_timestep">get_totp_timestep() (in module integreat_cms.cms.utils.totp_utils)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.models.html#integreat_cms.cms.models.abstract_content_model.AbstractContentModel.get_translatable_attributes">get_translatable_attributes() (integreat_cms.cms.models.abstract_content_model.AbstractContentModel method)</a>
 
@@ -19452,8 +19445,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.initial">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView attribute)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.initial">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.initial">(integreat_cms.cms.views.delete_views.CustomDeleteView attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.form_views.CustomCreateView.initial">(integreat_cms.cms.views.form_views.CustomCreateView attribute)</a>
@@ -21601,8 +21592,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#module-integreat_cms.cms.views.authentication.password_reset_confirm_view">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     integreat_cms.cms.views.authentication.password_reset_view
 
@@ -21610,6 +21599,8 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#module-integreat_cms.cms.views.authentication.password_reset_view">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     integreat_cms.cms.views.authentication.passwordless_login_view
 
@@ -23681,6 +23672,8 @@
         <li><a href="ref-ext/integreat_cms.cms.forms.users.html#integreat_cms.cms.forms.users.organization_field.OrganizationFieldWidget.is_localized">(integreat_cms.cms.forms.users.organization_field.OrganizationFieldWidget attribute)</a>
 </li>
       </ul></li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.mfa_utils.is_mfa_locked">is_mfa_locked() (in module integreat_cms.cms.utils.mfa_utils)</a>
+</li>
       <li><a href="ref-ext/integreat_cms.cms.forms.chat.html#integreat_cms.cms.forms.chat.chat_message_form.ChatMessageForm.is_multipart">is_multipart() (integreat_cms.cms.forms.chat.chat_message_form.ChatMessageForm method)</a>
 
       <ul>
@@ -23814,6 +23807,8 @@
       <li><a href="ref-ext/integreat_cms.cms.html#integreat_cms.cms.rules.is_page_author">is_page_author() (in module integreat_cms.cms.rules)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.html#integreat_cms.cms.rules.is_page_editor">is_page_editor() (in module integreat_cms.cms.rules)</a>
+</li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.mfa_utils.is_passwordless_mfa_login">is_passwordless_mfa_login() (in module integreat_cms.cms.utils.mfa_utils)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.models.events.html#integreat_cms.cms.models.events.event.Event.is_past">is_past (integreat_cms.cms.models.events.event.Event attribute)</a>
 </li>
@@ -24659,6 +24654,8 @@
       </ul></li>
       <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.content_edit_lock.lock_content">lock_content() (in module integreat_cms.cms.utils.content_edit_lock)</a>
 </li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.mfa_utils.lock_mfa_user">lock_mfa_user() (in module integreat_cms.cms.utils.mfa_utils)</a>
+</li>
       <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.tree_mutex.LOCK_SECONDS">LOCK_SECONDS (in module integreat_cms.cms.utils.tree_mutex)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.core.html#integreat_cms.core.circleci_settings.LOG_LEVEL">LOG_LEVEL (in module integreat_cms.core.circleci_settings)</a>
@@ -25350,6 +25347,12 @@
       <li><a href="ref-ext/integreat_cms.cms.models.places.html#integreat_cms.cms.models.places.place_translation.PlaceTranslation.meta_description">meta_description (integreat_cms.cms.models.places.place_translation.PlaceTranslation attribute)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.models.regions.html#integreat_cms.cms.models.regions.region_condition.RegionCondition.METRICS">METRICS (integreat_cms.cms.models.regions.region_condition.RegionCondition attribute)</a>
+</li>
+      <li><a href="ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.mfa_locked_until">mfa_locked_until (integreat_cms.cms.models.users.user.User attribute)</a>
+</li>
+      <li><a href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MFA_LOCKOUT_MINUTES">MFA_LOCKOUT_MINUTES (in module integreat_cms.core.settings)</a>
+</li>
+      <li><a href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MFA_MAX_FAILED_ATTEMPTS">MFA_MAX_FAILED_ATTEMPTS (in module integreat_cms.core.settings)</a>
 </li>
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_tree_mutex.mforth">mforth() (in module tests.cms.utils.test_tree_mutex)</a>
 </li>
@@ -26729,6 +26732,8 @@
 </li>
         <li><a href="ref-ext/tests.cms.html#module-tests.cms.test_media_library">tests.cms.test_media_library</a>
 </li>
+        <li><a href="ref-ext/tests.cms.html#module-tests.cms.test_mfa_login">tests.cms.test_mfa_login</a>
+</li>
         <li><a href="ref-ext/tests.cms.html#module-tests.cms.test_page_filters">tests.cms.test_page_filters</a>
 </li>
         <li><a href="ref-ext/tests.cms.utils.html#module-tests.cms.utils">tests.cms.utils</a>
@@ -27138,8 +27143,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.logout_view.LogoutView.next_page">(integreat_cms.cms.views.authentication.logout_view.LogoutView attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.next_page">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView attribute)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.next_page">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
 </li>
       </ul></li>
       <li><a href="ref-ext/integreat_cms.cms.models.html#integreat_cms.cms.models.abstract_tree_node.AbstractTreeNode.next_region_sibling">next_region_sibling (integreat_cms.cms.models.abstract_tree_node.AbstractTreeNode attribute)</a>
@@ -28942,6 +28945,8 @@
 </li>
       <li><a href="ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.password">password (integreat_cms.cms.models.users.user.User attribute)</a>
 </li>
+      <li><a href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.password_login">password_login() (in module tests.cms.test_mfa_login)</a>
+</li>
       <li><a href="ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.passwordless_authentication_enabled">passwordless_authentication_enabled (integreat_cms.cms.models.users.user.User attribute)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.forms.users.html#integreat_cms.cms.forms.users.passwordless_authentication_form.PasswordlessAuthenticationForm">PasswordlessAuthenticationForm (class in integreat_cms.cms.forms.users.passwordless_authentication_form)</a>
@@ -29853,8 +29858,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.totp_login_view.TOTPLoginView.post">(integreat_cms.cms.views.authentication.totp_login_view.TOTPLoginView method)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.post">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_verify_view.WebAuthnVerifyView.post">(integreat_cms.cms.views.authentication.webauthn.webauthn_verify_view.WebAuthnVerifyView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.bulk_action_views.BulkActionView.post">(integreat_cms.cms.views.bulk_action_views.BulkActionView method)</a>
@@ -30435,8 +30438,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.prefix">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView attribute)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.prefix">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.prefix">(integreat_cms.cms.views.delete_views.CustomDeleteView attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.form_views.CustomCreateView.prefix">(integreat_cms.cms.views.form_views.CustomCreateView attribute)</a>
@@ -30842,8 +30843,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView.put">(integreat_cms.cms.views.authentication.password_reset_view.PasswordResetView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.put">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView method)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.put">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView method)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.bulk_action_views.BulkActionView.put">(integreat_cms.cms.views.bulk_action_views.BulkActionView method)</a>
 </li>
@@ -31555,8 +31554,6 @@
       <ul>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.redirect_authenticated_user">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView attribute)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.redirect_authenticated_user">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
-</li>
       </ul></li>
       <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.login_view.LoginView.redirect_field_name">redirect_field_name (integreat_cms.cms.views.authentication.login_view.LoginView attribute)</a>
 
@@ -31564,8 +31561,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.logout_view.LogoutView.redirect_field_name">(integreat_cms.cms.views.authentication.logout_view.LogoutView attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.redirect_field_name">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView attribute)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.redirect_field_name">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.bulk_action_views.BulkActionView.redirect_field_name">(integreat_cms.cms.views.bulk_action_views.BulkActionView attribute)</a>
 </li>
@@ -32037,6 +32032,8 @@
       <li><a href="ref-ext/integreat_cms.cms.views.users.html#integreat_cms.cms.views.users.region_user_form_view.RegionUserFormView">RegionUserFormView (class in integreat_cms.cms.views.users.region_user_form_view)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.views.users.html#integreat_cms.cms.views.users.region_user_list_view.RegionUserListView">RegionUserListView (class in integreat_cms.cms.views.users.region_user_list_view)</a>
+</li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.mfa_utils.register_failed_mfa_attempt">register_failed_mfa_attempt() (in module integreat_cms.cms.utils.mfa_utils)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.core.signals.html#integreat_cms.core.signals.hix_signals.register_listeners">register_listeners() (in module integreat_cms.core.signals.hix_signals)</a>
 </li>
@@ -32672,6 +32669,8 @@
         <li><a href="ref-ext/tests.cms.views.html#tests.cms.views.test_view_heading_hierarchy.HeadingLevelParser.reset">(tests.cms.views.test_view_heading_hierarchy.HeadingLevelParser method)</a>
 </li>
       </ul></li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.mfa_utils.reset_failed_mfa_attempts">reset_failed_mfa_attempts() (in module integreat_cms.cms.utils.mfa_utils)</a>
+</li>
       <li><a href="ref-ext/tests.html#tests.conftest.reset_linkcheck_listeners">reset_linkcheck_listeners() (in module tests.conftest)</a>
 </li>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_send_push_notifications.TestSendPushNotification.reset_state">reset_state() (tests.core.management.commands.test_send_push_notifications.TestSendPushNotification method)</a>
@@ -34198,6 +34197,8 @@
         <li><a href="ref-ext/tests.firebase_api.html#tests.firebase_api.test_firebase_api_client.TestFirebaseApiClient.setup_method">(tests.firebase_api.test_firebase_api_client.TestFirebaseApiClient method)</a>
 </li>
       </ul></li>
+      <li><a href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.setup_mfa">setup_mfa() (in module tests.cms.test_mfa_login)</a>
+</li>
       <li><a href="ref-ext/integreat_cms.integreat_celery.html#integreat_cms.integreat_celery.celery.setup_periodic_tasks">setup_periodic_tasks() (in module integreat_cms.integreat_celery.celery)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.shadow_instance.ShadowInstance">ShadowInstance (class in integreat_cms.cms.utils.shadow_instance)</a>
@@ -34586,6 +34587,8 @@
 </li>
       <li><a href="ref-ext/integreat_cms.core.utils.html#integreat_cms.core.utils.machine_translation_celery_task.start_machine_translations">start_machine_translations() (in module integreat_cms.core.utils.machine_translation_celery_task)</a>
 </li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.mfa_utils.start_mfa_login">start_mfa_login() (in module integreat_cms.cms.utils.mfa_utils)</a>
+</li>
       <li><a href="ref-ext/integreat_cms.xliff.html#integreat_cms.xliff.base_serializer.Serializer.start_object">start_object() (integreat_cms.xliff.base_serializer.Serializer method)</a>
 
       <ul>
@@ -34771,8 +34774,6 @@
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.success_url">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView attribute)</a>
 </li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.success_url">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
-</li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.delete_views.CustomDeleteView.success_url">(integreat_cms.cms.views.delete_views.CustomDeleteView attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.html#integreat_cms.cms.views.form_views.CustomCreateView.success_url">(integreat_cms.cms.views.form_views.CustomCreateView attribute)</a>
@@ -34806,8 +34807,6 @@
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.logout_view.LogoutView.success_url_allowed_hosts">(integreat_cms.cms.views.authentication.logout_view.LogoutView attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView.success_url_allowed_hosts">(integreat_cms.cms.views.authentication.passwordless_login_view.PasswordlessLoginView attribute)</a>
-</li>
-        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.success_url_allowed_hosts">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
 </li>
       </ul></li>
       <li><a href="ref-ext/integreat_cms.core.utils.html#integreat_cms.core.utils.machine_translation_api_client.MachineTranslationApiClient.successful_translations">successful_translations (integreat_cms.core.utils.machine_translation_api_client.MachineTranslationApiClient attribute)</a>
@@ -36268,8 +36267,6 @@
 </li>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_duplicate_pages.test_duplicate_pages_missing_region_slug">test_duplicate_pages_missing_region_slug() (in module tests.core.management.commands.test_duplicate_pages)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_duplicate_pages.test_duplicate_pages_non_existing_region">test_duplicate_pages_non_existing_region() (in module tests.core.management.commands.test_duplicate_pages)</a>
 </li>
       <li><a href="ref-ext/tests.core.management.commands.html#tests.core.management.commands.test_duplicate_pages.test_duplicate_pages_prod">test_duplicate_pages_prod() (in module tests.core.management.commands.test_duplicate_pages)</a>
@@ -36280,6 +36277,8 @@
 </li>
       <li><a href="ref-ext/tests.cms.html#tests.cms.test_media_library.test_edit_directory">test_edit_directory() (in module tests.cms.test_media_library)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ref-ext/tests.cms.html#tests.cms.test_media_library.test_edit_file">test_edit_file() (in module tests.cms.test_media_library)</a>
 </li>
       <li><a href="ref-ext/tests.core.utils.html#tests.core.utils.test_machine_translation_celery_task.test_empty_object_ids_and_language_slugs_completes">test_empty_object_ids_and_language_slugs_completes() (in module tests.core.utils.test_machine_translation_celery_task)</a>
@@ -36500,6 +36499,8 @@
 </li>
       <li><a href="ref-ext/tests.cms.html#tests.cms.test_page_filters.test_page_filters">test_page_filters() (in module tests.cms.test_page_filters)</a>
 </li>
+      <li><a href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_password_login_requires_second_factor">test_password_login_requires_second_factor() (in module tests.cms.test_mfa_login)</a>
+</li>
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_pdf_utils.test_pdf_does_not_embed_local_files">test_pdf_does_not_embed_local_files() (in module tests.cms.utils.test_pdf_utils)</a>
 </li>
       <li><a href="ref-ext/tests.pdf.html#tests.pdf.test_pdf_export.test_pdf_export">test_pdf_export() (in module tests.pdf.test_pdf_export)</a>
@@ -36630,6 +36631,14 @@
 </li>
       <li><a href="ref-ext/tests.api.html#tests.api.test_region_statistics.test_time_limit_is_propagated_and_logged">test_time_limit_is_propagated_and_logged() (in module tests.api.test_region_statistics)</a>
 </li>
+      <li><a href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_code_cannot_be_reused">test_totp_code_cannot_be_reused() (in module tests.cms.test_mfa_login)</a>
+</li>
+      <li><a href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_lockout">test_totp_lockout() (in module tests.cms.test_mfa_login)</a>
+</li>
+      <li><a href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_login_success">test_totp_login_success() (in module tests.cms.test_mfa_login)</a>
+</li>
+      <li><a href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_not_available_after_passwordless_login">test_totp_not_available_after_passwordless_login() (in module tests.cms.test_mfa_login)</a>
+</li>
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_translation_utils.test_translate_link">test_translate_link() (in module tests.cms.utils.test_translation_utils)</a>
 </li>
       <li><a href="ref-ext/tests.cms.utils.html#tests.cms.utils.test_tree_mutex.test_tree_mutex">test_tree_mutex() (in module tests.cms.utils.test_tree_mutex)</a>
@@ -36697,6 +36706,10 @@
       <li><a href="ref-ext/tests.cms.views.status_code.html#tests.cms.views.status_code.test_view_status_code_8.test_view_status_code_8">test_view_status_code_8() (in module tests.cms.views.status_code.test_view_status_code_8)</a>
 </li>
       <li><a href="ref-ext/tests.cms.views.status_code.html#tests.cms.views.status_code.test_view_status_code_9.test_view_status_code_9">test_view_status_code_9() (in module tests.cms.views.status_code.test_view_status_code_9)</a>
+</li>
+      <li><a href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_rejects_password_post">test_webauthn_login_view_rejects_password_post() (in module tests.cms.test_mfa_login)</a>
+</li>
+      <li><a href="ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_requires_first_step">test_webauthn_login_view_requires_first_step() (in module tests.cms.test_mfa_login)</a>
 </li>
       <li><a href="ref-ext/tests.firebase_api.html#tests.firebase_api.test_firebase_data_client.TestFirebaseDataClient.test_without_analytics_labels">test_without_analytics_labels() (tests.firebase_api.test_firebase_data_client.TestFirebaseDataClient method)</a>
 </li>
@@ -36843,6 +36856,13 @@
 
       <ul>
         <li><a href="ref-ext/tests.cms.html#module-tests.cms.test_media_library">module</a>
+</li>
+      </ul></li>
+      <li>
+    tests.cms.test_mfa_login
+
+      <ul>
+        <li><a href="ref-ext/tests.cms.html#module-tests.cms.test_mfa_login">module</a>
 </li>
       </ul></li>
       <li>
@@ -37651,6 +37671,8 @@
       <li><a href="ref-ext/integreat_cms.cms.models.chat.html#integreat_cms.cms.models.chat.user_chat.UserChat.total_words_generated">total_words_generated (integreat_cms.cms.models.chat.user_chat.UserChat attribute)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.totp_key">totp_key (integreat_cms.cms.models.users.user.User attribute)</a>
+</li>
+      <li><a href="ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.totp_last_used_timestep">totp_last_used_timestep (integreat_cms.cms.models.users.user.User attribute)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.views.settings.html#integreat_cms.cms.views.settings.totp_delete_view.TOTPDeleteView">TOTPDeleteView (class in integreat_cms.cms.views.settings.totp_delete_view)</a>
 </li>
@@ -38484,6 +38506,8 @@
         <li><a href="ref-ext/integreat_cms.cms.forms.users.html#integreat_cms.cms.forms.users.organization_field.OrganizationFieldWidget.use_required_attribute">(integreat_cms.cms.forms.users.organization_field.OrganizationFieldWidget method)</a>
 </li>
       </ul></li>
+      <li><a href="ref-ext/integreat_cms.cms.utils.html#integreat_cms.cms.utils.totp_utils.use_totp_code">use_totp_code() (in module integreat_cms.cms.utils.totp_utils)</a>
+</li>
       <li><a href="ref-ext/integreat_cms.core.html#integreat_cms.core.settings.USE_TZ">USE_TZ (in module integreat_cms.core.settings)</a>
 </li>
       <li><a href="ref-ext/integreat_cms.cms.views.contacts.html#integreat_cms.cms.views.contacts.contact_from_existing_data.used_as_simple_link">used_as_simple_link() (in module integreat_cms.cms.views.contacts.contact_from_existing_data)</a>
@@ -38500,6 +38524,8 @@
         <li><a href="ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user_fido_key.FidoKey.user">(integreat_cms.cms.models.users.user_fido_key.FidoKey attribute)</a>
 </li>
         <li><a href="ref-ext/integreat_cms.cms.views.authentication.html#integreat_cms.cms.views.authentication.totp_login_view.TOTPLoginView.user">(integreat_cms.cms.views.authentication.totp_login_view.TOTPLoginView attribute)</a>
+</li>
+        <li><a href="ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView.user">(integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.WebAuthnLoginView attribute)</a>
 </li>
       </ul></li>
       <li><a href="ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User.DoesNotExist">User.DoesNotExist</a>

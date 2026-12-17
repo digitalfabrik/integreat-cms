@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta property="article:modified_time" content="2026-12-11T07:21:52+00:00" />
+    <meta property="article:modified_time" content="2026-12-17T17:18:37+00:00" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Webauthn &mdash; integreat-cms 2026.12.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -504,6 +504,7 @@
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-language">Test Language</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-login">Test Login</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-media-library">Test Media Library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-mfa-login">Test MFA Login</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tests.cms.html#test-page-filters">Test Page Filters</a></li>
 </ul>
 </li>
@@ -1201,6 +1202,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MEDIA_URL"><code class="docutils literal notranslate"><span class="pre">MEDIA_URL</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MESSAGE_LOGGING_ENABLED"><code class="docutils literal notranslate"><span class="pre">MESSAGE_LOGGING_ENABLED</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MESSAGE_STORAGE"><code class="docutils literal notranslate"><span class="pre">MESSAGE_STORAGE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MFA_LOCKOUT_MINUTES"><code class="docutils literal notranslate"><span class="pre">MFA_LOCKOUT_MINUTES</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MFA_MAX_FAILED_ATTEMPTS"><code class="docutils literal notranslate"><span class="pre">MFA_MAX_FAILED_ATTEMPTS</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MIDDLEWARE"><code class="docutils literal notranslate"><span class="pre">MIDDLEWARE</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.MT_SOFT_MARGIN_FRACTION"><code class="docutils literal notranslate"><span class="pre">MT_SOFT_MARGIN_FRACTION</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/integreat_cms.core.html#integreat_cms.core.settings.NOMINATIM_API_ENABLED"><code class="docutils literal notranslate"><span class="pre">NOMINATIM_API_ENABLED</span></code></a></li>
@@ -1696,6 +1699,18 @@
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_media_library.test_move_file"><code class="docutils literal notranslate"><span class="pre">test_move_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_media_library.test_replace_file"><code class="docutils literal notranslate"><span class="pre">test_replace_file()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_media_library.test_upload_file"><code class="docutils literal notranslate"><span class="pre">test_upload_file()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../ref-ext/tests.cms.html#module-tests.cms.test_mfa_login">Test MFA Login</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.password_login"><code class="docutils literal notranslate"><span class="pre">password_login()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.setup_mfa"><code class="docutils literal notranslate"><span class="pre">setup_mfa()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_password_login_requires_second_factor"><code class="docutils literal notranslate"><span class="pre">test_password_login_requires_second_factor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_code_cannot_be_reused"><code class="docutils literal notranslate"><span class="pre">test_totp_code_cannot_be_reused()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_lockout"><code class="docutils literal notranslate"><span class="pre">test_totp_lockout()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_login_success"><code class="docutils literal notranslate"><span class="pre">test_totp_login_success()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_totp_not_available_after_passwordless_login"><code class="docutils literal notranslate"><span class="pre">test_totp_not_available_after_passwordless_login()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_rejects_password_post"><code class="docutils literal notranslate"><span class="pre">test_webauthn_login_view_rejects_password_post()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../ref-ext/tests.cms.html#tests.cms.test_mfa_login.test_webauthn_login_view_requires_first_step"><code class="docutils literal notranslate"><span class="pre">test_webauthn_login_view_requires_first_step()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../ref-ext/tests.cms.html#module-tests.cms.test_page_filters">Test Page Filters</a><ul>
@@ -2451,24 +2466,28 @@ This AJAX view is called asynchronously by JavaScript.</p>
 <h2>Webauthn Login View<a class="headerlink" href="#webauthn-login-view" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.</span></span><span class="sig-name descname"><span class="pre">WebAuthnLoginView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/integreat_cms/cms/views/authentication/webauthn/webauthn_login_view.py#L19"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView" title="(in Django v5.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">LoginView</span></code></a></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">integreat_cms.cms.views.authentication.webauthn.webauthn_login_view.</span></span><span class="sig-name descname"><span class="pre">WebAuthnLoginView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/integreat_cms/cms/views/authentication/webauthn/webauthn_login_view.py#L21"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.djangoproject.com/en/5.2/ref/class-based-views/base/#django.views.generic.base.TemplateView" title="(in Django v5.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateView</span></code></a></p>
 <p>View to extend the default login behavior from <a class="reference external" href="https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView" title="(in Django v5.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">LoginView</span></code></a> with
 multi-factor-authentication.</p>
+<p>This view only renders the page which triggers the WebAuthn flow in the browser. The actual authentication happens
+in <a class="reference internal" href="../ref-ext/integreat_cms.cms.views.authentication.webauthn.html#integreat_cms.cms.views.authentication.webauthn.webauthn_verify_view.WebAuthnVerifyView" title="integreat_cms.cms.views.authentication.webauthn.webauthn_verify_view.WebAuthnVerifyView"><code class="xref py py-class docutils literal notranslate"><span class="pre">WebAuthnVerifyView</span></code></a>. It
+intentionally does not inherit from <a class="reference external" href="https://docs.djangoproject.com/en/5.2/topics/auth/default/#django.contrib.auth.views.LoginView" title="(in Django v5.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">LoginView</span></code></a> and does not accept POST requests,
+because that would allow to log in with username and password only, skipping the second factor.</p>
 <dl class="py method">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">HttpRequest</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">HttpResponse</span></span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/integreat_cms/cms/views/authentication/webauthn/webauthn_login_view.py#L28"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
-<dd><p>Renders the login form for TOTP authentication</p>
+<span class="sig-name descname"><span class="pre">dispatch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">HttpRequest</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">HttpResponse</span></span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/integreat_cms/cms/views/authentication/webauthn/webauthn_login_view.py#L39"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Check whether WebAuthn login can be used right now</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>request</strong> (<em>HttpRequest</em>) – The current request</p></li>
 <li><p><strong>*args</strong> (<em>Any</em>) – The supplied arguments</p></li>
-<li><p><strong>**kwargs</strong> (<em>Any</em>) – The supplied kwargs</p></li>
+<li><p><strong>**kwargs</strong> (<em>Any</em>) – The supplied keyword arguments</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Rendered login form</p>
+<dd class="field-even"><p>Redirection to login form or region selection</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>HttpResponse</p>
@@ -2476,10 +2495,39 @@ multi-factor-authentication.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_context_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#dict" title="(in Python v3.13)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#str" title="(in Python v3.13)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/integreat_cms/cms/views/authentication/webauthn/webauthn_login_view.py#L57"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Get the context data for the WebAuthn login template</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>**kwargs</strong> (<em>Any</em>) – The supplied keyword arguments</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The context dictionary</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#dict" title="(in Python v3.13)">dict</a>[<a class="reference external" href="https://docs.python.org/3.13/builtins/stdtypes.html#str" title="(in Python v3.13)">str</a>, Any]</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py">
-<span class="sig-name descname"><span class="pre">template_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'authentication/login_webauthn.html'</span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/integreat_cms/cms/views/authentication/webauthn/webauthn_login_view.py#L19"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<span class="sig-name descname"><span class="pre">http_method_names</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['get']</span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/integreat_cms/cms/views/authentication/webauthn/webauthn_login_view.py#L21"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Only allow rendering the page</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">template_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'authentication/login_webauthn.html'</span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/integreat_cms/cms/views/authentication/webauthn/webauthn_login_view.py#L21"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
 <dd><p>The template to render (see <a class="reference external" href="https://docs.djangoproject.com/en/5.2/ref/class-based-views/mixins-simple/#django.views.generic.base.TemplateResponseMixin" title="(in Django v5.2)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TemplateResponseMixin</span></code></a>)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">user</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../ref-ext/integreat_cms.cms.models.users.html#integreat_cms.cms.models.users.user.User" title="integreat_cms.cms.models.users.user.User"><span class="pre">User</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.13/builtins/constants.html#None" title="(in Python v3.13)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="reference external" href="https://github.com/digitalfabrik/integreat-cms/blob/develop/integreat_cms/cms/views/authentication/webauthn/webauthn_login_view.py#L21"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>The user who tries to authenticate</p>
 </dd></dl>
 
 </dd></dl>
@@ -2529,7 +2577,7 @@ After a successful verification, the user is logged in.</p>
         | <a href="https://integreat-app.de/" target="_blank">Website</a>
         | <a href="https://integreat.app/" target="_blank">Web-App</a>
         | <a href="https://github.com/digitalfabrik/" target="_blank">GitHub</a>
-      <span class="lastupdated">Last updated on Dec 11, 2026.
+      <span class="lastupdated">Last updated on Dec 17, 2026.
       </span></p>
   </div>
 
