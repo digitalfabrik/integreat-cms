@@ -3,8 +3,12 @@ from unittest.mock import MagicMock
 
 import icalendar
 import pytest
+from django import forms
 
-from integreat_cms.cms.utils.external_calendar_utils import IcalEventData
+from integreat_cms.cms.utils.external_calendar_utils import (
+    format_form_errors,
+    IcalEventData,
+)
 
 pytestmark = pytest.mark.unit
 
@@ -79,3 +83,21 @@ def test_correct_handling_of_timezone_awareness() -> None:
         assert (
             data.end_time.hour == 11
         )  # DTEND;TZID=Europe/London:20260605T100000 -> 11AM ETC
+
+
+def test_format_form_errors_as_plain_text() -> None:
+    """
+    Tests that form errors are formatted as plain text without HTML markup or escaping
+    """
+
+    class ChoiceForm(forms.Form):
+        choice = forms.ChoiceField(choices=[("valid", "valid")])
+
+    form = ChoiceForm(data={"choice": "<b>invalid</b>"})
+    assert not form.is_valid()
+
+    formatted_errors = format_form_errors(form)
+    assert formatted_errors.startswith("choice: ")
+    assert "<b>invalid</b>" in formatted_errors
+    assert "&lt;" not in formatted_errors
+    assert "<ul" not in formatted_errors
