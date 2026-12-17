@@ -15,6 +15,7 @@ from integreat_cms.cms.constants import status
 from integreat_cms.cms.models.places.place import get_default_opening_hours
 from tests.constants import (
     ALL_ROLES,
+    ANONYMOUS,
     AUTHOR,
     CMS_TEAM,
     EDITOR,
@@ -71,7 +72,6 @@ if TYPE_CHECKING:
 VIEWS: ViewConfig = [
     (
         [
-            ("public:login_webauthn", ALL_ROLES),
             ("sitemap:index", ALL_ROLES),
             ("admin_dashboard", STAFF_ROLES),
             ("admin_feedback", STAFF_ROLES),
@@ -1575,6 +1575,8 @@ REDIRECT_VIEWS: Final[RedirectViewConfig] = [
     (
         [
             ("public:login", ROLES, settings.LOGIN_REDIRECT_URL),
+            ("public:login_webauthn", ROLES, reverse("public:region_selection")),
+            ("public:login_webauthn", [ANONYMOUS], settings.LOGIN_URL),
             ("public:password_reset", ROLES, settings.LOGIN_REDIRECT_URL),
             ("public:wiki_redirect", ALL_ROLES, settings.WIKI_URL),
             ("get_mfa_challenge", STAFF_ROLES, reverse("authenticate_modify_mfa")),
@@ -1745,7 +1747,6 @@ PARAMETRIZED_REDIRECT_VIEWS: Final[ParametrizedRedirectViewConfig] = [
 #: Public views that only work for anonymous users
 PARAMETRIZED_PUBLIC_VIEWS: Final[ParametrizedPublicViewConfig] = [
     ("public:login", {}),
-    ("public:login_webauthn", {}),
     ("public:password_reset", {}),
     ("public:password_reset", {"email": "root@root.root"}),
 ]

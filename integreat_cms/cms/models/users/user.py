@@ -113,6 +113,21 @@ class User(AbstractUser, AbstractBaseModel):
         verbose_name=_("TOTP key"),
         help_text=_("Will be used to generate TOTP codes"),
     )
+    totp_last_used_timestep = models.PositiveBigIntegerField(
+        null=True,
+        blank=True,
+        verbose_name=_("last used TOTP time step"),
+        help_text=_("Prevents TOTP codes from being used more than once"),
+    )
+    failed_mfa_attempts = models.PositiveSmallIntegerField(
+        default=0,
+        verbose_name=_("failed multi-factor authentication attempts"),
+    )
+    mfa_locked_until = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name=_("multi-factor authentication locked until"),
+    )
     passwordless_authentication_enabled = models.BooleanField(
         default=False,
         verbose_name=_("Enable passwordless authentication"),
