@@ -93,6 +93,20 @@ MISSING_FILE_LINKS: list[str] = [
     f"{settings.MEDIA_URL}../outside.pdf",
 ]
 
+#: URLs of existing static files (e.g. the icon images which can be inserted into the content via the editor)
+EXISTING_STATIC_FILE_LINKS: list[str] = [
+    f"{settings.STATIC_URL}svg/pin.svg",
+    f"{settings.BASE_URL}{settings.STATIC_URL}svg/www.svg",
+    f"{settings.BASE_URL}{settings.STATIC_URL}svg/email.svg",
+]
+
+#: URLs of missing static files
+MISSING_STATIC_FILE_LINKS: list[str] = [
+    f"{settings.STATIC_URL}svg/non-existing-icon.svg",
+    f"{settings.BASE_URL}{settings.STATIC_URL}svg/non-existing-icon.svg",
+    f"{settings.STATIC_URL}../outside.svg",
+]
+
 
 def prepage_url(link: str, trailing_slash: bool) -> Url:
     """
@@ -729,6 +743,38 @@ def test_check_file_missing(media_root: Path, link: str) -> None:
     """
     url, _ = Url.objects.get_or_create(url=link)
     assert url.type == "file"
+    assert check_internal(url) is False, f"URL '{link}' is not identified as invalid"
+    url.refresh_from_db()
+    assert url.status is False
+    assert url.last_checked is not None
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("link", EXISTING_STATIC_FILE_LINKS)
+def test_check_static_file_existing(link: str) -> None:
+    """
+    Check whether links to existing static files are marked as valid and get a check timestamp
+
+    :param link: The URL to check
+    """
+    url, _ = Url.objects.get_or_create(url=link)
+    assert url.type == "internal"
+    assert check_internal(url) is True, f"URL '{link}' is not identified as valid"
+    url.refresh_from_db()
+    assert url.status is True
+    assert url.last_checked is not None
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("link", MISSING_STATIC_FILE_LINKS)
+def test_check_static_file_missing(link: str) -> None:
+    """
+    Check whether links to missing static files are marked as invalid and get a check timestamp
+
+    :param link: The URL to check
+    """
+    url, _ = Url.objects.get_or_create(url=link)
+    assert url.type == "internal"
     assert check_internal(url) is False, f"URL '{link}' is not identified as invalid"
     url.refresh_from_db()
     assert url.status is False

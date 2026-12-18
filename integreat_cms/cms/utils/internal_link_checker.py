@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from urllib.parse import unquote, urlsplit
 
 from django.conf import settings
+from django.contrib.staticfiles import finders
 from django.core.exceptions import SuspiciousFileOperation
 from django.core.files.storage import default_storage
 from django.http import Http404
@@ -65,6 +66,28 @@ def check_file(url: Url) -> bool:
         mark_valid(url)
     else:
         logger.debug("File %r does not exist", path)
+        mark_invalid(url, _("The file does not exist."))
+    return url.status
+
+
+def check_static_file(url: Url) -> bool:
+    """
+    Check whether the static file referenced by the given URL exists in the static files storage.
+    This includes the icon images which can be inserted into the content via the editor.
+
+    :param url: The URL to the static file
+    :returns: The validity status of the URL
+    """
+    path = unquote(urlsplit(url.internal_url).path).removeprefix(settings.STATIC_URL)
+    try:
+        exists = bool(path) and bool(finders.find(path))
+    except SuspiciousFileOperation:
+        logger.debug("Static file path %r is invalid", path)
+        exists = False
+    if exists:
+        mark_valid(url)
+    else:
+        logger.debug("Static file %r does not exist", path)
         mark_invalid(url, _("The file does not exist."))
     return url.status
 
@@ -346,8 +369,12 @@ def check_internal(url: Url) -> bool | None:
         check_file(url)
     elif url.type != "internal":
         logger.debug("Skipping type %r", url.type)
+    elif url.internal_url.startswith(settings.STATIC_URL):
+        # URLs of static files (e.g. the icons which can be inserted into the content via the
+        # editor) are not content URLs and must not be interpreted as region links
+        check_static_file(url)
 
-    if url.type != "internal":
+    if url.type != "internal" or url.internal_url.startswith(settings.STATIC_URL):
         return url.status
 
     prepared_url = unquote(url.internal_url).strip("/")
