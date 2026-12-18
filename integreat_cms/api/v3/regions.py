@@ -34,6 +34,7 @@ def transform_region(region: Region) -> dict[str, Any]:
         "prefix": region.prefix,
         "name_without_prefix": region.name,
         "plz": region.postal_code,
+        "postal_codes": region.postal_codes,
         "extras": region.offers.exists(),
         "events": region.events_enabled,
         # The key stays "pois" because it is part of the public API contract

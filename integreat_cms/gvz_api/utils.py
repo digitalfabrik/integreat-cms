@@ -51,7 +51,7 @@ class GvzApiWrapper:
         Get details for a region id (i.e. Gemeindeschlüssel)
 
         :param ags: Gemeindeschlüssel
-        :return: dictionary containing longitude, latitude, type, id, name
+        :return: dictionary containing longitude, latitude, postal codes, type, id, name
         """
         logger.debug("GVZ API: Details for %r", ags)
         result = requests.get(
@@ -69,16 +69,17 @@ class GvzApiWrapper:
             "name": region["name"],
             "longitude": region["longitude"],
             "latitude": region["latitude"],
+            "postal_codes": sorted(set(region["zip_codes"])),
             "type": region["division_type"],
             "children": region["children"],
         }
 
     def get_child_coordinates(self, child_urls: list) -> dict:
         """
-        Recursively get coordinates for list of children
+        Recursively get coordinates and postal codes for list of children
 
         :param child_urls: URLs to REST API children
-        :return: dictionary of coordinates
+        :return: dictionary of coordinates and postal codes
         """
         result = {}
         for url in child_urls:
@@ -89,6 +90,7 @@ class GvzApiWrapper:
             result[response["name"]] = {
                 "longitude": response["longitude"],
                 "latitude": response["latitude"],
+                "postal_codes": sorted(set(response["zip_codes"])),
             }
             result.update(self.get_child_coordinates(response["children"]))
         return result
@@ -196,6 +198,7 @@ class GvzRegion:
         self.name: str = region_name or ""
         self.longitude = None
         self.latitude = None
+        self.postal_codes: list[str] = []
         self.child_coordinates = {}
 
         if self.ags and (details := api.get_details(self.ags)):
@@ -204,18 +207,37 @@ class GvzRegion:
             self.name = self.name or details["name"]
             self.longitude = details["longitude"]
             self.latitude = details["latitude"]
+            self.postal_codes = details["postal_codes"]
             self.child_coordinates = api.get_child_coordinates(details["children"])
+
+    def add_postal_codes_to_aliases(self, aliases: dict[str, Any]) -> dict[str, Any]:
+        """
+        Add the postal codes of the children to the given aliases which do not have postal codes yet.
+        Aliases which are not known in the GVZ are left unchanged.
+
+        :param aliases: The aliases of a region
+        :return: The aliases including postal codes
+        """
+        for name, alias in aliases.items():
+            if (
+                isinstance(alias, dict)
+                and "postal_codes" not in alias
+                and name in self.child_coordinates
+            ):
+                alias["postal_codes"] = self.child_coordinates[name]["postal_codes"]
+        return aliases
 
     def as_dict(self) -> dict[str, Any]:
         """
         Dictionary representation of region
 
-        :return: name, longitude, latitude, list of children
+        :return: name, longitude, latitude, postal codes, list of children
         """
         return {
             "name": str(self),
             "longitude": self.longitude,
             "latitude": self.latitude,
+            "postal_codes": self.postal_codes,
             "children": self.child_coordinates,
         }
 
