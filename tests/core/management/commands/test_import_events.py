@@ -3,6 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
+from django.contrib.auth import get_user_model
+from django.urls import reverse
 
 from integreat_cms.cms.models import (
     EventTranslation,
@@ -14,6 +16,7 @@ from integreat_cms.cms.models import (
 from ..utils import get_command_output
 
 if TYPE_CHECKING:
+    from django.test.client import Client
     from pytest_httpserver import HTTPServer
 
 CALENDAR_V1_EVENT_NAME = "Testevent"
@@ -41,6 +44,10 @@ CALENDAR_OUTLOOK = (
 CALENDAR_DAILY_EVENT = (
     "tests/core/management/commands/assets/calendars/event_with_daily_recurrence.ics"
 )
+CALENDAR_HTML_TITLE = (
+    "tests/core/management/commands/assets/calendars/event_with_html_title.ics"
+)
+CALENDAR_HTML_TITLE_EVENT_NAME = "<img src=x onerror=alert(1)>"
 CALENDAR_SINGLE_RECURRING_EVENT_A = (
     "tests/core/management/commands/assets/calendars/single_recurring_event_a.ics"
 )
@@ -386,3 +393,37 @@ def test_daily_event_not_imported(httpserver: HTTPServer, load_test_data: None) 
     assert not calendar.events.exists(), "The event should not exist"
 
     assert "Could not import event" in out
+
+
+@pytest.mark.django_db
+def test_import_errors_are_escaped(
+    httpserver: HTTPServer,
+    load_test_data: None,
+    client: Client,
+) -> None:
+    """
+    Tests that import errors containing data of the external calendar are not rendered as HTML
+    :param httpserver: The server
+    :param load_test_data: The fixture providing the test data (see :meth:`~tests.conftest.load_test_data`)
+    :param client: The Django test client
+    """
+    calendar_url = serve(httpserver, CALENDAR_HTML_TITLE)
+    calendar = setup_calendar(calendar_url)
+
+    get_command_output("import_events")
+
+    calendar.refresh_from_db()
+    assert CALENDAR_HTML_TITLE_EVENT_NAME in calendar.errors
+
+    client.force_login(get_user_model().objects.get(username="root"))
+    response = client.get(
+        reverse(
+            "external_calendar_list",
+            kwargs={"region_slug": calendar.region.slug},
+        ),
+    )
+
+    assert response.status_code == 200
+    content = response.content.decode("utf-8")
+    assert CALENDAR_HTML_TITLE_EVENT_NAME not in content
+    assert "&lt;img src=x onerror=alert(1)&gt;" in content
