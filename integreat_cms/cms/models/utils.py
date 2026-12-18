@@ -42,7 +42,8 @@ def format_object_translation(
         )
     if isinstance(object_translation.link_title, str):
         html_title = object_translation.link_title
-        text_title = object_translation.link_title
+        # ``link_title`` is the HTML-escaped title, so use the raw title for the plain text
+        text_title = str(object_translation)
     else:
         html_title = tostring(object_translation.link_title).decode("utf-8")
         text_title = (
