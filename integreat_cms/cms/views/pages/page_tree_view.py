@@ -156,7 +156,6 @@ class PageTreeView(TemplateView, PageContextMixin, MachineTranslationContextMixi
                 "mt_task_ids": mt_task_ids,
                 "textlab_languages": settings.TEXTLAB_API_LANGUAGES,
                 "filter_form": filter_form,
-                "XLIFF_EXPORT_VERSION": settings.XLIFF_EXPORT_VERSION,
                 "hix_threshold": settings.HIX_REQUIRED_FOR_MT,
                 "has_pages_in_translation": PageTranslation.objects.filter(
                     page__in=request.region.non_archived_pages,

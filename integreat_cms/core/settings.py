@@ -1341,47 +1341,6 @@ PDF_DEACTIVATED_LANGUAGES: Final[list[str]] = [
 ]
 
 
-#######################
-# XLIFF SERIALIZATION #
-#######################
-
-#: A dictionary of modules containing serializer definitions (provided as strings),
-#: keyed by a string identifier for that serialization type (see :setting:`django:SERIALIZATION_MODULES`).
-SERIALIZATION_MODULES: Final[dict[str, str]] = {
-    "xliff": "integreat_cms.xliff.generic_serializer",
-    "xliff-1.2": "integreat_cms.xliff.xliff1_serializer",
-    "xliff-2.0": "integreat_cms.xliff.xliff2_serializer",
-}
-
-#: The xliff version to be used for exports
-XLIFF_EXPORT_VERSION: Final[str] = os.environ.get(
-    "INTEGREAT_CMS_XLIFF_EXPORT_VERSION",
-    "xliff-1.2",
-)
-
-#: The default fields to be used for the XLIFF serialization
-XLIFF_DEFAULT_FIELDS: Final[tuple[str, ...]] = ("title", "content")
-
-#: A mapping for changed field names to preserve backward compatibility after a database field was renamed
-XLIFF_LEGACY_FIELDS: Final[dict[str, str]] = {"body": "content"}
-
-#: The directory where xliff files are stored
-XLIFF_ROOT: Final[str] = os.environ.get(
-    "INTEGREAT_CMS_XLIFF_ROOT",
-    os.path.join(BASE_DIR, "xliff"),
-)
-
-#: The directory to which xliff files should be uploaded (this should not be reachable by the webserver)
-XLIFF_UPLOAD_DIR: Final[str] = os.path.join(XLIFF_ROOT, "upload")
-
-#: The directory from which xliff files can be downloaded (this should be publicly available under the url specified in
-#: :attr:`~integreat_cms.core.settings.XLIFF_URL`)
-XLIFF_DOWNLOAD_DIR: Final[str] = os.path.join(XLIFF_ROOT, "download")
-
-#: The URL path where XLIFF files are served for download
-XLIFF_URL: Final[str] = "/xliff/"
-
-
 ############
 # DB Mutex #
 ############

@@ -957,43 +957,6 @@ urlpatterns: list[URLPattern] = [
                                             name="archived_pages",
                                         ),
                                         path(
-                                            "xliff/",
-                                            include(
-                                                [
-                                                    path(
-                                                        "download/",
-                                                        pages.ExportXliffView.as_view(
-                                                            prefetch_translations=True,
-                                                        ),
-                                                        name="download_xliff",
-                                                    ),
-                                                    path(
-                                                        "only-public/",
-                                                        pages.ExportXliffView.as_view(
-                                                            only_public=True,
-                                                            prefetch_public_translations=True,
-                                                        ),
-                                                        name="download_xliff_only_public",
-                                                    ),
-                                                    path(
-                                                        "multiple-languages/",
-                                                        pages.ExportMultiLanguageXliffView.as_view(),
-                                                        name="download_xliff_multiple_languages",
-                                                    ),
-                                                    path(
-                                                        "upload/",
-                                                        pages.upload_xliff,
-                                                        name="upload_xliff",
-                                                    ),
-                                                    path(
-                                                        "import/<uuid:xliff_dir>/",
-                                                        pages.PageXliffImportView.as_view(),
-                                                        name="import_xliff",
-                                                    ),
-                                                ],
-                                            ),
-                                        ),
-                                        path(
                                             "export/",
                                             pages.GeneratePdfView.as_view(),
                                             name="export_pdf",

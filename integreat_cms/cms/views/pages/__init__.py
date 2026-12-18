@@ -16,12 +16,9 @@ from .page_actions import (
     refresh_date,
     render_mirrored_page_field,
     restore_page,
-    upload_xliff,
 )
 from .page_bulk_actions import (
     CancelTranslationProcess,
-    ExportMultiLanguageXliffView,
-    ExportXliffView,
     GeneratePdfView,
     PageBulkArchiveView,
     PageBulkRestoreView,
@@ -33,5 +30,4 @@ from .page_permission_actions import (
 )
 from .page_tree_view import PageTreeView
 from .page_version_view import PageVersionView
-from .page_xliff_import_view import PageXliffImportView
 from .partial_page_tree_view import render_partial_page_tree_views
