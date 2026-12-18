@@ -10,9 +10,7 @@ This module contains view actions related to pages.
 from __future__ import annotations
 
 import logging
-import os
 import time
-import uuid
 from typing import TYPE_CHECKING
 
 from cacheops import invalidate_model
@@ -37,7 +35,6 @@ from ...constants import text_directions
 from ...decorators import permission_required
 from ...forms import PageForm
 from ...models import Page, PageTranslation, Region
-from ...utils.file_utils import extract_zip_archive
 from ...utils.repair_tree import repair_tree
 from ...utils.tree_mutex import tree_mutex
 
@@ -331,106 +328,6 @@ def cancel_translation_process_ajax(
             ).format(page, page_translation.language),
             "languageSlug": page_translation.language.slug,
             "translationState": translation_state,
-        },
-    )
-
-
-@require_POST
-@permission_required("cms.change_page")
-def upload_xliff(
-    request: HttpRequest,
-    region_slug: str,
-    language_slug: str,
-) -> HttpResponseRedirect:
-    """
-    Upload and import an XLIFF file
-
-    :param request: The current request
-    :param region_slug: The slug of the current region
-    :param language_slug: The slug of the current language
-    :return: A redirection to the :class:`~integreat_cms.cms.views.pages.page_tree_view.PageTreeView`
-    """
-    xliff_paths = []
-    upload_files = request.FILES.getlist("xliff_file")
-    xliff_dir_uuid = str(uuid.uuid4())
-    if upload_files:
-        logger.debug("Uploaded files: %r", upload_files)
-        upload_dir = os.path.join(settings.XLIFF_UPLOAD_DIR, xliff_dir_uuid)
-        os.makedirs(upload_dir, exist_ok=True)
-        for upload_file in upload_files:
-            # Check whether the file is valid
-            if not upload_file.name.endswith((".zip", ".xliff", ".xlf")):
-                # File type not supported
-                messages.error(
-                    request,
-                    _('File "{}" is neither a ZIP archive nor an XLIFF file.').format(
-                        upload_file.name,
-                    ),
-                )
-                logger.warning(
-                    "%r tried to import the file %r which is neither a ZIP archive nor an XLIFF file",
-                    request.user,
-                    upload_file.name,
-                )
-                continue
-
-            # Copy uploaded file from its temporary location into the upload directory
-            with open(os.path.join(upload_dir, upload_file.name), "wb+") as file_write:
-                # Using chunks() instead of read() ensures that large files don’t overwhelm your system’s memory
-                file_write.writelines(upload_file.chunks())
-
-            if upload_file.name.endswith(".zip"):
-                # Extract zip archive
-                xliff_paths_tmp, invalid_file_paths = extract_zip_archive(
-                    os.path.join(upload_dir, upload_file.name),
-                    upload_dir,
-                )
-                # Append contents of zip archive to total list of xliff files
-                xliff_paths += xliff_paths_tmp
-                if not xliff_paths_tmp:
-                    messages.error(
-                        request,
-                        _('The ZIP archive "{}" does not contain XLIFF files.').format(
-                            upload_file.name,
-                        ),
-                    )
-                elif invalid_file_paths:
-                    messages.warning(
-                        request,
-                        _(
-                            'The ZIP archive "{}" contains the following invalid files: "{}"',
-                        ).format(upload_file.name, '", "'.join(invalid_file_paths)),
-                    )
-            else:
-                # If file is an xliff file, directly append it to the paths
-                xliff_paths.append(os.path.join(upload_dir, upload_file.name))
-        # Check if at least one file was uploaded successfully
-        if xliff_paths:
-            logger.info(
-                "XLIFF files %r uploaded into %r by %r",
-                xliff_paths,
-                upload_dir,
-                request.user,
-            )
-            return redirect(
-                "import_xliff",
-                **{
-                    "region_slug": region_slug,
-                    "language_slug": language_slug,
-                    "xliff_dir": xliff_dir_uuid,
-                },
-            )
-    else:
-        messages.error(
-            request,
-            _("No XLIFF file was selected for import."),
-        )
-
-    return redirect(
-        "pages",
-        **{
-            "region_slug": region_slug,
-            "language_slug": language_slug,
         },
     )
 

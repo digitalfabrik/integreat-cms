@@ -1810,7 +1810,6 @@ msgstr "Übersetzung fehlt"
 
 #: cms/constants/translation_status.py cms/templates/_form_language_tabs.html
 #: cms/templates/events/event_list_row.html
-#: cms/templates/pages/page_xliff_import_view.html
 #: cms/templates/pages/pages_page_tree_node.html
 #: cms/templates/places/place_list_row.html
 msgid "Machine translated"
@@ -2085,7 +2084,6 @@ msgstr "Alle Regionen"
 #: cms/templates/feedback/admin_feedback_list.html
 #: cms/templates/feedback/region_feedback_list.html
 #: cms/templates/languagetreenodes/languagetreenode_list.html
-#: cms/templates/pages/_page_xliff_import_diff.html
 #: cms/templates/statistics/statistics_sidebar.html
 #: cms/views/feedback/feedback_resource.py
 msgid "Language"
@@ -4834,7 +4832,6 @@ msgid "Broken Links"
 msgstr "Fehlerhafte Links"
 
 #: cms/templates/_base.html cms/templates/pages/_page_filter_form.html
-#: cms/templates/pages/_page_xliff_import_diff.html
 msgid "Content"
 msgstr "Inhalt"
 
@@ -5075,7 +5072,6 @@ msgstr "Abbrechen"
 #: cms/templates/_machine_translation_overlay.html
 #: cms/templates/authentication/login_totp.html
 #: cms/templates/generic_confirmation_dialog.html
-#: cms/templates/pages/page_xliff_import_view.html
 #: cms/templates/places/place_form_sidebar/position_box.html
 #: cms/templates/settings/delete_totp.html
 #: cms/templates/settings/register_totp.html
@@ -5587,7 +5583,7 @@ msgstr "Ein Serverfehler ist aufgetreten."
 #: cms/templates/chat/_chat_widget.html
 #: cms/templates/statistics/_statistics_widget.html
 #: cms/templates/statistics/statistics_chart.html
-#: cms/templates/statistics/statistics_viewed_pages.html xliff/utils.py
+#: cms/templates/statistics/statistics_viewed_pages.html
 msgid "Please contact the administrator."
 msgstr "Bitte kontaktieren Sie eine:n Administrator:in."
 
@@ -5842,7 +5838,6 @@ msgstr "Kontakte löschen"
 #: cms/templates/languagetreenodes/languagetreenode_list.html
 #: cms/templates/linkcheck/links_by_filter.html
 #: cms/templates/organizations/organization_list.html
-#: cms/templates/pages/_page_xliff_export_overlay.html
 #: cms/templates/pages/pages_page_tree.html
 #: cms/templates/places/place_list.html
 #: cms/templates/push_notifications/push_notification_list.html
@@ -5892,7 +5887,6 @@ msgid "HIX"
 msgstr "HIX"
 
 #: cms/templates/content_versions.html
-#: cms/templates/pages/_page_xliff_import_diff.html
 msgid "deleted account"
 msgstr "gelöschtes Konto"
 
@@ -6782,7 +6776,6 @@ msgstr "Zuletzt geändert von"
 #: cms/templates/languages/language_list.html
 #: cms/templates/offertemplates/offertemplate_list.html
 #: cms/templates/pages/_page_filter_form.html
-#: cms/templates/pages/_page_xliff_import_diff.html
 #: cms/templates/pages/pages_page_tree.html
 #: cms/templates/push_notifications/push_notification_list.html
 #: cms/templates/regions/region_list.html
@@ -7646,63 +7639,6 @@ msgstr "Zu Autor:innen hinzufügen"
 msgid "Add to editors"
 msgstr "Zu Redakteur:innen hinzufügen"
 
-#: cms/templates/pages/_page_xliff_export_overlay.html
-msgid "Multilingual XLIFF export"
-msgstr "Mehrsprachiger XLIFF-Export"
-
-#: cms/templates/pages/_page_xliff_export_overlay.html
-msgid "Please select languages for multilingual export."
-msgstr "Bitte wählen Sie Sprachen für den mehrsprachigen Export."
-
-#: cms/templates/pages/_page_xliff_export_overlay.html
-#: cms/templates/pages/pages_page_tree.html
-msgid "You cannot export XLIFF files for the default language"
-msgstr "Sie können keine XLIFF-Dateien für die Standard-Sprache exportieren"
-
-#: cms/templates/pages/_page_xliff_export_overlay.html
-msgid "Select all languages."
-msgstr "Alle Sprachen auswählen"
-
-#: cms/templates/pages/_page_xliff_import_diff.html
-msgid "File"
-msgstr "Datei"
-
-#: cms/templates/pages/_page_xliff_import_diff.html
-#: cms/templates/users/_pages_with_observer_access.html
-msgid "Page"
-msgstr "Seite"
-
-#: cms/templates/pages/_page_xliff_import_diff.html
-msgid "by"
-msgstr "von"
-
-#: cms/templates/pages/_page_xliff_import_diff.html
-msgid "Versions"
-msgstr "Versionen"
-
-#: cms/templates/pages/_page_xliff_import_diff.html
-msgid "Show previous versions"
-msgstr "Bisherige Versionen anzeigen"
-
-#: cms/templates/pages/_page_xliff_import_diff.html
-#: cms/templates/pages/page_form.html
-msgid "Preview"
-msgstr "Vorschau"
-
-#: cms/templates/pages/_page_xliff_import_diff.html
-msgid "Source Code"
-msgstr "Quellcode"
-
-#: cms/templates/pages/_page_xliff_import_diff.html xliff/utils.py
-msgid "No changes detected."
-msgstr "Keine Änderungen vorgenommen."
-
-#: cms/templates/pages/_page_xliff_import_diff.html
-#: cms/templates/push_notifications/push_notification_list.html
-#: cms/views/places/place_list_view.py
-msgid "Title"
-msgstr "Titel"
-
 #: cms/templates/pages/page_form.html
 msgid ""
 "This page is currently being translated into other languages in the "
@@ -7721,6 +7657,10 @@ msgstr "Neue Übersetzung erstellen"
 #: cms/templates/pages/page_form.html
 msgid "Create new page"
 msgstr "Neue Seite erstellen"
+
+#: cms/templates/pages/page_form.html
+msgid "Preview"
+msgstr "Vorschau"
 
 #: cms/templates/pages/page_form.html
 msgid "Translation in progress"
@@ -7890,22 +7830,6 @@ msgstr ""
 "Sie müssen die Seite erst als Entwurf speichern oder veröffentlichen, bevor "
 "Sie die Berechtigungen für diese Seite ändern können."
 
-#: cms/templates/pages/page_xliff_import_view.html
-msgid "Review XLIFF Import"
-msgstr "XLIFF Import überprüfen"
-
-#: cms/templates/pages/page_xliff_import_view.html
-msgid ""
-"Please review the changes that will be applied to the page translations "
-"below."
-msgstr ""
-"Bitte überprüfen Sie die Änderungen, die an den Seiten-Übersetzungen "
-"vorgenommen werden."
-
-#: cms/templates/pages/page_xliff_import_view.html
-msgid "Abort"
-msgstr "Abbrechen"
-
 #: cms/templates/pages/pages_page_tree.html
 msgid "Archived Pages"
 msgstr "Archivierte Seiten"
@@ -7973,52 +7897,8 @@ msgid "Currently PDF-Export is not available in this language."
 msgstr "Derzeit ist der PDF-Export in dieser Sprache nicht verfügbar."
 
 #: cms/templates/pages/pages_page_tree.html
-#, python-format
-msgid "Export published pages for %(language_translated_name)s translation"
-msgstr ""
-"Nur veröffentlichte Seiten für die %(language_translated_name)s-Übersetzung "
-"exportieren"
-
-#: cms/templates/pages/pages_page_tree.html
-#, python-format
-msgid ""
-"Export unpublished (⚠️) and published pages for %(language_translated_name)s "
-"translation"
-msgstr ""
-"Nicht (⚠️) veröffentlichte und veröffentlichte Seiten für die "
-"%(language_translated_name)s-Übersetzung exportieren"
-
-#: cms/templates/pages/pages_page_tree.html
-msgid "Export selected pages for multilingual translation"
-msgstr "Ausgewählte Seiten für die mehrsprachige Übersetzung exportieren"
-
-#: cms/templates/pages/pages_page_tree.html
 msgid "Restore pages"
 msgstr "Seiten wiederherstellen"
-
-#: cms/templates/pages/pages_page_tree.html
-msgid "Import XLIFF files"
-msgstr "XLIFF-Dateien importieren"
-
-#: cms/templates/pages/pages_page_tree.html
-msgid "Supported file extensions"
-msgstr "Unterstützte Dateiendungen"
-
-#: cms/templates/pages/pages_page_tree.html
-msgid "You can upload only up to 100 files at once."
-msgstr "Sie können maximal 100 Dateien auf einmal hochladen."
-
-#: cms/templates/pages/pages_page_tree.html
-msgid "Select files"
-msgstr "Dateien auswählen"
-
-#: cms/templates/pages/pages_page_tree.html
-msgid "and {} other files"
-msgstr "und {} weitere Dateien"
-
-#: cms/templates/pages/pages_page_tree.html
-msgid "Import"
-msgstr "Importieren"
 
 #: cms/templates/pages/pages_page_tree_node.html
 msgid "This page is archived."
@@ -8430,6 +8310,11 @@ msgstr "Alle Nachrichten"
 #: cms/templates/push_notifications/push_notification_list.html
 msgid "Not sent"
 msgstr "Nicht gesendet"
+
+#: cms/templates/push_notifications/push_notification_list.html
+#: cms/views/places/place_list_view.py
+msgid "Title"
+msgstr "Titel"
 
 #: cms/templates/push_notifications/push_notification_list.html
 msgid "Channel"
@@ -9417,6 +9302,10 @@ msgstr "Öffnen Sie den Seiten-Editor indem Sie auf eine Seite klicken."
 #: cms/templates/users/_pages_with_observer_access.html
 msgid "Assigned to"
 msgstr "Zugewiesen zu"
+
+#: cms/templates/users/_pages_with_observer_access.html
+msgid "Page"
+msgstr "Seite"
 
 #: cms/templates/users/region_user_form.html cms/templates/users/user_form.html
 #, python-format
@@ -10943,22 +10832,6 @@ msgid "Cancelled translation process for page \"{}\" and language \"{}\""
 msgstr "Übersetzungsprozess für Seite \"{}\" und Sprache \"{}\" abgebrochen"
 
 #: cms/views/pages/page_actions.py
-msgid "File \"{}\" is neither a ZIP archive nor an XLIFF file."
-msgstr "Die Datei \"{}\" ist weder ein ZIP-Archiv noch eine XLIFF-Datei."
-
-#: cms/views/pages/page_actions.py
-msgid "The ZIP archive \"{}\" does not contain XLIFF files."
-msgstr "Das ZIP-Archiv \"{}\" enthält keine XLIFF-Dateien"
-
-#: cms/views/pages/page_actions.py
-msgid "The ZIP archive \"{}\" contains the following invalid files: \"{}\""
-msgstr "Das ZIP-Archiv \"{}\" enthält die folgenden ungültigen Dateien: \"{}\""
-
-#: cms/views/pages/page_actions.py
-msgid "No XLIFF file was selected for import."
-msgstr "Es wurde keine XLIFF-Datei für den Import ausgewählt."
-
-#: cms/views/pages/page_actions.py
 msgid ""
 "Error while saving page. Someone else probably moved another page at the "
 "same time."
@@ -10974,33 +10847,6 @@ msgstr "Die Seite \"{page}\" wurde erfolgreich verschoben."
 #: cms/views/pages/page_actions.py
 msgid "Marked all translations of this page as up-to-date"
 msgstr "Alle Übersetzungen dieser Seite als aktuell markiert."
-
-#: cms/views/pages/page_bulk_actions.py
-msgid ""
-"XLIFF file with published pages only for translation to {} successfully "
-"created."
-msgstr ""
-"XLIFF-Datei nur mit veröffentlichten Seiten für die Übersetzung nach {} "
-"wurde erfolgreich erstellt."
-
-#: cms/views/pages/page_bulk_actions.py
-msgid ""
-"XLIFF file with unpublished and published pages for translation to {} "
-"successfully created."
-msgstr ""
-"XLIFF-Datei mit nicht veröffentlichten und veröffentlichten Seiten für die "
-"Übersetzung nach {} wurde erfolgreich erstellt."
-
-#: cms/views/pages/page_bulk_actions.py
-msgid "If the download does not start automatically, please click <a>here</a>."
-msgstr ""
-"Wenn der Download nicht automatisch startet, klicken Sie bitte <a>hier</a>."
-
-#: cms/views/pages/page_bulk_actions.py
-msgid "XLIFF file for translation to selected languages successfully created."
-msgstr ""
-"XLIFF Datei für die Übersetzung in die ausgewählten Sprachen wurde "
-"erfolgreich erstellt."
 
 #: cms/views/pages/page_bulk_actions.py
 #, python-brace-format
@@ -11226,10 +11072,6 @@ msgstr ""
 #: cms/views/pages/page_version_view.py
 msgid "Back to the page form"
 msgstr "Zurück zum Seiten-Formular"
-
-#: cms/views/pages/page_xliff_import_view.py
-msgid "This XLIFF import is no longer available."
-msgstr "Dieser XLIFF Import ist nicht länger verfügbar."
 
 #: cms/views/places/place_actions.py
 msgid "Place was successfully archived"
@@ -11484,7 +11326,7 @@ msgstr "Nachricht \"{}\" wurde erfolgreich terminiert auf den {}"
 msgid "News \"{}\" could not be sent."
 msgstr "Nachricht \"{}\" konnte nicht gesendet werden."
 
-#: cms/views/push_notifications/push_notification_form_view.py xliff/utils.py
+#: cms/views/push_notifications/push_notification_form_view.py
 msgid "Please try again later or contact an administrator."
 msgstr ""
 "Bitte versuchen Sie es erneut oder kontaktieren Sie eine:n Administrator:in."
@@ -12151,107 +11993,213 @@ msgstr ""
 "Machinelle Übersetzungen sind für \"{}\" deaktiviert, da die Option \"HIX-"
 "Wert ignorieren\" aktiviert ist."
 
-#: xliff/apps.py
-msgid "XLIFF"
-msgstr "XLIFF"
+#~ msgid "Multilingual XLIFF export"
+#~ msgstr "Mehrsprachiger XLIFF-Export"
 
-#: xliff/utils.py
-msgid ""
-"Page {} does not have a {}source translation in {} and therefore cannot be "
-"exported as XLIFF for translation to {}."
-msgstr ""
-"Die Seite {} hat keine {}Quell-Übersetzung auf {} und kann deshalb nicht als "
-"XLIFF für die Übersetzung nach {} exportiert werden."
+#~ msgid "Please select languages for multilingual export."
+#~ msgstr "Bitte wählen Sie Sprachen für den mehrsprachigen Export."
 
-#: xliff/utils.py
-msgid "published"
-msgstr "veröffentliche"
+#~ msgid "You cannot export XLIFF files for the default language"
+#~ msgstr "Sie können keine XLIFF-Dateien für die Standard-Sprache exportieren"
 
-#: xliff/utils.py
-msgid "An unexpected error has occurred while exporting page {}."
-msgstr ""
-"Es ist ein unerwarteter Fehler beim Exportieren der Seite {} aufgetreten."
+#~ msgid "Select all languages."
+#~ msgstr "Alle Sprachen auswählen"
 
-#: xliff/utils.py
-msgid "The page referenced in XLIFF file \"{}\" could not be found."
-msgstr "Die Seite der XLIFF-Datei \"{}\" konnte nicht gefunden werden."
+#~ msgid "File"
+#~ msgstr "Datei"
 
-#: xliff/utils.py
-msgid "An unexpected error has occurred while importing XLIFF file \"{}\"."
-msgstr ""
-"Es ist ein unerwarteter Fehler beim Importieren der XLIFF-Datei \"{}\" "
-"aufgetreten."
+#~ msgid "by"
+#~ msgstr "von"
 
-#: xliff/utils.py
-msgid ""
-"Page <b>{}</b> from file <b>{}</b> was also translated in file <b>{}</b>."
-msgstr ""
-"Die Seite <b>{}</b> aus der Datei <b>{}</b> wurde ebenfalls in der Datei "
-"<b>{}</b> übersetzt."
+#~ msgid "Versions"
+#~ msgstr "Versionen"
 
-#: xliff/utils.py
-msgid ""
-"Please check which of the files contains the most recent version and upload "
-"only this file."
-msgstr ""
-"Bitte prüfen Sie, welche der Dateien die aktuellste Version enthält und "
-"laden Sie nur diese Datei hoch."
+#~ msgid "Show previous versions"
+#~ msgstr "Bisherige Versionen anzeigen"
 
-#: xliff/utils.py
-msgid ""
-"If you confirm this import, only the first file will be imported and the "
-"latter will be ignored."
-msgstr ""
-"Wenn Sie diesen Import bestätigen, wird nur die erste Datei importiert und "
-"die zweite ignoriert."
+#~ msgid "Source Code"
+#~ msgstr "Quellcode"
 
-#: xliff/utils.py
-msgid "This page was also translated in file <b>{}</b>, which will be ignored."
-msgstr ""
-"Diese Seite wurde auch in der Datei <b>{}</b> übersetzt, die ignoriert wird."
+#~ msgid "No changes detected."
+#~ msgstr "Keine Änderungen vorgenommen."
 
-#: xliff/utils.py
-msgid "Page {} could not be imported successfully because of the errors:"
-msgstr "Seite {} konnte nicht importiert werden aufgrund der Fehler:"
+#~ msgid "Review XLIFF Import"
+#~ msgstr "XLIFF Import überprüfen"
 
-#: xliff/utils.py
-msgid "Page {} from the file <b>{}</b> could not be imported."
-msgstr "Die Seite {} aus der Datei <b>{}</b> konnte nicht importiert werden."
+#~ msgid ""
+#~ "Please review the changes that will be applied to the page translations "
+#~ "below."
+#~ msgstr ""
+#~ "Bitte überprüfen Sie die Änderungen, die an den Seiten-Übersetzungen "
+#~ "vorgenommen werden."
 
-#: xliff/utils.py
-msgid "Check if you have uploaded any other conflicting files for this page."
-msgstr ""
-"Prüfen Sie, ob Sie andere Dateien für diese Seite hochgeladen haben, die in "
-"Konflikt stehen."
+#~ msgid "Abort"
+#~ msgstr "Abbrechen"
 
-#: xliff/utils.py
-msgid "If the problem persists, contact an administrator."
-msgstr ""
-"Wenn das Problem weiterhin besteht, kontaktieren Sie bitte einen "
-"Administrator."
+#, python-format
+#~ msgid "Export published pages for %(language_translated_name)s translation"
+#~ msgstr ""
+#~ "Nur veröffentlichte Seiten für die %(language_translated_name)s-"
+#~ "Übersetzung exportieren"
 
-#: xliff/utils.py
-msgid "Page {} was imported successfully."
-msgid_plural "Pages {} were imported successfully."
-msgstr[0] "Seite {} wurde erfolgreich importiert."
-msgstr[1] "Seiten {} wurden erfolgreich importiert."
+#, python-format
+#~ msgid ""
+#~ "Export unpublished (⚠️) and published pages for "
+#~ "%(language_translated_name)s translation"
+#~ msgstr ""
+#~ "Nicht (⚠️) veröffentlichte und veröffentlichte Seiten für die "
+#~ "%(language_translated_name)s-Übersetzung exportieren"
 
-#: xliff/utils.py
-msgid "Page {} was imported without changes."
-msgid_plural "Pages {} were imported without changes."
-msgstr[0] "Seite {} wurde ohne Änderungen importiert."
-msgstr[1] "Seiten {} wurden ohne Änderungen importiert."
+#~ msgid "Export selected pages for multilingual translation"
+#~ msgstr "Ausgewählte Seiten für die mehrsprachige Übersetzung exportieren"
 
-#: xliff/utils.py
-msgid "You don't have the permission to import this page."
-msgstr ""
-"Sie haben nicht die nötige Berechtigung, um diese Seite zu importieren."
+#~ msgid "Import XLIFF files"
+#~ msgstr "XLIFF-Dateien importieren"
 
-#: xliff/utils.py
-msgid "This page belongs to another region ({})."
-msgstr ""
-"Diese Seite konnte nicht importiert werden, da sie zu einer anderen Region "
-"gehört ({})."
+#~ msgid "Supported file extensions"
+#~ msgstr "Unterstützte Dateiendungen"
+
+#~ msgid "You can upload only up to 100 files at once."
+#~ msgstr "Sie können maximal 100 Dateien auf einmal hochladen."
+
+#~ msgid "Select files"
+#~ msgstr "Dateien auswählen"
+
+#~ msgid "and {} other files"
+#~ msgstr "und {} weitere Dateien"
+
+#~ msgid "Import"
+#~ msgstr "Importieren"
+
+#~ msgid "File \"{}\" is neither a ZIP archive nor an XLIFF file."
+#~ msgstr "Die Datei \"{}\" ist weder ein ZIP-Archiv noch eine XLIFF-Datei."
+
+#~ msgid "The ZIP archive \"{}\" does not contain XLIFF files."
+#~ msgstr "Das ZIP-Archiv \"{}\" enthält keine XLIFF-Dateien"
+
+#~ msgid "The ZIP archive \"{}\" contains the following invalid files: \"{}\""
+#~ msgstr ""
+#~ "Das ZIP-Archiv \"{}\" enthält die folgenden ungültigen Dateien: \"{}\""
+
+#~ msgid "No XLIFF file was selected for import."
+#~ msgstr "Es wurde keine XLIFF-Datei für den Import ausgewählt."
+
+#~ msgid ""
+#~ "XLIFF file with published pages only for translation to {} successfully "
+#~ "created."
+#~ msgstr ""
+#~ "XLIFF-Datei nur mit veröffentlichten Seiten für die Übersetzung nach {} "
+#~ "wurde erfolgreich erstellt."
+
+#~ msgid ""
+#~ "XLIFF file with unpublished and published pages for translation to {} "
+#~ "successfully created."
+#~ msgstr ""
+#~ "XLIFF-Datei mit nicht veröffentlichten und veröffentlichten Seiten für "
+#~ "die Übersetzung nach {} wurde erfolgreich erstellt."
+
+#~ msgid ""
+#~ "If the download does not start automatically, please click <a>here</a>."
+#~ msgstr ""
+#~ "Wenn der Download nicht automatisch startet, klicken Sie bitte <a>hier</"
+#~ "a>."
+
+#~ msgid ""
+#~ "XLIFF file for translation to selected languages successfully created."
+#~ msgstr ""
+#~ "XLIFF Datei für die Übersetzung in die ausgewählten Sprachen wurde "
+#~ "erfolgreich erstellt."
+
+#~ msgid "This XLIFF import is no longer available."
+#~ msgstr "Dieser XLIFF Import ist nicht länger verfügbar."
+
+#~ msgid "XLIFF"
+#~ msgstr "XLIFF"
+
+#~ msgid ""
+#~ "Page {} does not have a {}source translation in {} and therefore cannot "
+#~ "be exported as XLIFF for translation to {}."
+#~ msgstr ""
+#~ "Die Seite {} hat keine {}Quell-Übersetzung auf {} und kann deshalb nicht "
+#~ "als XLIFF für die Übersetzung nach {} exportiert werden."
+
+#~ msgid "published"
+#~ msgstr "veröffentliche"
+
+#~ msgid "An unexpected error has occurred while exporting page {}."
+#~ msgstr ""
+#~ "Es ist ein unerwarteter Fehler beim Exportieren der Seite {} aufgetreten."
+
+#~ msgid "The page referenced in XLIFF file \"{}\" could not be found."
+#~ msgstr "Die Seite der XLIFF-Datei \"{}\" konnte nicht gefunden werden."
+
+#~ msgid "An unexpected error has occurred while importing XLIFF file \"{}\"."
+#~ msgstr ""
+#~ "Es ist ein unerwarteter Fehler beim Importieren der XLIFF-Datei \"{}\" "
+#~ "aufgetreten."
+
+#~ msgid ""
+#~ "Page <b>{}</b> from file <b>{}</b> was also translated in file <b>{}</b>."
+#~ msgstr ""
+#~ "Die Seite <b>{}</b> aus der Datei <b>{}</b> wurde ebenfalls in der Datei "
+#~ "<b>{}</b> übersetzt."
+
+#~ msgid ""
+#~ "Please check which of the files contains the most recent version and "
+#~ "upload only this file."
+#~ msgstr ""
+#~ "Bitte prüfen Sie, welche der Dateien die aktuellste Version enthält und "
+#~ "laden Sie nur diese Datei hoch."
+
+#~ msgid ""
+#~ "If you confirm this import, only the first file will be imported and the "
+#~ "latter will be ignored."
+#~ msgstr ""
+#~ "Wenn Sie diesen Import bestätigen, wird nur die erste Datei importiert "
+#~ "und die zweite ignoriert."
+
+#~ msgid ""
+#~ "This page was also translated in file <b>{}</b>, which will be ignored."
+#~ msgstr ""
+#~ "Diese Seite wurde auch in der Datei <b>{}</b> übersetzt, die ignoriert "
+#~ "wird."
+
+#~ msgid "Page {} could not be imported successfully because of the errors:"
+#~ msgstr "Seite {} konnte nicht importiert werden aufgrund der Fehler:"
+
+#~ msgid "Page {} from the file <b>{}</b> could not be imported."
+#~ msgstr ""
+#~ "Die Seite {} aus der Datei <b>{}</b> konnte nicht importiert werden."
+
+#~ msgid ""
+#~ "Check if you have uploaded any other conflicting files for this page."
+#~ msgstr ""
+#~ "Prüfen Sie, ob Sie andere Dateien für diese Seite hochgeladen haben, die "
+#~ "in Konflikt stehen."
+
+#~ msgid "If the problem persists, contact an administrator."
+#~ msgstr ""
+#~ "Wenn das Problem weiterhin besteht, kontaktieren Sie bitte einen "
+#~ "Administrator."
+
+#~ msgid "Page {} was imported successfully."
+#~ msgid_plural "Pages {} were imported successfully."
+#~ msgstr[0] "Seite {} wurde erfolgreich importiert."
+#~ msgstr[1] "Seiten {} wurden erfolgreich importiert."
+
+#~ msgid "Page {} was imported without changes."
+#~ msgid_plural "Pages {} were imported without changes."
+#~ msgstr[0] "Seite {} wurde ohne Änderungen importiert."
+#~ msgstr[1] "Seiten {} wurden ohne Änderungen importiert."
+
+#~ msgid "You don't have the permission to import this page."
+#~ msgstr ""
+#~ "Sie haben nicht die nötige Berechtigung, um diese Seite zu importieren."
+
+#~ msgid "This page belongs to another region ({})."
+#~ msgstr ""
+#~ "Diese Seite konnte nicht importiert werden, da sie zu einer anderen "
+#~ "Region gehört ({})."
 
 #~ msgid "Staff member"
 #~ msgstr "Teammitglied"

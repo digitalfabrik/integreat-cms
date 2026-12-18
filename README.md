@@ -134,7 +134,6 @@ Alternatively, you can generate it yourself using the `tools/make_docs.sh` scrip
 	- [GVZ API](integreat_cms/gvz_api): This app provides wrapper functions around our Gemeindeverzeichnis API to automatically import coordinates and region aliases.
 	- [Nominatim API](nominatim_api): This app provides wrapper functions around our Nominatim API to automatically import region bounding boxes.
 	- [Sitemap](integreat_cms/sitemap): This app dynamically generates a sitemap.xml for the webapp.
-	- [XLIFF](integreat_cms/xliff): This app allows (de-)serialization of translations from/to XLIFF (XML Localization Interchange File Format) for standardised exchange with translation agencies.
 - [Tests](tests): This app contains all tests to verify integreat-cms works as intended
 
 To better understand the overall intention it might also be helpful to look at the [wiki for municipalities (GER)](https://wiki.integreat-app.de/) that teaches how to use our CMS.
