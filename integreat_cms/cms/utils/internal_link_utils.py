@@ -142,6 +142,7 @@ def get_public_translation_for_webapp_link_parts(
     object_type, foreign_object = {
         "events": (EventTranslation, "event"),
         "locations": (PlaceTranslation, "place"),
+        "places": (PlaceTranslation, "place"),
         "disclaimer": (ImprintPageTranslation, "page"),
     }.get(path, (PageTranslation, "page"))
     filter_args = {
