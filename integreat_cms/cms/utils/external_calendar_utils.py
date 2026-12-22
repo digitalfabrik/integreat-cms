@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     import logging
 
     import icalendar
+    from django import forms
 
 
 @dataclasses.dataclass(frozen=True, kw_only=True)
@@ -343,6 +344,20 @@ class RecurrenceRuleData:
         return weekdays
 
 
+def format_form_errors(form: forms.BaseForm) -> str:
+    """
+    Formats the errors of a form as plain text (unlike ``str(form.errors)``, which renders HTML)
+
+    :param form: The form whose errors should be formatted
+    :return: The errors of the form as plain text
+    """
+    return "; ".join(
+        f"{field}: {error}"
+        for field, field_errors in form.errors.items()
+        for error in field_errors
+    )
+
+
 def import_events(calendar: ExternalCalendar, logger: logging.Logger) -> ImportResult:
     """
     Imports events from this calendar and sets or clears the errors field of the calendar
@@ -480,7 +495,10 @@ def import_event(
     if not event_form.is_valid():
         logger.info("Could not import event: %r", event_form.errors)
         errors.append(
-            _("Could not import '{}': {}").format(event_data.title, event_form.errors),
+            _("Could not import '{}': {}").format(
+                event_data.title,
+                format_form_errors(event_form),
+            ),
         )
         return event_data.event_id
 
@@ -512,7 +530,7 @@ def import_event(
         errors.append(
             _("Could not import '{}': {}").format(
                 event_data.title,
-                recurrence_rule_form.errors,
+                format_form_errors(recurrence_rule_form),
             ),
         )
         return event_data.event_id
@@ -538,7 +556,7 @@ def import_event(
         errors.append(
             _("Could not import '{}': {}").format(
                 event_data.title,
-                event_translation_form.errors,
+                format_form_errors(event_translation_form),
             ),
         )
         return event_data.event_id
