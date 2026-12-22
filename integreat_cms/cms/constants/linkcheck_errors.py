@@ -131,6 +131,14 @@ class InternalLinkError(LinkCheckError):
             "Create the link again using the linking feature, instead of typing the URL by hand.",
         ),
     )
+    LINK_FILE_NOT_FOUND = (
+        _(
+            "The link to this file is not (or is no longer) valid. Users cannot view the file and will see an error."
+        ),
+        _(
+            "Check the media library to see if the file has been deleted or modified. Copy the correct link to the file and update the link here."
+        ),
+    )
 
     @property
     def error_code(self) -> str:

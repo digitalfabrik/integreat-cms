@@ -11,7 +11,6 @@ from django.core.files.storage import default_storage
 from django.http import Http404
 from django.utils import timezone
 from django.utils.text import slugify
-from django.utils.translation import gettext_lazy as _
 from linkcheck.linkcheck_settings import MEDIA_PREFIX
 
 from ..constants import region_status
@@ -67,7 +66,7 @@ def check_file(url: Url) -> bool:
         mark_valid(url)
     else:
         logger.debug("File %r does not exist", path)
-        mark_invalid(url, _("The file does not exist."))
+        mark_invalid(url, InternalLinkError.LINK_FILE_NOT_FOUND)
     return url.status
 
 
@@ -89,7 +88,7 @@ def check_static_file(url: Url) -> bool:
         mark_valid(url)
     else:
         logger.debug("Static file %r does not exist", path)
-        mark_invalid(url, _("The file does not exist."))
+        mark_invalid(url, InternalLinkError.LINK_FILE_NOT_FOUND)
     return url.status
 
 
