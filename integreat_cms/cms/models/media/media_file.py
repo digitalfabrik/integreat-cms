@@ -192,6 +192,15 @@ class MediaFile(AbstractBaseModel):
         verbose_name=_("hidden"),
         help_text=_("Whether the media file is hidden in the regional media library"),
     )
+    is_sanitized = models.BooleanField(
+        default=None,
+        null=True,
+        blank=True,
+        verbose_name=_("sanitized"),
+        help_text=_(
+            "Whether the last sanitization of the SVG file was successful (empty if it was not sanitized yet, always true for other file types)",
+        ),
+    )
 
     #: Custom model manager for media file objects
     objects = MediaFileQuerySet.as_manager()

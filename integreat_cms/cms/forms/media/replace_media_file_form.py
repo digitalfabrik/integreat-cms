@@ -110,11 +110,16 @@ class ReplaceMediaFileForm(CustomModelForm):
             # Set the visible name in the database to the filename of the new file
             cleaned_data["name"] = file.name
 
+        if not self.errors and self.instance.type != allowed_media.SVG:
+            # Only SVG files have to be sanitized
+            self.instance.is_sanitized = True
+
         # If everything looks good until now, generate a thumbnail and an optimized image
         if not self.errors and self.instance.type.startswith("image"):
             if self.instance.type == "image/svg+xml":
                 # Remove scripts and external references, since SVG files are stored and served as they are
                 file = sanitize_svg(file)
+                self.instance.is_sanitized = file is not None
                 optimized_image = file
             else:
                 optimized_image = generate_thumbnail(
