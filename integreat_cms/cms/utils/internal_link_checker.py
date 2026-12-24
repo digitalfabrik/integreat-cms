@@ -12,6 +12,7 @@ from django.utils.translation import gettext_lazy as _
 
 from ..constants import region_status
 from ..models import Contact, Region
+from .internal_link_utils import PLACE_URL_INFIXES
 
 if TYPE_CHECKING:
     from django.db.models.fields.related import RelatedManager
@@ -20,10 +21,6 @@ if TYPE_CHECKING:
     from ..models import Event, Language, Page, Place
 
 logger = logging.getLogger(__name__)
-
-#: The infixes a place link can use. The web app publishes its place URLs under ``locations``,
-#: but also understands ``places``, so both are valid links.
-PLACE_URL_INFIXES = ("locations", "places")
 
 
 def normalize_place_infix(path: str) -> str:
