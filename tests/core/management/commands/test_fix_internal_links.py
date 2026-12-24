@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 import pytest
 from django.core.management.base import CommandError
-from linkcheck.listeners import enable_listeners
+from linkcheck.listeners import enable_listeners, tasks_queue
 from linkcheck.models import Link, Url
 
 from integreat_cms.cms.constants import status
@@ -297,3 +297,51 @@ def test_fix_internal_links_commit_skips_version_conflicts(
         assert Link.objects.filter(url__url=url).count() == 1, (
             "Links in other translations should still be replaced"
         )
+
+
+@pytest.mark.order("last")
+@pytest.mark.django_db(transaction=True)
+def test_fix_internal_links_keeps_place_infix(
+    load_test_data_transactional: Any | None,
+) -> None:
+    """
+    Ensure that links with the ``places`` infix are neither converted to ``locations``
+    nor swapped when they are fixed for another reason, e.g. a language change
+
+    :param load_test_data_transactional: The fixture providing the test data (see :meth:`~tests.conftest.load_test_data_transactional`)
+    """
+    locations_url = "https://integreat.app/augsburg/de/locations/test-ort/"
+    places_url = "https://integreat.app/augsburg/de/places/test-ort/"
+    # The German and the English translation of the "test-links" page both link to the place
+    translations = PageTranslation.objects.filter(page__id=27, version=1)
+    assert translations.count() == 2
+    with enable_listeners():
+        for translation in translations:
+            assert locations_url in translation.content
+            translation.content = translation.content.replace(locations_url, places_url)
+            translation.save()
+        tasks_queue.join()
+    assert Link.objects.filter(url__url=places_url).count() == 2
+
+    with enable_listeners():
+        out, err = get_command_output("fix_internal_links", "--commit")
+    assert "✔ Successfully finished fixing broken internal links." in out
+    assert not err
+
+    # The English translation gets the English place, but keeps the infix
+    assert (
+        Link.objects.filter(
+            url__url="https://integreat.app/augsburg/en/places/test-location/",
+        ).count()
+        == 1
+    ), "The language of the link should be fixed without changing its infix"
+    assert not Link.objects.filter(
+        url__url="https://integreat.app/augsburg/en/locations/test-location/",
+    ).exists(), "The places infix should not be converted to locations"
+    # The German translation already points to the right place and must keep its link
+    assert Link.objects.filter(url__url=places_url).count() == 1, (
+        "A places link in the same language should be left as it is"
+    )
+    assert not Link.objects.filter(url__url=locations_url).exists(), (
+        "A places link should never be rewritten to locations"
+    )

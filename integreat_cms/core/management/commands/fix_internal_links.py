@@ -168,8 +168,12 @@ class Command(LogCommand):
                     )
                     continue
 
-                target_url = target_translation.full_url
                 source_url = unquote(url.url)
+                # Keep the place infix, so that ``locations`` and ``places`` links are never swapped
+                target_url = internal_link_utils.keep_place_infix(
+                    source_url,
+                    target_translation.full_url,
+                )
                 if target_url.strip("/") != source_url.strip("/"):
                     logger.debug(
                         "%r: %r -> %r",

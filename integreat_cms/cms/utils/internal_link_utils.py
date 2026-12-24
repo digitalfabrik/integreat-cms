@@ -62,10 +62,13 @@ def update_link(
             "Could not resolve link translation due to missing language %s.",
             target_language_slug,
         )
-        return source_translation.full_url, source_translation.link_title
+        return (
+            keep_place_infix(current_url, source_translation.full_url),
+            source_translation.link_title,
+        )
     if target_translation:
         # Always use the full url, even if the url was previously a short url
-        fixed_link = target_translation.full_url
+        fixed_link = keep_place_infix(current_url, target_translation.full_url)
 
         # Update the title if it was previously the url, otherwise use the new title
         link_html = None
@@ -81,6 +84,50 @@ def update_link(
 
 WEBAPP_NETLOC: str = urlparse(settings.WEBAPP_URL).netloc
 SHORT_LINKS_NETLOC: str = urlparse(settings.SHORT_LINKS_URL).netloc
+
+#: The infixes a place link can use. The CMS generates place urls with ``locations``, but the
+#: web app also understands ``places``. Both are valid, so a link keeps the infix it was written with.
+PLACE_URL_INFIXES = ("locations", "places")
+
+
+def get_place_infix(url: str) -> str | None:
+    """
+    Return the place infix of a web app url, for example ``places`` for
+    ``https://integreat.app/augsburg/de/places/test-ort/``.
+
+    :param url: The url
+    :returns: One of :data:`PLACE_URL_INFIXES`, or ``None`` if the url is no place link of the web app
+    """
+    parsed_url = urlparse(url)
+    if parsed_url.netloc != WEBAPP_NETLOC:
+        return None
+    parts = unquote(parsed_url.path).strip("/").split("/")
+    if len(parts) >= 3 and parts[2] in PLACE_URL_INFIXES:
+        return parts[2]
+    return None
+
+
+def keep_place_infix(current_url: str, new_url: str) -> str:
+    """
+    Return ``new_url`` with the place infix of ``current_url``, so that updating a place link
+    (e.g. because of a language change) never swaps ``locations`` for ``places`` or vice versa.
+
+    :param current_url: The url of the existing link
+    :param new_url: The url the link would be updated to
+    :returns: ``new_url``, using the place infix of ``current_url`` if both are place links
+    """
+    current_infix = get_place_infix(current_url)
+    new_infix = get_place_infix(new_url)
+    if current_infix is None or new_infix is None or current_infix == new_infix:
+        return new_url
+    parsed_url = urlparse(new_url)
+    path = parsed_url.path
+    stripped_path = path.lstrip("/")
+    # The infix follows the region and language: [region, language, infix, ...]
+    parts = stripped_path.split("/")
+    parts[2] = current_infix
+    new_path = path[: len(path) - len(stripped_path)] + "/".join(parts)
+    return parsed_url._replace(path=new_path).geturl()
 
 
 def get_public_translation_for_link(url: str) -> AbstractContentTranslation | None:
@@ -142,6 +189,7 @@ def get_public_translation_for_webapp_link_parts(
     object_type, foreign_object = {
         "events": (EventTranslation, "event"),
         "locations": (PlaceTranslation, "place"),
+        "places": (PlaceTranslation, "place"),
         "disclaimer": (ImprintPageTranslation, "page"),
     }.get(path, (PageTranslation, "page"))
     filter_args = {

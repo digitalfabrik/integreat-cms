@@ -16,6 +16,7 @@ from linkcheck.linkcheck_settings import MEDIA_PREFIX
 
 from ..constants import region_status
 from ..models import Contact, Region
+from .internal_link_utils import PLACE_URL_INFIXES
 
 if TYPE_CHECKING:
     from django.db.models.fields.related import RelatedManager
@@ -24,6 +25,20 @@ if TYPE_CHECKING:
     from ..models import Event, Language, Page, Place
 
 logger = logging.getLogger(__name__)
+
+
+def normalize_place_infix(path: str) -> str:
+    """
+    Return the path with the place infix normalized to ``locations``, so that links using
+    either of :data:`PLACE_URL_INFIXES` compare equal.
+
+    :param path: The url path, for example ``augsburg/de/places/test-ort``
+    :return: The normalized path
+    """
+    parts = path.split("/")
+    if len(parts) >= 2 and parts[-2] in PLACE_URL_INFIXES:
+        parts[-2] = "locations"
+    return "/".join(parts)
 
 
 def mark_valid(url: Url) -> None:
@@ -204,9 +219,9 @@ def check_translation_link(
         logger.debug("%r is archived", content_object)
         mark_invalid(url, _("The link target is archived."))
     elif translation := content_object.get_public_translation(language.slug):
-        if translation.get_absolute_url().strip("/") != unquote(url.internal_url).strip(
-            "/",
-        ):
+        if normalize_place_infix(
+            translation.get_absolute_url().strip("/"),
+        ) != normalize_place_infix(unquote(url.internal_url).strip("/")):
             logger.debug(
                 "%r has different URL (%r) than the checked URL (%r)",
                 translation,
@@ -448,7 +463,7 @@ def check_internal(url: Url) -> bool | None:
             region,
             language,
         )
-    if content_type == "locations":
+    if content_type in PLACE_URL_INFIXES:
         return check_event_or_place(
             "Place",
             region.places,
