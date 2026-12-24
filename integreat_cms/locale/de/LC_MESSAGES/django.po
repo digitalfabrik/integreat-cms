@@ -1701,9 +1701,10 @@ msgstr "Aktiv"
 msgid "Hidden"
 msgstr "Versteckt"
 
-#: cms/constants/region_status.py cms/models/contact/contact.py
-#: cms/models/pages/page_translation.py cms/models/regions/region.py
-#: cms/templates/events/event_form.html cms/templates/pages/page_form.html
+#: cms/constants/region_status.py cms/constants/shortcode_status.py
+#: cms/models/contact/contact.py cms/models/pages/page_translation.py
+#: cms/models/regions/region.py cms/templates/events/event_form.html
+#: cms/templates/pages/page_form.html
 #: cms/templates/pages/pages_page_tree_node.html
 #: cms/templates/places/place_form.html
 msgid "Archived"
@@ -1749,6 +1750,31 @@ msgstr "CMS-Team"
 #: cms/constants/roles.py
 msgid "Marketing team"
 msgstr "Marketing-Team"
+
+#: cms/constants/shortcode_status.py
+msgid "Not resolved yet"
+msgstr "Noch nicht aufgelöst"
+
+#: cms/constants/shortcode_status.py
+msgid "Resolves"
+msgstr "Funktioniert"
+
+#: cms/constants/shortcode_status.py
+msgid "Falls back to the default language"
+msgstr "Fällt auf die Standardsprache zurück"
+
+#: cms/constants/shortcode_status.py
+msgid "Missing"
+msgstr "Fehlt"
+
+#: cms/constants/shortcode_status.py
+msgid "Not public"
+msgstr "Nicht veröffentlicht"
+
+#: cms/constants/shortcode_status.py
+#: cms/templates/error_handler/http_error.html
+msgid "Error"
+msgstr "Fehler"
 
 #: cms/constants/status.py
 #: cms/templates/push_notifications/push_notification_list_row.html
@@ -2691,7 +2717,8 @@ msgstr "Die Passwörter stimmen nicht überein."
 #: cms/models/machine_translations/machine_translation_report.py
 #: cms/models/media/directory.py cms/models/media/media_file.py
 #: cms/models/regions/region.py cms/models/regions/region_condition.py
-#: cms/models/users/organization.py
+#: cms/models/shortcodes/shortcode_occurrence.py
+#: cms/models/shortcodes/shortcode_target.py cms/models/users/organization.py
 msgid "region"
 msgstr "Region"
 
@@ -2748,6 +2775,7 @@ msgstr ""
 "generieren."
 
 #: cms/models/abstract_content_translation.py cms/models/regions/region.py
+#: cms/models/shortcodes/shortcode_target.py
 msgid "status"
 msgstr "Status"
 
@@ -2760,6 +2788,7 @@ msgstr "Inhalt"
 #: cms/models/languages/language.py cms/models/languages/language_tree_node.py
 #: cms/models/place_categories/place_category_translation.py
 #: cms/models/push_notifications/push_notification_translation.py
+#: cms/models/shortcodes/shortcode_target.py
 msgid "language"
 msgstr "Sprache"
 
@@ -3553,6 +3582,7 @@ msgid "task id"
 msgstr "Task-ID"
 
 #: cms/models/machine_translations/machine_translation_report.py
+#: cms/models/shortcodes/shortcode_target.py
 msgid "content type"
 msgstr "Art des Inhalts"
 
@@ -4585,6 +4615,50 @@ msgstr "Regionenzustand"
 #: cms/models/regions/region_condition.py
 msgid "region conditions"
 msgstr "Regionenzustände"
+
+#: cms/models/shortcodes/shortcode_occurrence.py
+msgid "source content type"
+msgstr "Art des Quellinhalts"
+
+#: cms/models/shortcodes/shortcode_occurrence.py
+msgid "source id"
+msgstr "Quell-ID"
+
+#: cms/models/shortcodes/shortcode_occurrence.py
+msgid "target"
+msgstr "Ziel"
+
+#: cms/models/shortcodes/shortcode_occurrence.py
+msgid "shortcode"
+msgstr "Shortcode"
+
+#: cms/models/shortcodes/shortcode_occurrence.py
+msgid "shortcode occurrence"
+msgstr "Shortcode-Vorkommen"
+
+#: cms/models/shortcodes/shortcode_occurrence.py
+msgid "shortcode occurrences"
+msgstr "Shortcode-Vorkommen"
+
+#: cms/models/shortcodes/shortcode_target.py
+msgid "object id"
+msgstr "Objekt-ID"
+
+#: cms/models/shortcodes/shortcode_target.py
+msgid "message"
+msgstr "Meldung"
+
+#: cms/models/shortcodes/shortcode_target.py
+msgid "last resolved"
+msgstr "Zuletzt aufgelöst"
+
+#: cms/models/shortcodes/shortcode_target.py
+msgid "shortcode target"
+msgstr "Shortcode-Ziel"
+
+#: cms/models/shortcodes/shortcode_target.py
+msgid "shortcode targets"
+msgstr "Shortcode-Ziele"
 
 #: cms/models/statistics/page_accesses.py
 msgid "page accesses"
@@ -6338,10 +6412,6 @@ msgstr ""
 #: cms/templates/emails/welcome_email.txt
 msgid "Your username is:"
 msgstr "Ihr Kontoname lautet:"
-
-#: cms/templates/error_handler/http_error.html
-msgid "Error"
-msgstr "Fehler"
 
 #: cms/templates/error_handler/http_error.html
 msgid "Return back home"

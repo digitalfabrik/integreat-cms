@@ -50,6 +50,13 @@ class PageTranslation(AbstractBasePageTranslation):
     """
 
     links = GenericRelation(Link, related_query_name="page_translation")
+    #: The shortcodes contained in the content, which are deleted together with the translation
+    shortcode_occurrences = GenericRelation(
+        "cms.ShortcodeOccurrence",
+        content_type_field="source_content_type",
+        object_id_field="source_id",
+        related_query_name="page_translation",
+    )
 
     page = models.ForeignKey(
         "cms.Page",
