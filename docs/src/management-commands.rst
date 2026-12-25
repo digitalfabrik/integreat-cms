@@ -213,6 +213,26 @@ without ``--commit`` first and check the diff which is logged for every affected
 * ``--commit``: Whether changes should be written to the database
 
 
+``sanitize_svg``
+~~~~~~~~~~~~~~~~
+
+Remove scripts, links to other domains and references to external resources from the SVG files in the media library::
+
+    integreat-cms-cli sanitize_svg [--only-unsanitized]
+
+This applies the sanitization which is used when uploading SVG files to all existing SVG files. The files are replaced
+atomically, so the command can be executed while the CMS is running. Execute it as the user which runs the CMS, since it
+needs write access to the media directory.
+
+The result is stored for each file. Files which cannot be sanitized (e.g. because they are not valid SVG) are logged as
+errors and left unchanged, so they **are still served** and should be replaced or deleted manually. If the command was
+interrupted, continue with ``--only-unsanitized``.
+
+**Options:**
+
+* ``--only-unsanitized``: Only process SVG files which were not successfully sanitized the last time
+
+
 ``reset_mt_budget``
 ~~~~~~~~~~~~~~~~~~~~~~
 

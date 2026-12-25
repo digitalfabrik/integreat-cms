@@ -4,8 +4,12 @@ Utility functions for the media management. Most of the functions are used to tr
 
 from __future__ import annotations
 
+import contextlib
 import logging
+import os
 import shutil
+import tempfile
+from collections import Counter
 from io import BytesIO
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -13,11 +17,12 @@ from typing import TYPE_CHECKING
 import cairosvg
 from django.conf import settings
 from django.core.files.uploadedfile import InMemoryUploadedFile
+from lxml import etree
 from PIL import Image, ImageOps
 from py_svg_hush import filter_svg
 
 if TYPE_CHECKING:
-    from django.core.files.uploadedfile import UploadedFile
+    from django.core.files import File
 
 logger = logging.getLogger(__name__)
 
@@ -93,13 +98,13 @@ SVG_ALLOWED_DATA_URL_MIME_TYPES: dict[str, list[str]] = {
 }
 
 
-def sanitize_svg(svg_file: UploadedFile) -> InMemoryUploadedFile | None:
+def sanitize_svg(svg_file: File) -> InMemoryUploadedFile | None:
     """
     Remove potentially harmful content from an SVG file, see :func:`py_svg_hush.filter_svg`:
     scripts and event handlers, hyperlinks to other domains and references to cross-origin resources.
     Data URLs are only kept for the raster image types in :data:`SVG_ALLOWED_DATA_URL_MIME_TYPES`.
 
-    :param svg_file: The uploaded SVG file
+    :param svg_file: The SVG file
     :return: The sanitized SVG file in memory, or ``None`` if the file is not valid SVG
     """
     svg_file.seek(0)
@@ -121,6 +126,73 @@ def sanitize_svg(svg_file: UploadedFile) -> InMemoryUploadedFile | None:
     )
     logger.debug("Successfully sanitized SVG file %r", sanitized_file)
     return sanitized_file
+
+
+def get_svg_components(svg: bytes) -> Counter[str]:
+    """
+    List the elements, attributes and stylesheets of an SVG file, regardless of its formatting and namespace prefixes
+
+    :param svg: The content of the SVG file
+    :return: The descriptions of all components and how often they occur
+    """
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, recover=True)
+    components: Counter[str] = Counter()
+    try:
+        root = etree.fromstring(svg, parser)
+    except etree.XMLSyntaxError:
+        return components
+    if root is None:
+        return components
+    # Passing "*" skips comments and processing instructions
+    for element in root.iter("*"):
+        tag = etree.QName(element).localname
+        components[f"<{tag}>"] += 1
+        for name, value in element.attrib.items():
+            components[f"<{tag} {etree.QName(name).localname}={value[:200]!r}>"] += 1
+        if tag == "style" and (css := (element.text or "").strip()):
+            components[f"<style> with content {css[:200]!r}"] += 1
+    return components
+
+
+def get_removed_svg_components(original: bytes, sanitized: bytes) -> list[str]:
+    """
+    Describe which parts of an SVG file were removed or changed by :func:`sanitize_svg`.
+    This does not only contain harmful content, but e.g. also metadata of graphics editors.
+
+    :param original: The content of the original SVG file
+    :param sanitized: The content of the sanitized SVG file
+    :return: The descriptions of all components which only exist in the original file
+    """
+    return list(get_svg_components(original) - get_svg_components(sanitized))
+
+
+def replace_file_content(path: str, content: bytes) -> None:
+    """
+    Atomically replace the content of an existing file, so that it can be served at any time.
+    The permissions of the file are kept.
+
+    :param path: The path of the file
+    :param content: The new content
+    :raises OSError: If the file does not exist or cannot be replaced
+    """
+    file_stat = os.stat(path)
+    # The temporary file has to be on the same file system to be able to replace the original file atomically
+    file_descriptor, tmp_path = tempfile.mkstemp(
+        dir=os.path.dirname(path), prefix=".tmp_", suffix=".svg"
+    )
+    try:
+        with os.fdopen(file_descriptor, "wb") as tmp_file:
+            tmp_file.write(content)
+            tmp_file.flush()
+            os.fsync(tmp_file.fileno())
+        # Only privileged users can keep the owner if the file belongs to someone else
+        with contextlib.suppress(PermissionError):
+            os.chown(tmp_path, file_stat.st_uid, file_stat.st_gid)
+        shutil.copymode(path, tmp_path)
+        os.replace(tmp_path, path)
+    except BaseException:
+        os.unlink(tmp_path)
+        raise
 
 
 def get_region_media_directory(region_id: int) -> Path:

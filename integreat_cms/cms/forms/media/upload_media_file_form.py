@@ -139,6 +139,9 @@ class UploadMediaFileForm(CustomModelForm):
             )
 
     def process_file(self, cleaned_data: dict[str, Any]) -> None:
+        if not self.errors and cleaned_data.get("type") != allowed_media.SVG:
+            # Only SVG files have to be sanitized
+            self.instance.is_sanitized = True
         if (
             not self.errors
             and (img_type := cleaned_data.get("type"))
@@ -148,6 +151,7 @@ class UploadMediaFileForm(CustomModelForm):
             if img_type == "image/svg+xml":
                 # Remove scripts and external references, since SVG files are stored and served as they are
                 file = cleaned_data["file"] = sanitize_svg(file)
+                self.instance.is_sanitized = file is not None
             if file and (thumbnail := generate_thumbnail(file)):
                 cleaned_data["thumbnail"] = thumbnail
                 if img_type != "image/svg+xml":
