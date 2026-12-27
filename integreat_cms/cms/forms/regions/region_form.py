@@ -180,6 +180,7 @@ class RegionForm(CustomModelForm):
             "longitude_max",
             "latitude_max",
             "postal_code",
+            "postal_codes",
             "admin_mail",
             "statistics_enabled",
             "matomo_id",
@@ -474,6 +475,7 @@ class RegionForm(CustomModelForm):
             "common_id",
             "administrative_division",
             "aliases",
+            "postal_codes",
         ]
         cleaned: dict[str, Any] = {
             key: self.cleaned_data[key]
@@ -490,6 +492,12 @@ class RegionForm(CustomModelForm):
             logger.debug("GVZ API match: %r", gvz_region)
             if gvz_region.child_coordinates and not cleaned.get("aliases"):
                 cleaned["aliases"] = gvz_region.child_coordinates
+            elif isinstance(cleaned.get("aliases"), dict):
+                cleaned["aliases"] = gvz_region.add_postal_codes_to_aliases(
+                    cleaned["aliases"],
+                )
+            if gvz_region.postal_codes and not cleaned.get("postal_codes"):
+                cleaned["postal_codes"] = gvz_region.postal_codes
             if gvz_region.longitude and not self.cleaned_data.get("longitude"):
                 cleaned["longitude"] = gvz_region.longitude
             if gvz_region.latitude and not self.cleaned_data.get("latitude"):
@@ -678,6 +686,23 @@ class RegionForm(CustomModelForm):
                 self.add_error("aliases", _("Enter a valid JSON."))
         # Convert None to an empty dict
         return cleaned_aliases or {}
+
+    def clean_postal_codes(self) -> list[str]:
+        """
+        Validate the postal codes field (see :ref:`overriding-modelform-clean-method`).
+
+        :return: The valid postal codes
+        """
+        # Convert None to an empty list
+        cleaned_postal_codes = self.cleaned_data["postal_codes"] or []
+        if not isinstance(cleaned_postal_codes, list) or not all(
+            isinstance(postal_code, str) for postal_code in cleaned_postal_codes
+        ):
+            self.add_error(
+                "postal_codes",
+                _('Enter the postal codes as a list, e.g. ["86150", "86152"].'),
+            )
+        return cleaned_postal_codes
 
     def clean_mt_budget_adjustment(self) -> int:
         """

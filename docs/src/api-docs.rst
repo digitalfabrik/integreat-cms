@@ -49,6 +49,7 @@ RESPONSE
        "prefix": String | null,            // prefix of region name, e.g. "Stadt"
        "name_without_prefix": String,      // region name without prefix
        "plz": Number | null,               // plz (Postleitzahl/ZIP) of region
+       "postal_codes": [String],           // all postal codes of the region
        "extras": Boolean,                  // true if at least one extra is enabled
        "events": Boolean,                  // true if events are enabled
        "pois": Boolean,                    // true if places are enabled
@@ -63,6 +64,7 @@ RESPONSE
            "<alias>": {                    // name of a region alias (smaller municipality within a region)
                "longitude": Number,        // longitude of the geographic center of the region alias
                "latitude": Number,         // latitude of the geographic center of the region alias
+               "postal_codes": [String],   // postal codes of the region alias (optional)
            } | null,
            ...
         }

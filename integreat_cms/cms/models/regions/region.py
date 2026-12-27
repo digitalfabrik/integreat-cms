@@ -222,6 +222,16 @@ class Region(AbstractBaseModel):
             "For districts, enter the postcode of the administrative headquarters.",
         ),
     )
+    postal_codes = models.JSONField(
+        default=list,
+        blank=True,
+        verbose_name=_("postal codes"),
+        help_text=__(
+            _("All postal codes of the region."),
+            _("If empty, the CMS will try to fill this automatically."),
+            _("Specify as JSON."),
+        ),
+    )
 
     admin_mail = models.EmailField(
         verbose_name=_("email address of the administrator"),
