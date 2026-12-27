@@ -87,20 +87,6 @@
                             <span class="pl-1">{% translate "This setting is only available if the user has an active TOTP or FIDO2 setup." %}</span>
                         {% endif %}
                     </div>
-                    {% if user_form.instance.totp_key or user_form.instance.id and user_form.instance.fido_keys.exists %}
-                        {% if request.user.is_superuser or perms.cms.change_user and not user_form.instance.is_superuser %}
-                            <div class="pt-4">
-                                <button type="button"
-                                        class="btn confirmation-button btn-red"
-                                        data-confirmation-title="{% translate "Please confirm that you really want to remove all second factors of this account" %}"
-                                        data-confirmation-text="{% translate "This cannot be reversed." %}"
-                                        data-confirmation-subject="{{ user_form.instance.username }}"
-                                        data-action="{% url 'reset_mfa' user_id=user_form.instance.id %}">
-                                    {% translate "Reset 2-factor authentication" %}
-                                </button>
-                            </div>
-                        {% endif %}
-                    {% endif %}
                 </div>
             </div>
             <div class="mb-4 rounded border border-solid border-blue-500 shadow-2xl bg-white">
@@ -170,5 +156,27 @@
             </div>
         {% endif %}
     </form>
+    {% if user_form.instance.totp_key or user_form.instance.id and user_form.instance.fido_keys.exists %}
+        {% if request.user.is_superuser or perms.cms.change_user and not user_form.instance.is_superuser %}
+            {% if request.user != user_form.instance %}
+                <form method="post"
+                      action="{% url 'reset_mfa' user_id=user_form.instance.id %}"
+                      class="max-w-xl mb-4 p-4 space-y-4 rounded border border-solid border-blue-500 shadow-2xl bg-white">
+                    {% csrf_token %}
+                    <h2 class="heading font-bold text-black">{% translate "Reset 2-factor authentication" %}</h2>
+                    <p>
+                        {% translate "All second factors of this account will be removed. Please verify the identity of the person via a known channel first. An e-mail or an incoming call is not sufficient." %}
+                    </p>
+                    <label for="verification">{% translate "How was the identity verified?" %}</label>
+                    <select id="verification" name="verification" required>
+                        <option value="">{% translate "Please select" %}</option>
+                        <option value="callback">{% translate "Callback to a known phone number" %}</option>
+                        <option value="in_person">{% translate "In person or via video call" %}</option>
+                    </select>
+                    <button type="submit" class="btn btn-red">{% translate "Reset 2-factor authentication" %}</button>
+                </form>
+            {% endif %}
+        {% endif %}
+    {% endif %}
     {% include "../generic_confirmation_dialog.html" %}
 {% endblock content %}
