@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import TYPE_CHECKING
 
 import pyotp
@@ -7,6 +8,7 @@ import pytest
 from django.contrib import auth
 from django.contrib.auth import get_user_model
 from django.urls import reverse
+from django.utils import timezone
 
 from integreat_cms.cms.models import FidoKey
 
@@ -222,3 +224,62 @@ def test_totp_lockout(
     assert not auth.get_user(client).is_authenticated
     user.refresh_from_db()
     assert user.mfa_locked_until is not None
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("factors", [{"totp"}, {"fido"}, {"totp", "fido"}])
+@pytest.mark.parametrize(
+    "actor,target_is_superuser,verification,status",
+    [
+        ("root", True, "callback", 302),
+        ("service_team", False, "in_person", 302),
+        ("service_team", False, "", 400),
+        ("service_team", False, "incoming_call", 400),
+        ("service_team", True, "callback", 403),
+        ("marketing_team", False, "callback", 403),
+        # The user themselves, once with and once without access to the network management
+        (USERNAME, True, "callback", 403),
+        (USERNAME, False, "callback", 403),
+    ],
+)
+def test_reset_mfa(
+    load_test_data: None,
+    client: Client,
+    settings: Settings,
+    factors: set[str],
+    actor: str,
+    target_is_superuser: bool,
+    verification: str,
+    status: int,
+) -> None:
+    """
+    Privileged staff can remove all second factors of others after verifying their identity,
+    but only superusers can do so for other superusers
+    """
+    totp, fido = "totp" in factors, "fido" in factors
+    user, key = setup_mfa(totp=totp, fido=fido, passwordless=fido)
+    user.is_superuser = target_is_superuser
+    user.failed_mfa_attempts = 1
+    user.mfa_locked_until = timezone.now() + timedelta(minutes=5)
+    user.save()
+    client.force_login(get_user_model().objects.get(username=actor))
+    url = reverse("reset_mfa", kwargs={"user_id": user.id})
+    edit_url = reverse("edit_user", kwargs={"user_id": user.id})
+
+    assert (url in client.get(edit_url).content.decode()) == (status != 403)
+    assert client.post(url, {"verification": verification}).status_code == status
+
+    user = get_user_model().objects.get(id=user.id)
+    if status != 302:
+        assert user.totp_key == (key if totp else None)
+        assert user.fido_keys.exists() == fido
+        return
+    assert user.totp_key is None
+    assert not user.fido_keys.exists()
+    assert not user.passwordless_authentication_enabled
+    assert not user.failed_mfa_attempts
+    assert user.mfa_locked_until is None
+    assert url not in client.get(edit_url).content.decode()
+    client.logout()
+    password_login(client, settings)
+    assert auth.get_user(client).is_authenticated
