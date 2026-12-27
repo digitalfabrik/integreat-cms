@@ -222,3 +222,48 @@ def test_totp_lockout(
     assert not auth.get_user(client).is_authenticated
     user.refresh_from_db()
     assert user.mfa_locked_until is not None
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "actor,target_is_superuser,allowed",
+    [
+        ("root", True, True),
+        ("service_team", False, True),
+        ("service_team", True, False),
+        ("marketing_team", False, False),
+        ("management", False, False),
+    ],
+)
+def test_reset_mfa(
+    load_test_data: None,
+    client: Client,
+    settings: Settings,
+    actor: str,
+    target_is_superuser: bool,
+    allowed: bool,
+) -> None:
+    """
+    Privileged staff can remove all second factors, but only superusers can do so for other superusers
+    """
+    user, _ = setup_mfa(totp=True, fido=True, passwordless=True)
+    user.is_superuser = target_is_superuser
+    user.save()
+    client.force_login(get_user_model().objects.get(username=actor))
+    url = reverse("reset_mfa", kwargs={"user_id": user.id})
+    edit_url = reverse("edit_user", kwargs={"user_id": user.id})
+
+    if actor != USERNAME:
+        assert (url in client.get(edit_url).content.decode()) == allowed
+    response = client.post(url)
+    assert response.status_code == (302 if allowed else 403)
+
+    user = get_user_model().objects.get(id=user.id)
+    assert user.fido_keys.exists() != allowed
+    assert (user.totp_key is None) == allowed
+    assert user.passwordless_authentication_enabled != allowed
+    if allowed:
+        assert url not in client.get(edit_url).content.decode()
+        client.logout()
+        password_login(client, settings)
+        assert auth.get_user(client).is_authenticated

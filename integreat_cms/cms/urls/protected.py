@@ -386,6 +386,7 @@ urlpatterns: list[URLPattern] = [
                                 name="edit_user",
                             ),
                             path("delete/", users.delete_user, name="delete_user"),
+                            path("reset-mfa/", users.reset_mfa, name="reset_mfa"),
                             path(
                                 "resend-activation-link",
                                 users.resend_activation_link,
