@@ -143,9 +143,17 @@ class CustomContentModelForm(CustomModelForm):
         :return: The saved content translation object
         """
 
+        # Changes which are pending approval must not outdate the translations in other languages until they are accepted
+        # (only the first version can never be a minor edit)
+        if self.instance.status == status.REVIEW and self.instance.version > 0:
+            self.instance.minor_edit = True
         # If none of the text content fields were changed, treat as minor edit (even if checkbox isn't clicked)
-        # so that existing translations in other languages are not incorrectly flagged as outdated
-        if {"title", "content"}.isdisjoint(self.changed_data):
+        # so that existing translations in other languages are not incorrectly flagged as outdated.
+        # Accepting pending changes is an exception, since the content differs from the last accepted version.
+        elif {"title", "content"}.isdisjoint(self.changed_data) and not (
+            self.instance.status != status.AUTO_SAVE
+            and self.instance.has_pending_changes
+        ):
             self.logger.debug("Set 'minor_edit=True' since the content did not change")
             self.instance.minor_edit = True
 

@@ -339,14 +339,18 @@ class ContentVersionView(PermissionRequiredMixin, SingleObjectMixin, TemplateVie
 
         current_version = self.translations[0]
 
-        # Assume that changing to an older version is not a minor change by default
-        restored_version.minor_edit = False
+        # Assume that changing to an older version is not a minor change by default, unless the last accepted version is
+        # restored because changes were rejected, or the restored version is still pending approval
+        is_rejection = not request.POST.get("status")
+        restored_version.minor_edit = is_rejection or desired_status == status.REVIEW
         if (
             restored_version.slug == current_version.slug
             and restored_version.title == current_version.title
             and restored_version.content == current_version.content
         ):
-            restored_version.minor_edit = True
+            # Accepting pending changes is not a minor change, even though the content stays the same
+            if not current_version.has_pending_changes:
+                restored_version.minor_edit = True
             if desired_status == status.PUBLIC:
                 if current_version.status == status.PUBLIC:
                     messages.info(request, _("No changes detected, but date refreshed"))
