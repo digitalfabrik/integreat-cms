@@ -225,6 +225,17 @@ class Place(AbstractContentModel):
             else self.default_translation.map_url
         )
 
+    def get_map_url(self, language_slug: str) -> str:
+        """
+        :param language_slug: The slug of the requested language
+        :return: the link to the Place in the requested language, or in the default language if there is no public translation
+        """
+        if language_slug in self.region.language_node_by_slug and (
+            translation := self.get_public_translation(language_slug)
+        ):
+            return translation.map_url
+        return self.map_url
+
     class Meta:
         #: The verbose name of the model
         verbose_name = _("place")

@@ -192,8 +192,12 @@ def exclude_links_in_contacts(
     urls = urls.exclude(url__regex=_CONTACT_CARD_URL_REGEX)
 
     map_urls = {
-        quote(place.map_url, safe="/:&=?,-")
+        quote(map_url, safe="/:&=?,-")
         for place in Place.objects.filter(contacts__in=contacts).distinct()
+        for map_url in [
+            place.map_url,
+            *(place.get_map_url(slug) for slug in place.region.language_node_by_slug),
+        ]
     }
     return urls.exclude(url__in=map_urls)
 
