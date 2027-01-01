@@ -108,7 +108,7 @@ class PlaceTranslation(AbstractContentTranslation):
             },
         )
 
-    @cached_property
+    @property
     def map_url(self) -> str:
         """
         :return: the link to the Place on the Integreat map (if it exists), to google maps otherwise

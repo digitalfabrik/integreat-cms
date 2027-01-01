@@ -10,7 +10,7 @@ from .utils import shortcode
 def contact(
     pargs: list[str],
     kwargs: dict[str, str],  # noqa: ARG001
-    context: dict[str, Any] | None,  # noqa: ARG001
+    context: dict[str, Any] | None,
     content: str = "",  # noqa: ARG001
 ) -> str:
     """
@@ -37,5 +37,7 @@ def contact(
         "website",
     )
     wanted = tuple(arg for arg in pargs[1:] if arg in options) or options
-    element = render_contact_card(contact_id, wanted)
+    element = render_contact_card(
+        contact_id, wanted, language_slug=(context or {}).get("language_slug")
+    )
     return tostring(element).decode("utf-8")

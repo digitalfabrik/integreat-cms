@@ -1,8 +1,10 @@
 import pytest
+from django.conf import settings
 from django.test.client import Client
 from django.utils import translation
 from lxml.html import tostring
 
+from integreat_cms.cms.models import Contact, Place
 from integreat_cms.cms.utils.content_utils import clean_content, render_contact_card
 from tests.constants import EDITOR, MANAGEMENT, PRIV_STAFF_ROLES
 
@@ -115,3 +117,30 @@ def test_render_contact_card_cross_region(load_test_data: None) -> None:
         assert message in tostring(
             render_contact_card(3, ["name"], region_id=8)
         ).decode("utf-8")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("language_slug", "expected_path"),
+    [
+        ("de", "/augsburg/de/locations/test-ort/"),
+        ("en", "/augsburg/en/locations/test-location/"),
+        # There is no Farsi translation, so the fallback translation is used
+        ("fa", "/augsburg/fa/locations/test-ort/"),
+    ],
+)
+def test_clean_content_links_place_in_content_language(
+    load_test_data: None,
+    language_slug: str,
+    expected_path: str,
+) -> None:
+    """
+    Test that the address of a contact card links to the place in the language of the content
+    """
+    place = Place.objects.get(id=4)
+    place.place_on_map = True
+    place.save()
+    contact = Contact.objects.create(place=place, name="Test")
+    raw_content = f'<div data-contact-id="{contact.id}" data-contact-url="{contact.absolute_url}?details=address"></div>'
+    result = clean_content(raw_content, language_slug, 1)
+    assert f'href="{settings.WEBAPP_URL}{expected_path}"' in result

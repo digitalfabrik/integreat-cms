@@ -58,7 +58,7 @@ def clean_content(
     fix_alt_texts(content)
     fix_notranslate(content)
     hide_anchor_tag_around_image(content)
-    update_contacts(content, region_id)
+    update_contacts(content, region_id, language_slug)
 
     content_str = tostring(
         content,
@@ -205,6 +205,7 @@ def render_contact_card(
     contact_id: int | str | None,
     wanted_details: Iterable[str],
     region_id: int | None = None,
+    language_slug: str | None = None,
 ) -> HtmlElement:
     """
     Produces a rendered html element for the contact.
@@ -214,6 +215,8 @@ def render_contact_card(
 
     :param contact_id: The id of the contact to render the card for
     :param wanted_details: list of details to be shown in the rendered card
+    :param region_id: The id of the region to which the contact has to belong
+    :param language_slug: The slug of the language in which the address should be linked (defaults to the region's default language)
     """
     template = loader.get_template("contacts/contact_card.html")
     try:
@@ -226,6 +229,8 @@ def render_contact_card(
             "contact": contact,
             "wanted": wanted_details,
         }
+        if language_slug:
+            context["map_url"] = contact.place.get_map_url(language_slug)
     except Contact.DoesNotExist:
         if region_id is not None and Contact.objects.filter(pk=contact_id).exists():
             message = _(
@@ -259,11 +264,17 @@ def render_contact_card(
         return Element("pre", raw_element)
 
 
-def update_contacts(content: HtmlElement, region_id: int | None = None) -> None:
+def update_contacts(
+    content: HtmlElement,
+    region_id: int | None = None,
+    language_slug: str | None = None,
+) -> None:
     """
     Inject rendered contact html for given ID
 
     :param content: The content whose contacts should be updated
+    :param region_id: The id of the region to which the contacts have to belong
+    :param language_slug: The slug of the language of the content
     """
     contact_cards = content.xpath("//div[@data-contact-id]")
     contact_ids = [int(card.get("data-contact-id")) for card in contact_cards]
@@ -278,7 +289,7 @@ def update_contacts(content: HtmlElement, region_id: int | None = None) -> None:
             wanted_details = []
 
         contact_card_new = (
-            render_contact_card(contact_id, wanted_details, region_id)
+            render_contact_card(contact_id, wanted_details, region_id, language_slug)
             if any(detail for detail in wanted_details)
             else fromstring("<div><p></p></div>")
         )

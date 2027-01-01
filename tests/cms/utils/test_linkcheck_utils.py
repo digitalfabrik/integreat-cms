@@ -5,7 +5,7 @@ from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 from linkcheck.models import Link, Url
 
-from integreat_cms.cms.models import PageTranslation, Region
+from integreat_cms.cms.models import Contact, PageTranslation, Place, Region
 from integreat_cms.cms.utils.linkcheck_utils import (
     filter_urls,
     get_link_query,
@@ -61,7 +61,10 @@ def add_broken_contact_link(url: str) -> Url:
     :param url: The url of the contact card
     :return: The newly created url object
     """
-    url_object = Url.objects.create(url=url, status=False, error_message="Not found")
+    url_object, _ = Url.objects.update_or_create(
+        url=url,
+        defaults={"status": False, "error_message": "Not found"},
+    )
     Link.objects.create(
         content_type=ContentType.objects.get_for_model(PageTranslation),
         object_id=PAGE_TRANSLATION_WITH_CONTACT_CARD_ID,
@@ -118,6 +121,28 @@ def test_valid_contact_links_are_excluded(
     """
     urls, _ = filter_urls(region_slug=region_slug)
     assert EXISTING_CONTACT_URL not in [url.url for url in urls]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("language_slug", ["de", "en"])
+def test_place_links_in_contact_cards_are_excluded(
+    load_test_data: None,
+    language_slug: str,
+) -> None:
+    """
+    Test whether links to the place of a contact are excluded from the link lists in all languages
+
+    :param load_test_data: The fixture providing the test data (see :meth:`~tests.conftest.load_test_data`)
+    :param language_slug: The slug of the language in which the place is linked
+    """
+    place = Place.objects.get(id=4)
+    place.place_on_map = True
+    place.save()
+    Contact.objects.create(place=place, name="Test")
+    url_object = add_broken_contact_link(place.get_map_url(language_slug))
+
+    urls, _ = filter_urls(region_slug="augsburg")
+    assert url_object not in urls
 
 
 #: The url which is replaced in :func:`test_replace_links_keeps_last_updated` (see test data)
