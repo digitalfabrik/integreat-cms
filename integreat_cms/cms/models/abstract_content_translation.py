@@ -452,6 +452,16 @@ class AbstractContentTranslation(AbstractBaseModel):
         """
         return self.foreign_object.translations.filter(language=self.language)
 
+    @property
+    def has_pending_changes(self) -> bool:
+        """
+        Whether the latest version of this translation (apart from auto saves) is pending approval
+
+        :return: Whether there are changes which are neither accepted nor rejected yet
+        """
+        latest_version = self.all_versions.exclude(status=status.AUTO_SAVE).first()
+        return bool(latest_version) and latest_version.status == status.REVIEW
+
     @cached_property
     def is_content_outdated(self) -> bool:
         """
